@@ -1,0 +1,43 @@
+﻿# Shared render / optimisation settings for the v0.3 selective-training round.
+# (kept identical across exp16-exp21 so that the trainer comparisons are fair)
+
+experiment: selective_base
+seed_base: 16000
+
+render:
+  gl_nodes: 6
+  panel_sigmas: [1.5, 3.0, 5.0]
+  k_sigma_interval: 3.0
+  k_sigma_support: 5.0
+  risk_lambda: 1.0
+  risk_threshold: 0.02
+  overlap_threshold: 0.15
+  max_cheap_members: 4
+  max_panels_local: 16
+  max_prims_per_ray: 16
+  cull_alpha: 1.0e-3
+  ray_chunk: 64
+  dtype: float64
+
+optim:
+  iterations: 20
+  lr_center: 0.01
+  lr_scale: 0.02
+  lr_opacity: 0.05
+  lr_color: 0.05
+  lr_normal: 0.02
+  w_color: 1.0
+  w_depth: 0.25
+  w_normal: 0.05
+  reg_scale: 0.001
+  reg_opacity: 0.001
+  dtype: float64
+
+jitter:
+  center: 0.04
+  opacity: 0.12
+  color: 0.12
+  scale: 0.15
+  normal: 0.15
+
+depth_field: center

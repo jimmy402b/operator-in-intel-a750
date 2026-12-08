@@ -1,0 +1,40 @@
+{
+  "renderer_records": 0,
+  "optim_records": 102,
+  "seed_policy": {
+    "renderer_instances": {
+      "100": 5,
+      "500": 5,
+      "2000": 2
+    },
+    "optimization": {
+      "100/16x16/20": 10,
+      "100/32x32/20": 3,
+      "500/32x32/20": 3,
+      "500/64x64/20": 1
+    },
+    "reason": "CPU budget (measured): 20-iteration cells only; 100/500-iteration and the 500/64x64 multi-seed cells dropped, iteration trend covered by Phase 10"
+  },
+  "elapsed_seconds": 2278.4734909534454,
+  "render_config": {
+    "k_sigma_interval": 3.0,
+    "k_sigma_support": 5.0,
+    "panel_sigmas": [
+      1.5,
+      3.0,
+      5.0
+    ],
+    "gl_nodes": 6,
+    "max_panels": 4096,
+    "risk_lambda": 1.0,
+    "risk_threshold": 0.02,
+    "overlap_threshold": 0.15,
+    "max_cheap_members": 4,
+    "max_panels_local": 32,
+    "max_prims_per_ray": 24,
+    "cull_alpha": 0.001,
+    "ray_chunk": 256,
+    "dtype": "float64",
+    "device": "cpu"
+  }
+}

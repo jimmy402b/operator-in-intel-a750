@@ -1,0 +1,5 @@
+﻿[03:26:29] crossed_sheets: 10 scenes swept (6s)
+[03:26:49] surfel_over_volume: 10 scenes swept (26s)
+[03:27:07] volume_over_surfel: 10 scenes swept (44s)
+[03:27:44] near_depth_cluster: 10 scenes swept (81s)
+[03:27:45] budget sweep done in 82.4s

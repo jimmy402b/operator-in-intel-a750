@@ -1,0 +1,26 @@
+{
+  "experiment": "phase25",
+  "n_records": 168,
+  "seeds": 6,
+  "methods": [
+    "FixedSurface",
+    "FixedVolume",
+    "HardTypeExchange",
+    "ContinuousThickness"
+  ],
+  "h_grid": [
+    0.1,
+    0.03,
+    0.01,
+    0.003,
+    0.001,
+    0.0003,
+    0.0001
+  ],
+  "fd_eps": 1e-06,
+  "gradient_cosine_min": 0.9999999999999818,
+  "gradient_rel_l2_max": 2.0654466194332483e-07,
+  "h_sweep_cosine_min": 0.8385897650852702,
+  "hard_flip_dalpha_max": 0.03028804716539424,
+  "continuous_step_dalpha_max": 0.019567944910765633
+}

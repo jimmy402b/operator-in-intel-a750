@@ -1,0 +1,351 @@
+{
+  "experiment": "phase37",
+  "mvsnet_root": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\MVSnet\\mvsnet",
+  "official_root": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\80_\u6570\u636e\u96c6\\dtu_mvs_official",
+  "scans_used": [
+    24,
+    37,
+    55,
+    65,
+    97
+  ],
+  "scans_skipped": [],
+  "manifest": "results\\dtu\\dtu_manifest.json",
+  "splits": {
+    "scan24": "results\\dtu\\splits\\scan24_views.json",
+    "scan37": "results\\dtu\\splits\\scan37_views.json",
+    "scan55": "results\\dtu\\splits\\scan55_views.json",
+    "scan65": "results\\dtu\\splits\\scan65_views.json",
+    "scan97": "results\\dtu\\splits\\scan97_views.json"
+  },
+  "figure": "results\\dtu\\figures\\camera_layout.png",
+  "n_scans_with_images": 119,
+  "n_scans_with_stl": 124,
+  "n_scans_with_obs_mask": 124,
+  "n_camera_train_files": 49,
+  "extracted": {
+    "scan24": {
+      "scan": 24,
+      "dest": "results\\dtu\\cache\\scan24",
+      "images": 49,
+      "depth": 49,
+      "cameras": 49,
+      "full_depth": 0,
+      "gt_cloud": 1,
+      "mask": 1
+    },
+    "scan37": {
+      "scan": 37,
+      "dest": "results\\dtu\\cache\\scan37",
+      "images": 49,
+      "depth": 49,
+      "cameras": 49,
+      "full_depth": 0,
+      "gt_cloud": 1,
+      "mask": 1
+    },
+    "scan55": {
+      "scan": 55,
+      "dest": "results\\dtu\\cache\\scan55",
+      "images": 49,
+      "depth": 49,
+      "cameras": 49,
+      "full_depth": 0,
+      "gt_cloud": 1,
+      "mask": 1
+    },
+    "scan65": {
+      "scan": 65,
+      "dest": "results\\dtu\\cache\\scan65",
+      "images": 49,
+      "depth": 49,
+      "cameras": 49,
+      "full_depth": 0,
+      "gt_cloud": 1,
+      "mask": 1
+    },
+    "scan97": {
+      "scan": 97,
+      "dest": "results\\dtu\\cache\\scan97",
+      "images": 49,
+      "depth": 49,
+      "cameras": 49,
+      "full_depth": 0,
+      "gt_cloud": 1,
+      "mask": 1
+    }
+  },
+  "capabilities": {
+    "scan24": {
+      "scan": 24,
+      "images": true,
+      "n_views": 49,
+      "n_rectified_files": 343,
+      "lighting_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n_gt_depth": 49,
+      "gt_point_cloud": true,
+      "obs_mask": true,
+      "full_depth_maps": 129,
+      "n_cameras": 49
+    },
+    "scan37": {
+      "scan": 37,
+      "images": true,
+      "n_views": 49,
+      "n_rectified_files": 343,
+      "lighting_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n_gt_depth": 49,
+      "gt_point_cloud": true,
+      "obs_mask": true,
+      "full_depth_maps": 129,
+      "n_cameras": 49
+    },
+    "scan55": {
+      "scan": 55,
+      "images": true,
+      "n_views": 49,
+      "n_rectified_files": 343,
+      "lighting_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n_gt_depth": 49,
+      "gt_point_cloud": true,
+      "obs_mask": true,
+      "full_depth_maps": 129,
+      "n_cameras": 49
+    },
+    "scan65": {
+      "scan": 65,
+      "images": true,
+      "n_views": 49,
+      "n_rectified_files": 343,
+      "lighting_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n_gt_depth": 49,
+      "gt_point_cloud": true,
+      "obs_mask": true,
+      "full_depth_maps": 129,
+      "n_cameras": 49
+    },
+    "scan97": {
+      "scan": 97,
+      "images": true,
+      "n_views": 49,
+      "n_rectified_files": 343,
+      "lighting_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n_gt_depth": 49,
+      "gt_point_cloud": true,
+      "obs_mask": true,
+      "full_depth_maps": 129,
+      "n_cameras": 49
+    }
+  },
+  "camera_validation": {
+    "scan24": {
+      "n": 49,
+      "all_orthogonal": false,
+      "all_proper": true,
+      "max_orthogonality_err": 1.2260569999256177e-06,
+      "max_ray_norm_err": 2.220446049250313e-16,
+      "all_normalized": true,
+      "principal_points_in_frame": true,
+      "intrinsics_complete": true,
+      "extrinsics_complete": true
+    },
+    "scan37": {
+      "n": 49,
+      "all_orthogonal": false,
+      "all_proper": true,
+      "max_orthogonality_err": 1.2260569999256177e-06,
+      "max_ray_norm_err": 2.220446049250313e-16,
+      "all_normalized": true,
+      "principal_points_in_frame": true,
+      "intrinsics_complete": true,
+      "extrinsics_complete": true
+    },
+    "scan55": {
+      "n": 49,
+      "all_orthogonal": false,
+      "all_proper": true,
+      "max_orthogonality_err": 1.2260569999256177e-06,
+      "max_ray_norm_err": 2.220446049250313e-16,
+      "all_normalized": true,
+      "principal_points_in_frame": true,
+      "intrinsics_complete": true,
+      "extrinsics_complete": true
+    },
+    "scan65": {
+      "n": 49,
+      "all_orthogonal": false,
+      "all_proper": true,
+      "max_orthogonality_err": 1.2260569999256177e-06,
+      "max_ray_norm_err": 2.220446049250313e-16,
+      "all_normalized": true,
+      "principal_points_in_frame": true,
+      "intrinsics_complete": true,
+      "extrinsics_complete": true
+    },
+    "scan97": {
+      "n": 49,
+      "all_orthogonal": false,
+      "all_proper": true,
+      "max_orthogonality_err": 1.2260569999256177e-06,
+      "max_ray_norm_err": 2.220446049250313e-16,
+      "all_normalized": true,
+      "principal_points_in_frame": true,
+      "intrinsics_complete": true,
+      "extrinsics_complete": true
+    }
+  },
+  "camera_consistency": {
+    "scan24": {
+      "fx": 361.54125,
+      "fy": 360.3975,
+      "cx": 82.900625,
+      "cy": 66.383875,
+      "translation_mm": [
+        -191.02,
+        3.2883,
+        22.5401
+      ]
+    },
+    "scan37": {
+      "fx": 361.54125,
+      "fy": 360.3975,
+      "cx": 82.900625,
+      "cy": 66.383875,
+      "translation_mm": [
+        -191.02,
+        3.2883,
+        22.5401
+      ]
+    },
+    "scan55": {
+      "fx": 361.54125,
+      "fy": 360.3975,
+      "cx": 82.900625,
+      "cy": 66.383875,
+      "translation_mm": [
+        -191.02,
+        3.2883,
+        22.5401
+      ]
+    },
+    "scan65": {
+      "fx": 361.54125,
+      "fy": 360.3975,
+      "cx": 82.900625,
+      "cy": 66.383875,
+      "translation_mm": [
+        -191.02,
+        3.2883,
+        22.5401
+      ]
+    },
+    "scan97": {
+      "fx": 361.54125,
+      "fy": 360.3975,
+      "cx": 82.900625,
+      "cy": 66.383875,
+      "translation_mm": [
+        -191.02,
+        3.2883,
+        22.5401
+      ]
+    }
+  },
+  "geometry_check": {
+    "n_scans": 5,
+    "gt_to_pred_median_mm": {
+      "scan24": 0.6527741994095846,
+      "scan37": 0.8469559452633891,
+      "scan55": 0.5354598143667476,
+      "scan65": 0.5705047020254643,
+      "scan97": 0.6906892044623141
+    },
+    "gt_to_pred_mean_mm": {
+      "scan24": 1.07591407401634,
+      "scan37": 1.3932826176306334,
+      "scan55": 0.8197147961674496,
+      "scan65": 0.8608890256402753,
+      "scan97": 1.0544631271785838
+    },
+    "gt_to_pred_p90_mm": {
+      "scan24": 1.6201756907959497,
+      "scan37": 2.0759419587600147,
+      "scan55": 1.2253557368482844,
+      "scan65": 1.2943366636154605,
+      "scan97": 1.498891284146335
+    },
+    "gt_to_pred_frac_within_10mm": {
+      "scan24": 0.9892133333333333,
+      "scan37": 0.9850466666666666,
+      "scan55": 0.99252,
+      "scan65": 0.9918266666666666,
+      "scan97": 0.9893266666666667
+    },
+    "worst_median_mm": 0.8469559452633891,
+    "interpretation": "unprojected 49-view GT depth vs official STL; validates units (mm), camera extrinsics, view index mapping and the GT cloud itself",
+    "passed": true
+  },
+  "gt_policy": {
+    "gt_depth": "evaluation only (no init, no loss, no pruning, no view selection)",
+    "gt_point_cloud": "evaluation only (Chamfer / precision / recall / F-score / normal error)",
+    "obs_mask": "evaluation only (official 3D observability mask, 10 mm margin)",
+    "foreground_mask": "not shipped by DTU in the archives we have; masked metrics use a mask derived from the GT point cloud z-buffer coverage, identical for all methods",
+    "lighting": "lighting 3 is the lighting that carries GT depth"
+  },
+  "missing_global": [],
+  "image_sizes": {
+    "source": [
+      640,
+      512
+    ],
+    "gt_depth": [
+      160,
+      128
+    ],
+    "render": [
+      48,
+      36
+    ]
+  },
+  "elapsed_seconds": 8.964593648910522
+}

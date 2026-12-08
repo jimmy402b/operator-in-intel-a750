@@ -1,0 +1,39 @@
+{
+  "experiment": "phase28",
+  "renderer_sizes": [
+    100,
+    500,
+    2000
+  ],
+  "renderer_resolutions": [
+    "32x32",
+    "64x64"
+  ],
+  "optim_sizes": [
+    100,
+    500
+  ],
+  "optim_levels": [
+    "low",
+    "high"
+  ],
+  "optim_iterations": [
+    20,
+    100
+  ],
+  "optim_methods": [
+    "FixedSurface",
+    "FixedVolume",
+    "ContinuousThickness"
+  ],
+  "seeds": 5,
+  "n_renderer_rows": 12,
+  "n_optim_runs": 120,
+  "diverged": 0,
+  "psnr_2000p_64x64_exact_ms_per_ray": 1.005295800780459,
+  "reductions": [
+    "Renderer-only reference check uses an adaptive sampling budget (4 rays x 32768 samples for <=500 primitives, 2 rays x 8192 samples at 2000 primitives) because the dense reference costs O(n_primitives x samples).",
+    "Optimisation sweep uses 3 of the 5 methods (FixedSurface, FixedVolume, ContinuousThickness): HardTypeExchange and OracleContinuous are already measured at 100 primitives in Phase 27 and their scale extension would triple the CPU budget without adding a new comparison.",
+    "Optimisation resolution is fixed at 32x32; the 64x64 cell is renderer-only, because one 100-iteration run at 500 primitives / 64x64 costs ~260 s on this CPU."
+  ]
+}

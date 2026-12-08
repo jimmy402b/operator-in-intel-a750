@@ -1,0 +1,240 @@
+# ITERATIONS = 300: set from the GPU pilot (300 it already saturates test PSNR;
+# 1000 it only improved train/val, test did not move).  Primitives stay 2000 (5000 OOMs
+# at 16 GB; 3500 fits but is ~3x slower and no better).
+# Phase 40 - DTU main experiment grid (180 cells).
+#
+# Grid = 5 scans x view_counts [3, 6, 12] x 4 methods x split_seeds [0, 1, 2]
+#       = 180 cells, 100 iterations each.
+# One cell = (scan, views, method, seed) -> one set of prediction artefacts
+# (prediction.ply, test-view renders + depth maps, validation renders), one
+# cell.json and one done.json under results/dtu/runs/<cell_id>/, one row in
+# results/tables/dtu/dtu_cell_runs.csv, one entry in
+# results/dtu/runs_manifest.json (the schema Phase 41 consumes).
+#
+# The training loop, renderer and evaluation helpers are the Phase 39 ones
+# (experiments/exp39_dtu_smoke.py + eggs_proto.dtu_training) -- this phase only
+# adds the grid, the resume/checkpoint layer and the device layer
+# (eggs_proto.dtu_device).  Every cell writes its own checkpoint as soon as it
+# finishes, so Ctrl-C / kill only loses the cell that was running.
+experiment: phase40
+phase: 40_dtu_main
+seed_base: 40000
+
+# ---- execution: device-agnostic layer --------------------------------------
+# device: cpu | cuda          (cuda is refused, never silently downgraded)
+# dtype:  float64 | float32   (float64 is the default: the V100 run keeps the
+#                              CPU numbers, nothing has to be recalibrated)
+# sync_every: device -> host sync window for loss / grad / NaN / thickness
+# batch_runs: reserved for multi-run batching on the GPU; NOT implemented
+#             (measured gain <= 10%, memory is not the bottleneck; the grid
+#             stays "one process / one log / one checkpoint unit")
+#
+# V100 host pin: sm_70 (Volta) <=> cu126 <=> torch 2.14.0 (torch 2.15+ and
+# cu128+ ship no Volta kernels).  Nothing here uses 2.15-only APIs.
+execution:
+  device: cpu
+  dtype: float64
+  sync_every: 10
+  batch_runs: 1
+  deterministic: true
+  cudnn_benchmark: false
+
+# ---- ray chunking (the real GPU lever; numerically neutral) ---------------
+# Every chunk is one dispatch of the renderer; the per-iteration operator count
+# scales with the number of chunks (10368 rays / 64 = 162 chunks vs / 1024 = 11).
+# Chunking does not change the result, only the dispatch overhead.  On CPU a
+# larger chunk is *slower* (1728 is 32% slower than 64), so the default is
+# device dependent: CPU keeps 64, CUDA uses 1024 (override to 2048/4096 here or
+# with --train-ray-chunk / --eval-ray-chunk).  The resolved values are recorded
+# in every cell.json and in the dry-run output.
+rays:
+  train_ray_chunk:
+    cpu: 64
+    cuda: 1024
+  eval_ray_chunk:
+    cpu: 64
+    cuda: 1024
+  allowed_max: 4096
+  note: "chunk size is numerically neutral; it only changes dispatch overhead"
+
+# ---- grid ----------------------------------------------------------------
+grid:
+  scans: [24, 37, 55, 65, 97]
+  view_counts: [3, 6, 12]
+  methods: [FixedSurface, FixedVolume, HardTypeExchange, ContinuousThickness]
+  split_seeds: [0, 1, 2]
+  iterations: 300
+  split_template: "{views}views_seed{seed}"
+  order: cost            # cost = (view_count, scan, method, seed): 3 views first
+                         # grid = (scan, view_count, method, seed)
+
+# ---- resume / outputs ----------------------------------------------------
+resume: true
+results_dir: results/dtu
+cache_dir: results/dtu/cache
+split_dir: results/dtu/splits
+initialization_dir: results/dtu/initialization
+runs_dir: results/dtu/runs
+manifest_path: results/dtu/runs_manifest_gpu1.json
+csv_path: dtu/dtu_cell_runs_gpu1.csv
+summary_path: results/logs/phase40_gpu1_summary.json
+log_dir: results/dtu/logs/gpu1
+
+# real initialisation only: every Phase 38 npz exists (5 scans x 3 view counts
+# x 3 seeds = 45 files).  Files whose name starts with "_" are the Phase 39
+# PLUMBING_ONLY stand-ins and are never used here.
+allow_plumbing_standin: false
+
+# ---- data ----------------------------------------------------------------
+image_size: [48, 36]
+eval_splits: [train, validation, test]
+train_view_ids_from_split: true
+
+# ---- training (identical to the Phase 39 full profile) -------------------
+iterations: 300
+methods: [FixedSurface, FixedVolume, HardTypeExchange, ContinuousThickness]
+appearance: constant
+
+# panel-6 consistent renderer (mode "fixed_node" = exact path with 6 nodes)
+# NOTE: `radius/scale/...` knobs here are the Phase 39 values; the *dtype* and the
+# *ray_chunk* are forced by the executor (dtype = execution.dtype, ray_chunk =
+# rays.train_ray_chunk[device]) and the resolved values are recorded in cell.json.
+train_renderer:
+  mode: fixed_node
+  panel_scheme: fixed_sigma
+  node_count: 6
+  tail_correction: none
+  depth_mode: center
+  max_active: 8
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+
+# evaluation renderer: different profile from the trainer (12 nodes vs 6) so a
+# renderer never grades itself
+eval_renderer:
+  mode: fixed_node
+  panel_scheme: fixed_sigma
+  node_count: 12
+  max_active: 12
+  tail_correction: none
+  depth_mode: center
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+
+# photo_only: DTU ships GT depth / point cloud / mask for evaluation only, so
+# no geometry term may enter the training loss.
+loss:
+  regime: photo_only
+  w_photometric: 1.0
+  w_depth: 0.0
+  w_normal: 0.0
+
+optimizer:
+  lr_center: 1.0e-2
+  lr_normal: 1.0e-2
+  lr_scale: 2.0e-2
+  lr_omega: 5.0e-2
+  lr_thickness: 2.0e-2
+  lr_appearance: 5.0e-2
+  h_min: 1.0e-5
+  h_max: 5.0e-2
+  grad_clip: 1.0
+  depth_field: center
+
+# ---- initialisation -> primitives (rules, no GT) -------------------------
+primitives:
+  target: 2000
+  min: 1000
+  max: 5000
+  radius_factor: 1.5
+  max_radius_mm: 60.0
+  init_thickness: 0.02
+  init_omega: 1.5
+  normal_rule: point_to_mean_training_camera_centre
+  underflow_rule: cycle_with_seeded_jitter
+  underflow_jitter_margin: 0.35
+  overflow_rule: seeded_uniform_subsample
+
+unit_frame:
+  rule: median_init_to_mean_training_camera_centre_distance_mm
+  min_mm: 100.0
+  max_mm: 5000.0
+
+near_far:
+  source: init_cloud
+  margin: 0.15
+
+# ---- per-iteration pixel grid (full resolution) --------------------------
+train_pixel_stride: 1
+eval_pixel_stride: 1
+figure_pixel_stride: 1
+
+# ---- evaluation (reference CPU path, GT depth is evaluation-only) --------
+# eval_placement: cpu | device.  "cpu" moves the trained model back to CPU and
+# reuses eggs_proto.dtu_training.evaluate_views unchanged, so the Phase 40
+# numbers are computed by exactly the Phase 39 code path.  "device" is not
+# implemented (see docs note in egg_proto/dtu_device.py).
+evaluation:
+  eval_placement: cpu
+  render_test_views: true
+  render_validation_views: true
+  render_train_views: false     # train-scope PSNR is in cell.json / the CSV
+  depth_mm: true                # z-depth in millimetres, GT PFM convention
+  masked_psnr: true             # mask = GT depth valid AND finite prediction
+  depth_dir_pattern: depth_map_{view:04d}.pfm
+
+# ---- prediction point cloud (Phase 41 geometry input) --------------------
+# Deterministic surface proxy: every primitive contributes its centre plus four
+# offsets at +-0.6 sigma along the tangent axes; the lattice offsets are kept if
+# the relative Gaussian density exp(-0.5 ||offset||^2) >= threshold, then one
+# point per 1 mm voxel is kept (first primitive index wins).  thresholds are
+# fixed by this config only -- never tuned on test GT.
+prediction_cloud:
+  rule: surface_proxy_offsets_then_voxel_dedupe
+  offsets_sigma: 0.6
+  relative_density_threshold: 0.25
+  voxel_mm: 1.0
+  max_points: 200000
+
+# ---- cost model (Phase 40 dry-run projection) ----------------------------
+# Measured anchors from Phase 39: one full-resolution iteration (10368 rays =
+# 6 views, 2000 primitives) cost 6.97 s (scan24) / 7.36 s (scan65) right after
+# the warm-up run; the least-squares fit of t_iter = (a + b * N) * R over the
+# Phase 39 anchors is a = 4.94e-4 s/ray, b = 1.07e-7 s/(ray * primitive).
+cost_model:
+  a_seconds_per_ray: 4.94e-4
+  b_seconds_per_ray_primitive: 1.07e-7
+  eval_seconds_per_ray: 3.8e-4
+  eval_views_fixed: 10          # 2 validation + 8 test views per cell
+  hard_type_exchange_overhead: 1.2
+  calibration:
+    # Measured on a shared CPU while the Phase 39 full profile was running:
+    # 10.51 s/iteration for 10368 rays x 2000 primitives (results/logs/
+    # phase39_full_run.log, 19:15:20).  Used only to report a pessimistic
+    # estimate next to the quiet-machine anchor.
+    measured_seconds_per_iteration: 10.51
+    measured_n_rays: 10368
+    measured_n_primitives: 2000
+    measured_source: results/logs/phase39_full_run.log
+
+# Neutral V100 estimate for the full grid (from the V100 decision report; the
+# report's per-iteration model, NOT a measurement of this grid).  Reported by
+# --dry-run next to the CPU projection and labelled external_estimate.
+external_estimates:
+  v100_full_grid_hours: [1.5, 3.0]
+  source: "V100 decision report: neutral estimate 1.5-3 h for the 180-cell grid"
+  measured: false
+  caveats: >-
+    not measured: assumes the same 100 iterations / 2000 primitives / float64
+    panel-6 renderer with train_ray_chunk 1024, evaluation left on CPU
+
+# ---- smoke subset (verification only; never a Phase 40 result) -----------
+# `--smoke` applies these overrides.  The default 100 iterations above are
+# never touched by the flag: the smoke cells are tagged PHASE40_SMOKE_REDUCED
+# in cell.json / the manifest / the CSV so they cannot be quoted as results.
+smoke:
+  iterations: 2
+  primitives_target: 1000
+  train_pixel_stride: 1
+  eval_pixel_stride: 1
+  render_train_views: false

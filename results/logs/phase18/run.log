@@ -1,0 +1,13 @@
+[21:30:23] phase 18 start
+[21:31:03] 20it high/every_step: 10 seeds (40s)
+[21:31:39] 20it high/every_5_steps: 10 seeds (77s)
+[21:32:15] 20it high/every_20_steps: 10 seeds (112s)
+[21:32:51] 20it high/every_50_steps: 10 seeds (148s)
+[21:33:27] 20it high/static_after_init: 10 seeds (185s)
+[21:34:06] 20it high/early_only: 10 seeds (223s)
+[21:35:00] 100it high/every_step: 3 seeds (277s)
+[21:35:42] 100it high/every_5_steps: 3 seeds (319s)
+[21:36:24] 100it high/every_20_steps: 3 seeds (361s)
+[21:37:07] 100it high/every_50_steps: 3 seeds (404s)
+[21:37:49] 100it high/static_after_init: 3 seeds (446s)
+[21:38:35] 100it high/early_only: 3 seeds (492s)

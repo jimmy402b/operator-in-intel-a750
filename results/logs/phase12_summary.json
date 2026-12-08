@@ -1,0 +1,32 @@
+{
+  "status": "not_completed",
+  "reason": "no real primitive dump available (EGGS/2DGS/3DGS export is not released in this workspace)",
+  "records": 1,
+  "n_candidates": 0,
+  "candidates": [],
+  "schema_path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\replay\\replay_schema.md",
+  "template_path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\replay\\replay_template.npz",
+  "template_summary": {
+    "n_gaussians": 0,
+    "n_surfels": 0,
+    "n_cameras": 1,
+    "resolution": [
+      2,
+      2
+    ],
+    "has_target_images": false,
+    "keys": [
+      "camera_directions",
+      "camera_far",
+      "camera_near",
+      "camera_origins",
+      "colors",
+      "covariances",
+      "means",
+      "meta",
+      "opacities"
+    ]
+  },
+  "elapsed_seconds": 0.16993780003394932,
+  "note": "a toy scene is never used as a stand-in for a real replay"
+}

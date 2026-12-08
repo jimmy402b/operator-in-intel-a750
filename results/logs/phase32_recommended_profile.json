@@ -1,0 +1,9 @@
+{
+  "panel_scheme": "fixed_sigma",
+  "node_count": 6,
+  "tail_correction": "none",
+  "dtype": "float64",
+  "sample_ratio": 6.0,
+  "grad_cosine": 0.9989683146892764,
+  "color_l1": 1.3187198894305176e-05
+}

@@ -1,0 +1,60 @@
+{
+  "experiment": "phase12",
+  "run_id": "phase12",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-06T17:22:17+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase12",
+    "dump_paths": [],
+    "candidate_dirs": [],
+    "max_primitives": 1000,
+    "max_rays": 1000,
+    "reference_rays": 1000,
+    "budgets": [
+      0.05,
+      0.1,
+      0.2,
+      1.0
+    ],
+    "policies": [
+      "GlobalTopRisk",
+      "RandomBudget"
+    ],
+    "render": {
+      "gl_nodes": 6,
+      "panel_sigmas": [
+        1.5,
+        3.0,
+        5.0
+      ],
+      "k_sigma_interval": 3.0,
+      "k_sigma_support": 5.0,
+      "risk_lambda": 1.0,
+      "risk_threshold": 0.02,
+      "overlap_threshold": 0.15,
+      "max_cheap_members": 4,
+      "max_panels_local": 32,
+      "max_prims_per_ray": 32,
+      "cull_alpha": 1e-07,
+      "ray_chunk": 128,
+      "dtype": "float64"
+    },
+    "schema_output": "results/replay/replay_schema.md",
+    "template_output": "results/replay/replay_template.npz",
+    "_config_path": "configs\\exp12.yaml"
+  }
+}

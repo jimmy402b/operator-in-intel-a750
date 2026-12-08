@@ -1,0 +1,90 @@
+{
+  "experiment": "phase1",
+  "run_id": "phase1",
+  "seed": 1000,
+  "environment": {
+    "timestamp": "2026-12-06T03:40:29+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 1,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase1",
+    "seed_base": 1000,
+    "seeds_per_group": 20,
+    "beta": 0.12,
+    "n_primitives": [
+      2,
+      4,
+      8
+    ],
+    "overlap_ratios": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "alpha": [
+      0.3,
+      0.7
+    ],
+    "color_diff": [
+      0.2,
+      0.8
+    ],
+    "compositions": [
+      "volumes",
+      "mixed",
+      "surfaces"
+    ],
+    "gradient": true,
+    "gap_sweep": {
+      "enabled": true,
+      "n_primitives": [
+        2,
+        8
+      ],
+      "gap_sigmas": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "alpha": 0.5,
+      "color_diff": 0.6,
+      "composition": "mixed",
+      "heterogeneous_beta": true
+    },
+    "render": {
+      "gl_nodes": 6,
+      "panel_sigmas": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "k_sigma_interval": 3.0,
+      "k_sigma_support": 5.0,
+      "risk_lambda": 1.0,
+      "risk_threshold": 0.02,
+      "overlap_threshold": 0.15,
+      "max_cheap_members": 4,
+      "max_prims_per_ray": 64,
+      "cull_alpha": 1e-07,
+      "ray_chunk": 64,
+      "dtype": "float64"
+    },
+    "_config_path": "configs\\exp01.yaml"
+  }
+}

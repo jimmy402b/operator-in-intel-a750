@@ -1,0 +1,82 @@
+{
+  "experiment": "phase11",
+  "run_id": "phase11",
+  "seed": 11000,
+  "environment": {
+    "timestamp": "2026-12-06T17:23:28+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 2,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase11",
+    "seed_base": 11000,
+    "warmups": 5,
+    "repeats": 10,
+    "resolution": [
+      32,
+      32
+    ],
+    "fov_deg": 40.0,
+    "camera_distance": 2.0,
+    "scenes": [
+      {
+        "name": "factor_full_mixed",
+        "kind": "factor",
+        "cls": "full_mixed"
+      },
+      {
+        "name": "factor_volume_volume_overlap",
+        "kind": "factor",
+        "cls": "volume_volume_overlap"
+      },
+      {
+        "name": "near_depth_cluster",
+        "kind": "phase2",
+        "cls": "near_depth_cluster"
+      },
+      {
+        "name": "surfel_over_volume",
+        "kind": "phase2",
+        "cls": "surfel_over_volume"
+      }
+    ],
+    "renderers": [
+      "fast",
+      "oracle",
+      "adaptive",
+      "GlobalTopRisk@0.05",
+      "GlobalTopRisk@0.10",
+      "GlobalTopRisk@0.20"
+    ],
+    "render": {
+      "gl_nodes": 6,
+      "panel_sigmas": [
+        1.5,
+        3.0,
+        5.0
+      ],
+      "k_sigma_interval": 3.0,
+      "k_sigma_support": 5.0,
+      "risk_lambda": 1.0,
+      "risk_threshold": 0.02,
+      "overlap_threshold": 0.15,
+      "max_cheap_members": 4,
+      "max_panels_local": 48,
+      "max_prims_per_ray": 32,
+      "cull_alpha": 1e-07,
+      "ray_chunk": 128,
+      "dtype": "float64"
+    },
+    "_config_path": "configs\\exp11.yaml"
+  }
+}

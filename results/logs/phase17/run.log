@@ -1,0 +1,10 @@
+[20:56:19] phase 17 start
+[20:59:39] cell0 100p 16x16 20it low: 5 seeds (200s)
+[21:02:58] cell0 100p 16x16 20it medium: 5 seeds (399s)
+[21:06:14] cell0 100p 16x16 20it high: 5 seeds (595s)
+[21:19:33] cell1 100p 32x32 100it medium: 3 seeds (1394s)
+[21:34:01] cell1 100p 32x32 100it high: 3 seeds (2262s)
+[21:52:44] cell2 100p 64x64 100it high: 1 seeds (3385s)
+[22:12:09] cell3 500p 16x16 100it high: 5 seeds (4551s)
+[22:40:15] cell4 500p 32x32 100it high: 2 seeds (6236s)
+[23:01:12] cell5 2000p 16x16 20it high: 3 seeds (7493s)

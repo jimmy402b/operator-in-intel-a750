@@ -1,0 +1,21 @@
+[19:27:13] mvsnet root: C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\MVSnet\mvsnet
+[19:27:13] official root: C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\80_数据集\dtu_mvs_official
+[19:27:13] archive dtu_training: exists=True size=20.45 GB C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\MVSnet\mvsnet\课程- dtu_training.zip
+[19:27:13] archive test_inputs: exists=True size=0.55 GB C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\MVSnet\mvsnet\preprocessed_inputs\dtu.zip
+[19:27:13] archive mvsnet_results: exists=True size=1.77 GB C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\MVSnet\mvsnet\results\dtu_evaluation.zip
+[19:27:13] archive Points: exists=True size=6.97 GB C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\80_数据集\dtu_mvs_official\Points.zip
+[19:27:13] archive SampleSet: exists=True size=6.91 GB C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\80_数据集\dtu_mvs_official\SampleSet.zip
+[19:27:13] archive Depths_raw: exists=True size=27.68 GB C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\80_数据集\dtu_mvs_official\Depths_raw.zip
+[19:27:13] archive Rectified: exists=True size=129.59 GB C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\80_数据集\dtu_mvs_official\Rectified.zip
+[19:27:14] archives expose 119 scans with images; 124 with STL; 124 with ObsMask; 49 shared camera files
+[19:27:14] manual-recommended scans present: [24, 37, 40, 55, 63, 65, 69, 83, 97]
+[19:27:14] scan24 extracted: 49 images, 49 GT depths, 49 cameras, 1 STL, 1 ObsMask
+[19:27:14] scan37 extracted: 49 images, 49 GT depths, 49 cameras, 1 STL, 1 ObsMask
+[19:27:14] scan55 extracted: 49 images, 49 GT depths, 49 cameras, 1 STL, 1 ObsMask
+[19:27:15] scan65 extracted: 49 images, 49 GT depths, 49 cameras, 1 STL, 1 ObsMask
+[19:27:15] scan97 extracted: 49 images, 49 GT depths, 49 cameras, 1 STL, 1 ObsMask
+[19:27:21] geometry check medians (mm): {'scan24': 0.6527741994095846, 'scan37': 0.8469559452633891, 'scan55': 0.5354598143667476, 'scan65': 0.5705047020254643, 'scan97': 0.6906892044623141}
+[19:27:22] manifest -> results\dtu\dtu_manifest.json
+[19:27:22] splits -> 5 files under results\dtu\splits
+[19:27:22] figure -> results\dtu\figures\camera_layout.png
+[19:27:22] inventory table -> results/tables/dtu/dtu_asset_inventory.csv (5 rows)

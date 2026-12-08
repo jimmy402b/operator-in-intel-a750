@@ -1,0 +1,22 @@
+# Phase 32 - fast renderer ablation and quality/cost Pareto (v0.5)
+experiment: phase32
+seed_base: 32000
+seed: 32000
+sizes: [100, 500]
+level: high
+resolution: [32, 32]
+camera_distance: 2.0
+fov_deg: 40.0
+node_counts: [4, 6, 8, 12, 16]
+panel_schemes: [fixed_sigma, adaptive_support, quantile_support]
+tail_modes: [none, analytic, extended]
+dtypes: [float64, float32]
+gradient_sizes: [100]
+target_grad_cosine: 0.99
+max_cost_ratio: 12.0
+
+render:
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+  max_active: 32
+  ray_chunk: 32

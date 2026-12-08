@@ -1,0 +1,294 @@
+{
+  "experiment": "phase35",
+  "n_rows": 620,
+  "cells": [
+    {
+      "n_primitives": 100,
+      "resolution": [
+        16,
+        16
+      ],
+      "iterations": [
+        20,
+        100,
+        500
+      ],
+      "seeds": 10
+    },
+    {
+      "n_primitives": 100,
+      "resolution": [
+        32,
+        32
+      ],
+      "iterations": [
+        20,
+        100
+      ],
+      "seeds": 10
+    },
+    {
+      "n_primitives": 100,
+      "resolution": [
+        64,
+        64
+      ],
+      "iterations": [
+        20
+      ],
+      "seeds": 10
+    },
+    {
+      "n_primitives": 500,
+      "resolution": [
+        16,
+        16
+      ],
+      "iterations": [
+        20,
+        100
+      ],
+      "seeds": 5
+    },
+    {
+      "n_primitives": 500,
+      "resolution": [
+        32,
+        32
+      ],
+      "iterations": [
+        20,
+        100
+      ],
+      "seeds": 5
+    },
+    {
+      "n_primitives": 500,
+      "resolution": [
+        64,
+        64
+      ],
+      "iterations": [
+        20
+      ],
+      "seeds": 5
+    }
+  ],
+  "methods": [
+    "ContinuousThickness",
+    "FixedSurface",
+    "FixedVolume",
+    "HardTypeExchange"
+  ],
+  "appearance": "sh1",
+  "reductions": [
+    "64x64 runs only 20 iterations: one 100-iteration run costs ~40 s (100p) to ~3 min (500p) on this CPU.",
+    "64x64 compares only the decisive pair (ContinuousThickness, FixedSurface).",
+    "500 iterations are evaluated only for 100p/16x16 (all four methods); 500p/16x16 runs 20 and 100 iterations.",
+    "500p/64x64 is 20 iterations of the decisive pair only."
+  ],
+  "diverged": 0,
+  "headline": {
+    "ContinuousThickness|100p|16x16|it20": {
+      "psnr": 40.85,
+      "depth_mae": 0.0057,
+      "wall_s": 0.73
+    },
+    "ContinuousThickness|100p|16x16|it100": {
+      "psnr": 46.48,
+      "depth_mae": 0.0026,
+      "wall_s": 3.08
+    },
+    "ContinuousThickness|100p|16x16|it500": {
+      "psnr": 46.91,
+      "depth_mae": 0.0024,
+      "wall_s": 14.45
+    },
+    "ContinuousThickness|100p|32x32|it20": {
+      "psnr": 40.8,
+      "depth_mae": 0.0058,
+      "wall_s": 2.15
+    },
+    "ContinuousThickness|100p|32x32|it100": {
+      "psnr": 46.86,
+      "depth_mae": 0.0023,
+      "wall_s": 11.19
+    },
+    "ContinuousThickness|100p|64x64|it20": {
+      "psnr": 41.06,
+      "depth_mae": 0.0057,
+      "wall_s": 10.26
+    },
+    "ContinuousThickness|500p|16x16|it20": {
+      "psnr": 35.11,
+      "depth_mae": 0.0092,
+      "wall_s": 1.2
+    },
+    "ContinuousThickness|500p|16x16|it100": {
+      "psnr": 36.8,
+      "depth_mae": 0.0072,
+      "wall_s": 5.79
+    },
+    "ContinuousThickness|500p|32x32|it20": {
+      "psnr": 35.71,
+      "depth_mae": 0.0093,
+      "wall_s": 5.69
+    },
+    "ContinuousThickness|500p|32x32|it100": {
+      "psnr": 37.64,
+      "depth_mae": 0.0067,
+      "wall_s": 28.65
+    },
+    "ContinuousThickness|500p|64x64|it20": {
+      "psnr": 35.85,
+      "depth_mae": 0.0092,
+      "wall_s": 33.77
+    },
+    "FixedSurface|100p|16x16|it20": {
+      "psnr": 41.37,
+      "depth_mae": 0.0053,
+      "wall_s": 0.7
+    },
+    "FixedSurface|100p|16x16|it100": {
+      "psnr": 48.44,
+      "depth_mae": 0.0017,
+      "wall_s": 2.95
+    },
+    "FixedSurface|100p|16x16|it500": {
+      "psnr": 49.99,
+      "depth_mae": 0.0014,
+      "wall_s": 14.12
+    },
+    "FixedSurface|100p|32x32|it20": {
+      "psnr": 41.17,
+      "depth_mae": 0.0057,
+      "wall_s": 2.52
+    },
+    "FixedSurface|100p|32x32|it100": {
+      "psnr": 49.26,
+      "depth_mae": 0.0018,
+      "wall_s": 10.29
+    },
+    "FixedSurface|100p|64x64|it20": {
+      "psnr": 41.36,
+      "depth_mae": 0.0055,
+      "wall_s": 11.71
+    },
+    "FixedSurface|500p|16x16|it20": {
+      "psnr": 35.85,
+      "depth_mae": 0.0077,
+      "wall_s": 1.25
+    },
+    "FixedSurface|500p|16x16|it100": {
+      "psnr": 37.81,
+      "depth_mae": 0.0051,
+      "wall_s": 5.64
+    },
+    "FixedSurface|500p|32x32|it20": {
+      "psnr": 35.71,
+      "depth_mae": 0.0077,
+      "wall_s": 5.93
+    },
+    "FixedSurface|500p|32x32|it100": {
+      "psnr": 39.09,
+      "depth_mae": 0.0044,
+      "wall_s": 27.42
+    },
+    "FixedSurface|500p|64x64|it20": {
+      "psnr": 35.8,
+      "depth_mae": 0.0076,
+      "wall_s": 34.69
+    },
+    "FixedVolume|100p|16x16|it20": {
+      "psnr": 39.96,
+      "depth_mae": 0.0073,
+      "wall_s": 0.7
+    },
+    "FixedVolume|100p|16x16|it100": {
+      "psnr": 44.26,
+      "depth_mae": 0.0044,
+      "wall_s": 2.93
+    },
+    "FixedVolume|100p|16x16|it500": {
+      "psnr": 44.84,
+      "depth_mae": 0.0038,
+      "wall_s": 14.1
+    },
+    "FixedVolume|100p|32x32|it20": {
+      "psnr": 39.51,
+      "depth_mae": 0.0078,
+      "wall_s": 2.55
+    },
+    "FixedVolume|100p|32x32|it100": {
+      "psnr": 44.75,
+      "depth_mae": 0.0042,
+      "wall_s": 10.19
+    },
+    "FixedVolume|500p|16x16|it20": {
+      "psnr": 34.08,
+      "depth_mae": 0.0147,
+      "wall_s": 1.26
+    },
+    "FixedVolume|500p|16x16|it100": {
+      "psnr": 35.01,
+      "depth_mae": 0.0124,
+      "wall_s": 5.66
+    },
+    "FixedVolume|500p|32x32|it20": {
+      "psnr": 34.15,
+      "depth_mae": 0.0148,
+      "wall_s": 6.07
+    },
+    "FixedVolume|500p|32x32|it100": {
+      "psnr": 35.65,
+      "depth_mae": 0.0113,
+      "wall_s": 27.69
+    },
+    "HardTypeExchange|100p|16x16|it20": {
+      "psnr": 39.95,
+      "depth_mae": 0.0071,
+      "wall_s": 0.82
+    },
+    "HardTypeExchange|100p|16x16|it100": {
+      "psnr": 44.19,
+      "depth_mae": 0.0045,
+      "wall_s": 3.57
+    },
+    "HardTypeExchange|100p|16x16|it500": {
+      "psnr": 45.46,
+      "depth_mae": 0.004,
+      "wall_s": 17.17
+    },
+    "HardTypeExchange|100p|32x32|it20": {
+      "psnr": 39.67,
+      "depth_mae": 0.0076,
+      "wall_s": 2.93
+    },
+    "HardTypeExchange|100p|32x32|it100": {
+      "psnr": 44.94,
+      "depth_mae": 0.0047,
+      "wall_s": 12.74
+    },
+    "HardTypeExchange|500p|16x16|it20": {
+      "psnr": 33.9,
+      "depth_mae": 0.0133,
+      "wall_s": 1.5
+    },
+    "HardTypeExchange|500p|16x16|it100": {
+      "psnr": 35.85,
+      "depth_mae": 0.011,
+      "wall_s": 6.77
+    },
+    "HardTypeExchange|500p|32x32|it20": {
+      "psnr": 34.22,
+      "depth_mae": 0.0136,
+      "wall_s": 7.25
+    },
+    "HardTypeExchange|500p|32x32|it100": {
+      "psnr": 36.73,
+      "depth_mae": 0.0099,
+      "wall_s": 33.86
+    }
+  },
+  "note": "the arm ran with the SH1 appearance branch (config written before Phase 33 established constant as the best branch); within-cell method comparisons are unaffected, absolute PSNR is ~1.3 dB below a constant-branch sweep"
+}

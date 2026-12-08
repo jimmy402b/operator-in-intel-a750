@@ -1,0 +1,18 @@
+{
+  "experiment": "phase36",
+  "status": "not_completed",
+  "schema_version": "0.4.0",
+  "schema_path": "results\\replay\\standard_replay_schema.md",
+  "template_path": "results\\replay\\standard_replay_template.npz",
+  "template_validation_errors": [],
+  "dataset_candidates": [
+    "DTU",
+    "Tanks&Temples",
+    "Mip-NeRF360",
+    "2DGS primitive dump",
+    "3DGS primitive dump",
+    "Vol3DGS primitive dump"
+  ],
+  "candidates_found": [],
+  "note": "no standard dataset or released primitive dump is available offline; reported as not_completed, no toy scene substituted"
+}

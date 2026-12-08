@@ -1,0 +1,18 @@
+﻿[03:32:50] phase 1 start: {'k_sigma_interval': 3.0, 'k_sigma_support': 5.0, 'panel_sigmas': (1.0, 2.0, 3.0, 4.0, 5.0), 'gl_nodes': 6, 'max_panels': 4096, 'risk_lambda': 1.0, 'risk_threshold': 0.02, 'overlap_threshold': 0.15, 'max_cheap_members': 4, 'max_panels_local': 48, 'max_prims_per_ray': 64, 'cull_alpha': 1e-07, 'ray_chunk': 64, 'dtype': 'float64', 'device': 'cpu'}
+[03:32:50] group 1/154 n=2 comp=volumes overlap=0.0 alpha=0.3 cdiff=0.2 (1s)
+[03:32:57] group 11/154 n=2 comp=mixed overlap=0.0 alpha=0.7 cdiff=0.8 (7s)
+[03:33:04] group 21/154 n=2 comp=surfaces overlap=0.25 alpha=0.7 cdiff=0.2 (14s)
+[03:33:10] group 31/154 n=2 comp=volumes overlap=0.5 alpha=0.7 cdiff=0.2 (20s)
+[03:33:17] group 41/154 n=2 comp=mixed overlap=1.0 alpha=0.3 cdiff=0.8 (27s)
+[03:33:24] group 51/154 n=4 comp=surfaces overlap=0.0 alpha=0.3 cdiff=0.2 (34s)
+[03:33:31] group 61/154 n=4 comp=volumes overlap=0.25 alpha=0.3 cdiff=0.2 (41s)
+[03:33:38] group 71/154 n=4 comp=mixed overlap=0.25 alpha=0.7 cdiff=0.8 (49s)
+[03:33:46] group 81/154 n=4 comp=surfaces overlap=0.5 alpha=0.7 cdiff=0.2 (56s)
+[03:33:54] group 91/154 n=4 comp=volumes overlap=1.0 alpha=0.7 cdiff=0.2 (64s)
+[03:34:02] group 101/154 n=8 comp=mixed overlap=0.0 alpha=0.3 cdiff=0.8 (72s)
+[03:34:10] group 111/154 n=8 comp=surfaces overlap=0.25 alpha=0.3 cdiff=0.2 (80s)
+[03:34:18] group 121/154 n=8 comp=volumes overlap=0.5 alpha=0.3 cdiff=0.2 (89s)
+[03:34:27] group 131/154 n=8 comp=mixed overlap=0.5 alpha=0.7 cdiff=0.8 (97s)
+[03:34:35] group 141/154 n=8 comp=surfaces overlap=1.0 alpha=0.7 cdiff=0.2 (105s)
+[03:34:44] group 151/154 n=8 comp=mixed overlap=0.0 alpha=0.5 cdiff=0.6 (114s)
+[03:34:49] phase 1 done in 119.1s

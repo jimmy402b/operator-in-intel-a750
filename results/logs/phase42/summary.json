@@ -1,0 +1,26 @@
+{
+  "status": "insufficient_data",
+  "data_sufficiency": {
+    "status": "insufficient_data",
+    "n_full_cells": 1,
+    "n_smoke_cells": 4,
+    "n_analysed_cells": 1,
+    "min_cells_for_analysis": 6,
+    "reason": "full Phase 40 cells in C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\runs: 1 (min_cells_for_analysis=6); smoke cells excluded: 4; cell dirs seen: 5",
+    "note": "Running the real Phase 42 analysis needs the Phase 40 server products copied into runs_dir (180 cells: 5 scans x 3 view counts x 4 methods x 3 seeds); the local runs directory currently holds only the pilot cells."
+  },
+  "tables": {
+    "dtu_thickness_summary.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\tables\\dtu_thickness_summary.csv",
+    "dtu_thickness_views.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\tables\\dtu_thickness_views.csv",
+    "dtu_pareto.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\tables\\dtu_pareto.csv"
+  },
+  "figures": {
+    "thickness_histograms.png": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\thickness_histograms.png",
+    "thickness_vs_views.png": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\thickness_vs_views.png",
+    "geometry_appearance_pareto.png": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\geometry_appearance_pareto.png"
+  },
+  "thickness_json": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\logs\\phase42_thickness.json",
+  "summary_json": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\logs\\phase42_summary.json",
+  "selftest_passed": true,
+  "elapsed_seconds": 1.2966160774230957
+}

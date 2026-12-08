@@ -1,0 +1,7 @@
+asset,dataset,status,reason,schema_version
+DTU,DTU,not_completed,"no dataset files, no released primitive dump, no network access offline",0.4.0
+Tanks&Temples,Tanks&Temples,not_completed,"no dataset files, no released primitive dump, no network access offline",0.4.0
+Mip-NeRF360,Mip-NeRF360,not_completed,"no dataset files, no released primitive dump, no network access offline",0.4.0
+2DGS primitive dump,2DGS primitive dump,not_completed,"no dataset files, no released primitive dump, no network access offline",0.4.0
+3DGS primitive dump,3DGS primitive dump,not_completed,"no dataset files, no released primitive dump, no network access offline",0.4.0
+Vol3DGS primitive dump,Vol3DGS primitive dump,not_completed,"no dataset files, no released primitive dump, no network access offline",0.4.0

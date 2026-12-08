@@ -1,0 +1,79 @@
+# Phase 33 - appearance branch and renderer consistency (v0.5)
+experiment: phase33
+seed_base: 33000
+n_primitives: 100
+init_thickness: 2.0e-2
+camera_distance: 2.0
+fov_deg: 40.0
+h_min: 1.0e-5
+h_max: 0.25
+exchange_every: 5
+exchange_patience: 2
+gt_nodes: 32
+
+jitter:
+  center: 0.04
+  normal: 0.15
+  scale: 0.15
+  omega: 0.15
+  color: 0.12
+
+loss:
+  name: photo_depth_normal
+  w_photometric: 1.0
+  w_depth: 0.25
+  w_normal: 0.05
+
+render:
+  panel_scheme: fixed_sigma
+  node_count: 6
+  tail_correction: none
+  dtype: float64
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+  max_active: 32
+  ray_chunk: 64
+
+arms:
+  - name: grid16
+    resolution: [16, 16]
+    seeds: 10
+    levels: [low, medium, high]
+    iterations: [20, 100]
+    combos:
+      - {method: FixedSurface, appearance: constant, train_mode: fast}
+      - {method: FixedSurface, appearance: sh1, train_mode: fast}
+      - {method: FixedVolume, appearance: constant, train_mode: fast}
+      - {method: HardTypeExchange, appearance: constant, train_mode: fast}
+      - {method: ContinuousThickness, appearance: constant, train_mode: fast}
+      - {method: ContinuousThickness, appearance: sh1, train_mode: fast}
+      - {method: ContinuousThickness, appearance: sh2, train_mode: fast}
+
+  - name: grid32
+    resolution: [32, 32]
+    seeds: 5
+    levels: [low, medium, high]
+    iterations: [20, 100]
+    combos:
+      - {method: FixedSurface, appearance: constant, train_mode: fast}
+      - {method: ContinuousThickness, appearance: constant, train_mode: fast}
+      - {method: ContinuousThickness, appearance: sh1, train_mode: fast}
+
+  - name: consistency
+    resolution: [16, 16]
+    seeds: 10
+    levels: [low, medium, high]
+    iterations: [20, 100]
+    combos:
+      - {method: ContinuousThickness, appearance: sh1, train_mode: fast}
+      - {method: ContinuousThickness, appearance: sh1, train_mode: fixed_node, node_count: 6}
+      - {method: FixedSurface, appearance: constant, train_mode: fast}
+      - {method: FixedSurface, appearance: constant, train_mode: fixed_node, node_count: 6}
+
+  - name: oracle
+    resolution: [16, 16]
+    seeds: 10
+    levels: [high]
+    iterations: [20, 100]
+    combos:
+      - {method: OracleContinuous, appearance: sh1, train_mode: exact}

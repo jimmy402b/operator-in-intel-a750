@@ -1,0 +1,13 @@
+{
+  "experiment": "phase26",
+  "n_records": 2000,
+  "seeds": 10,
+  "steps": 40,
+  "hard_vs_continuous_flicker_ratio": 2.673048240226369,
+  "continuous_alpha_flicker_mean": 0.0016877118956710215,
+  "hard_alpha_flicker_mean": 0.0045113353127325334,
+  "learnable_h_final_mean": 0.00010642623366354266,
+  "learnable_loss_drop": 0.037426380298164086,
+  "nan_total": 0,
+  "diverged_total": 0
+}

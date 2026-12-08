@@ -1,0 +1,167 @@
+{
+  "experiment": "phase17",
+  "run_id": "phase17",
+  "seed": 17000,
+  "environment": {
+    "timestamp": "2026-12-06T20:56:19+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 3,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase17",
+    "seed_base": 17000,
+    "surfel_fraction": 0.3,
+    "fov_deg": 40.0,
+    "camera_distance": 2.0,
+    "methods_core": [
+      "FastFull",
+      "TopRisk10",
+      "Random10"
+    ],
+    "methods_full": [
+      "FastFull",
+      "OracleFull",
+      "TopRisk5",
+      "TopRisk10",
+      "TopRisk20",
+      "Random10"
+    ],
+    "cells": [
+      {
+        "primitives": 100,
+        "resolution": [
+          16,
+          16
+        ],
+        "iterations": 20,
+        "levels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "seeds": 5,
+        "methods": "methods_full"
+      },
+      {
+        "primitives": 100,
+        "resolution": [
+          32,
+          32
+        ],
+        "iterations": 100,
+        "levels": [
+          "medium",
+          "high"
+        ],
+        "seeds": 3,
+        "methods": "methods_core"
+      },
+      {
+        "primitives": 100,
+        "resolution": [
+          64,
+          64
+        ],
+        "iterations": 100,
+        "levels": [
+          "high"
+        ],
+        "seeds": 1,
+        "methods": "methods_core"
+      },
+      {
+        "primitives": 500,
+        "resolution": [
+          16,
+          16
+        ],
+        "iterations": 100,
+        "levels": [
+          "high"
+        ],
+        "seeds": 5,
+        "methods": "methods_core"
+      },
+      {
+        "primitives": 500,
+        "resolution": [
+          32,
+          32
+        ],
+        "iterations": 100,
+        "levels": [
+          "high"
+        ],
+        "seeds": 2,
+        "methods": "methods_core"
+      },
+      {
+        "primitives": 2000,
+        "resolution": [
+          16,
+          16
+        ],
+        "iterations": 20,
+        "levels": [
+          "high"
+        ],
+        "seeds": 3,
+        "methods": "methods_core"
+      }
+    ],
+    "reduction_reason": "Measured CPU cost per iteration (float64, this machine): 100p/16x16 0.25 s, 100p/32x32 0.2-0.3 s, 100p/64x64 ~0.8 s, 500p/16x16 ~0.4 s, 500p/32x32 1.5-1.6 s, 500p/64x64 5.3-6.0 s, 2000p/16x16 4.4-4.8 s. The full grid (3 sizes x 3 resolutions x 3 iteration budgets x 3 budgets x >=3 seeds) would need ~15 h. Reductions: the 2000-primitive 100-iteration cell is dropped (480 s per single run) and replaced by a 20-iteration cell with 3 seeds; the 500-primitive 32x32 cell runs the core three methods with 2 seeds and high overlap only; the 100-primitive long cells use 1-3 seeds. The 500-primitive / 100-iteration / >=5-seed requirement is met by the 500p/16x16 cell; the 10-seed 100p/16x16/20 baseline is Phase 16 (same setting, all six methods).",
+    "risk_schedule": "every_step",
+    "eval_every": 1,
+    "jitter": {
+      "center": 0.04,
+      "opacity": 0.12,
+      "color": 0.12,
+      "scale": 0.15,
+      "normal": 0.15
+    },
+    "optim": {
+      "iterations": 20,
+      "lr_center": 0.01,
+      "lr_scale": 0.02,
+      "lr_opacity": 0.05,
+      "lr_color": 0.05,
+      "lr_normal": 0.02,
+      "w_color": 1.0,
+      "w_depth": 0.25,
+      "w_normal": 0.05,
+      "reg_scale": 0.001,
+      "reg_opacity": 0.001,
+      "dtype": "float64"
+    },
+    "render": {
+      "gl_nodes": 6,
+      "panel_sigmas": [
+        1.5,
+        3.0,
+        5.0
+      ],
+      "k_sigma_interval": 3.0,
+      "k_sigma_support": 5.0,
+      "risk_lambda": 1.0,
+      "risk_threshold": 0.02,
+      "overlap_threshold": 0.15,
+      "max_cheap_members": 4,
+      "max_panels_local": 16,
+      "max_prims_per_ray": 12,
+      "cull_alpha": 0.001,
+      "ray_chunk": 256,
+      "dtype": "float64"
+    },
+    "_config_path": "configs\\exp17.yaml"
+  }
+}

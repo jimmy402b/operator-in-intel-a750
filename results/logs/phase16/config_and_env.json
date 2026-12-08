@@ -1,0 +1,95 @@
+{
+  "experiment": "phase16",
+  "run_id": "phase16",
+  "seed": 16000,
+  "environment": {
+    "timestamp": "2026-12-06T20:56:19+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 3,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase16",
+    "seed_base": 16000,
+    "n_primitives": 100,
+    "surfel_fraction": 0.3,
+    "resolution": [
+      16,
+      16
+    ],
+    "fov_deg": 40.0,
+    "camera_distance": 2.0,
+    "levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "iterations": 20,
+    "seeds": 10,
+    "methods": [
+      "FastFull",
+      "OracleFull",
+      "TopRisk5",
+      "TopRisk10",
+      "TopRisk20",
+      "Random5",
+      "Random10",
+      "Random20",
+      "UniformDepth10",
+      "OracleErrorTop10"
+    ],
+    "analysis_only_seeds": 3,
+    "risk_schedule": "every_step",
+    "eval_every": 1,
+    "jitter": {
+      "center": 0.04,
+      "opacity": 0.12,
+      "color": 0.12,
+      "scale": 0.15,
+      "normal": 0.15
+    },
+    "optim": {
+      "iterations": 20,
+      "lr_center": 0.01,
+      "lr_scale": 0.02,
+      "lr_opacity": 0.05,
+      "lr_color": 0.05,
+      "lr_normal": 0.02,
+      "w_color": 1.0,
+      "w_depth": 0.25,
+      "w_normal": 0.05,
+      "reg_scale": 0.001,
+      "reg_opacity": 0.001,
+      "dtype": "float64"
+    },
+    "render": {
+      "gl_nodes": 6,
+      "panel_sigmas": [
+        1.5,
+        3.0,
+        5.0
+      ],
+      "k_sigma_interval": 3.0,
+      "k_sigma_support": 5.0,
+      "risk_lambda": 1.0,
+      "risk_threshold": 0.02,
+      "overlap_threshold": 0.15,
+      "max_cheap_members": 4,
+      "max_panels_local": 16,
+      "max_prims_per_ray": 16,
+      "cull_alpha": 0.001,
+      "ray_chunk": 64,
+      "dtype": "float64"
+    },
+    "_config_path": "configs\\exp16.yaml"
+  }
+}

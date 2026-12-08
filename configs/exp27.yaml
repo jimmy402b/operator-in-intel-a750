@@ -1,0 +1,55 @@
+# Phase 27 - continuous optimisation (v0.4, Route B)
+experiment: phase27
+seed_base: 27000
+seeds: 10
+n_primitives: 100
+levels: [low, medium, high]
+resolutions: [[16, 16], [32, 32]]
+iteration_grid: [20, 100]
+methods:
+  - FixedSurface
+  - FixedVolume
+  - HardTypeExchange
+  - ContinuousThickness
+  - OracleContinuous
+init_thickness: 2.0e-2
+camera_distance: 2.0
+fov_deg: 40.0
+oracle_seed_cap_32x32: 5
+reductions:
+  - "OracleContinuous at 32x32 is limited to 20 iterations and 5 seeds: the exact renderer costs ~1.7 s/iteration at 1024 rays (~50x the fast path)."
+  - "Every other cell uses the full manual grid (10 seeds, both resolutions, 20 and 100 iterations)."
+
+jitter:
+  center: 0.04
+  normal: 0.15
+  scale: 0.15
+  omega: 0.15
+  color: 0.12
+
+optim:
+  lr_center: 0.01
+  lr_normal: 0.01
+  lr_scale: 0.02
+  lr_omega: 0.05
+  lr_thickness: 0.02
+  lr_color: 0.05
+  w_color: 1.0
+  w_depth: 0.25
+  w_normal: 0.05
+  grad_clip: 1.0
+  exchange_every: 5
+  exchange_patience: 2
+  exchange_threshold: 0.0
+  h_min: 1.0e-5
+  h_max: 0.25
+
+render:
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  gl_nodes: 16
+  max_active: 32
+  cull_footprint: 1.0e-9
+  ray_chunk: 64
+  dtype: float64
+  mode: exact

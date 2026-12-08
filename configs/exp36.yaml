@@ -1,0 +1,24 @@
+# Phase 36 - standard dataset / real primitive replay (v0.5)
+experiment: phase36
+seed_base: 36000
+
+replay_dir: results/replay
+base_dir: eggs_cpu_proto
+dump_globs:
+  - "results/replay/*.npz"
+  - "results/replay/dumps/*.npz"
+  - "data/*.npz"
+  - "../data/*.npz"
+  - "../data/dtu/*.npz"
+  - "../data/tanks_and_temples/*.npz"
+  - "../data/mipnerf360/*.npz"
+
+render:
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  gl_nodes: 24
+  max_active: 32
+  cull_footprint: 1.0e-9
+  ray_chunk: 64
+  dtype: float64
+  mode: exact

@@ -1,0 +1,16 @@
+{
+  "experiment": "phase41",
+  "mode": "runs",
+  "n_runs": 1,
+  "selftest_passed": true,
+  "tables": {
+    "view_metrics": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_view_metrics.csv",
+    "geometry_metrics": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_geometry_metrics.csv",
+    "statistics": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_statistics.csv"
+  },
+  "figures": [
+    "results\\dtu\\figures\\phase41_selftest_geometry.png",
+    "results\\dtu\\figures\\phase41_selftest_depth.png"
+  ],
+  "metrics_json": "results\\dtu\\logs\\phase41_metrics.json"
+}

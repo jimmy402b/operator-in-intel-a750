@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eggs-proto"
+version = "0.1.0"
+description = "CPU reference implementation of EGGS-style hybrid 2D/3D Gaussian compositing with an overlap-aware adaptive renderer"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "pyarrow>=12",
+    "matplotlib>=3.7",
+    "pyyaml>=6",
+    "torch>=2.0",
+    "pytest>=7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

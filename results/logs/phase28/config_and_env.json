@@ -1,0 +1,102 @@
+{
+  "experiment": "phase28",
+  "run_id": "phase28_scale_sweep",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-07T03:19:32+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase28",
+    "seed_base": 28000,
+    "seeds": 5,
+    "renderer_seed": 28200,
+    "init_thickness": 0.02,
+    "renderer_sizes": [
+      100,
+      500,
+      2000
+    ],
+    "renderer_resolutions": [
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "optim_sizes": [
+      100,
+      500
+    ],
+    "optim_resolutions": [
+      [
+        32,
+        32
+      ]
+    ],
+    "optim_levels": [
+      "low",
+      "high"
+    ],
+    "optim_iterations": [
+      20,
+      100
+    ],
+    "optim_methods": [
+      "FixedSurface",
+      "FixedVolume",
+      "ContinuousThickness"
+    ],
+    "reductions": [
+      "Renderer-only reference check uses an adaptive sampling budget (4 rays x 32768 samples for <=500 primitives, 2 rays x 8192 samples at 2000 primitives) because the dense reference costs O(n_primitives x samples).",
+      "Optimisation sweep uses 3 of the 5 methods (FixedSurface, FixedVolume, ContinuousThickness): HardTypeExchange and OracleContinuous are already measured at 100 primitives in Phase 27 and their scale extension would triple the CPU budget without adding a new comparison.",
+      "Optimisation resolution is fixed at 32x32; the 64x64 cell is renderer-only, because one 100-iteration run at 500 primitives / 64x64 costs ~260 s on this CPU."
+    ],
+    "jitter": {
+      "center": 0.04,
+      "normal": 0.15,
+      "scale": 0.15,
+      "omega": 0.15,
+      "color": 0.12
+    },
+    "optim": {
+      "lr_center": 0.01,
+      "lr_normal": 0.01,
+      "lr_scale": 0.02,
+      "lr_omega": 0.05,
+      "lr_thickness": 0.02,
+      "lr_color": 0.05,
+      "w_color": 1.0,
+      "w_depth": 0.25,
+      "w_normal": 0.05,
+      "grad_clip": 1.0,
+      "h_min": 1e-05,
+      "h_max": 0.25
+    },
+    "render": {
+      "k_sigma_support": 6.0,
+      "k_sigma_panel": 6.0,
+      "gl_nodes": 16,
+      "max_active": 32,
+      "cull_footprint": 1e-09,
+      "ray_chunk": 64,
+      "dtype": "float64",
+      "mode": "exact"
+    },
+    "_config_path": "configs\\exp28.yaml"
+  }
+}

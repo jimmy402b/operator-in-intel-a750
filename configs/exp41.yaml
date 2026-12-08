@@ -1,0 +1,89 @@
+# Phase 41 - DTU geometry + appearance metrics (evaluation only, no training).
+# Reads the Phase 40 runs manifest; if it is missing/empty the script runs the
+# known-answer selftest and still writes the metric tables and the JSON log.
+experiment: phase41
+seed_base: 41000
+
+results_dir: results/dtu
+cache_dir: results/dtu/cache
+splits_dir: results/dtu/splits
+
+# Phase 40 output manifest (JSON: list of runs or {"runs": [...]}; CSV also accepted).
+# The manifest does not exist yet: the script then prints a clear message and runs
+# the selftest (that is expected, not an error).
+runs_manifest: results/dtu/runs_manifest.json
+default_split: 6views_seed0
+
+scans: [24, 37, 55, 65, 97]
+render_size: [48, 36]        # training / evaluation rendering resolution
+gt_depth_size: [160, 128]    # native GT depth map resolution (intrinsics frame)
+
+geometry:
+  max_points: 200000          # per-cloud budget before every kd-tree query (pred and GT identical)
+  thresholds_mm: [1.0, 2.0, 5.0]
+  coverage_radius_mm: 1.0
+  voxel_mm: 1.0               # voxel rule shared by both directions when deduplication is on
+  voxel_downsample: false     # default off; the random subsample budget is used instead
+  normal_threshold_degrees: 10.0
+  # normal error pairing: nearest-neighbour pair + distance gate.  On the 200k-vs-200k
+  # control a 0.5 mm gate excludes 59% of the pairs while leaving the median unchanged
+  # (the median is dominated by the official STL normal noise floor, ~22.8 deg), so the
+  # config uses 1.0 mm (keeps ~87%, excludes ~13%): see phase41_metrics.json
+  # selftest.checks.independent_sample_gated / stl_normal_noise_floor.
+  normal_max_match_distance_mm: 1.0
+  normal_min_pair_fraction: 0.05   # fewer surviving pairs than this -> insufficient_pairs + NaN
+  obs_mask_margin_mm: 10.0    # total margin; the shipped mask already carries its own 10 mm
+  seed: 41
+
+appearance:
+  data_range: 1.0
+  ssim_window: 11
+  ssim_sigma: 1.5
+  lpips: unavailable          # not installed in this CPU environment -> reported as a string
+
+depth:
+  delta_thresholds: [1.25, 1.5625, 1.953125]
+  backface_cull: false
+
+statistics:
+  alpha: 0.05
+  bootstrap: 0                # 0 -> student-t 95% CI (deterministic); >0 -> percentile bootstrap
+  min_pairs: 5
+  compare_pairs: []           # e.g. [["eggs_hybrid", "eggs_fast"]] once Phase 40 methods exist
+
+selftest:
+  enabled: true
+  scan: 24
+  max_points: 200000
+  shifts_mm: [2.0, 5.0]
+  test_views: [17, 19, 22]    # test views of the 6views_seed0 split for scan24
+  noise_sigma: 0.05
+  seed: 41000
+  normal_gate_sweep_mm: [0.2, 0.5, 1.0, 2.0]   # gate ablation incl. an insufficient-pairs case
+  stl_noise_floor_gate_mm: 1.0
+  sphere_radius_mm: 100.0      # exact-normal known answer (curvature bound ~0.29 deg at 0.5 mm)
+  control_max_points: [200000, 500000]   # density control for the normal gate
+
+note: |
+  Masked appearance metrics use mask = (GT depth valid) AND (GT point-cloud z-buffer
+  coverage) at 48x36. DTU ships no official per-pixel foreground mask in the archives
+  available here; the mask is evaluation-only and identical for every method.
+
+  Normal error convention (see normal_definition in the JSON): orientation-invariant
+  arccos(|cos|) on nearest-neighbour pairs, with a distance gate; excluded pairs are
+  reported as frac_pairs_excluded and insufficient_pairs is flagged (metrics NaN) when
+  fewer than normal_min_pair_fraction of the GT points survive the gate. The official
+  STL normal field itself has a measured ~22.8 deg neighbour dispersion, so on this
+  asset a nearest-neighbour normal metric cannot go below that floor; exact-normal
+  synthetic controls do reach ~0.2 deg.
+
+  Geometry uses the official DTU STL cloud (gt_cloud/stlXXX_total.ply) as GT. Two
+  variants are always reported: before and after the official ObsMask voxel mask
+  (mask/ObsMaskXXX_10.mat), i.e. the official accuracy-protocol mask.
+
+  LPIPS is deliberately unavailable: the function raises NotImplementedError and the
+  result JSON carries "lpips": "unavailable" instead of a fabricated number.
+
+  Sampling: prediction and GT clouds are randomly subsampled (without replacement,
+  fixed seed) to max_points=200000 before any nearest-neighbour query; actual point
+  counts are recorded in the CSV/JSON outputs.

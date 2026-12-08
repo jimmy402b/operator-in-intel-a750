@@ -1,0 +1,42 @@
+{
+  "experiment": "phase32",
+  "n_profiles": 90,
+  "n_rows": 180,
+  "sizes": [
+    100,
+    500
+  ],
+  "node_counts": [
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "panel_schemes": [
+    "fixed_sigma",
+    "adaptive_support",
+    "quantile_support"
+  ],
+  "tail_modes": [
+    "none",
+    "analytic",
+    "extended"
+  ],
+  "dtypes": [
+    "float64",
+    "float32"
+  ],
+  "target_grad_cosine": 0.99,
+  "max_cost_ratio": 12.0,
+  "recommended": {
+    "panel_scheme": "fixed_sigma",
+    "node_count": 6,
+    "tail_correction": "none",
+    "dtype": "float64",
+    "sample_ratio": 6.0,
+    "grad_cosine": 0.9989683146892764,
+    "color_l1": 1.3187198894305176e-05
+  },
+  "fast_color_l1": NaN
+}

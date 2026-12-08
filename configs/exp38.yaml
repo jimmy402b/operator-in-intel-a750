@@ -1,0 +1,106 @@
+# Phase 38 - DTU sparse initialization (image-only triangulation with known cameras).
+#
+# Red line: initialization uses ONLY training-view RGB images + known DTU cameras.
+# `depth/` (GT depth), `gt_cloud/` (official STL) and `mask/` never enter this path;
+# GT is read only by the `evaluation only` report, after each .npz has been written.
+#
+# Every threshold below is a fixed rule copied verbatim into each .npz `meta_json`.
+# None of them was tuned on test GT (see the note at the bottom).
+
+experiment: phase38
+seed_base: 38000
+
+cache_dir: results/dtu/cache
+results_dir: results/dtu
+
+scans: [24, 37, 55, 65, 97]
+view_counts: [3, 6, 12]
+split_seeds: [0, 1, 2]
+
+figure_scan: 24
+figure_views: 12
+figure_seed: 0
+
+# ---- matching frame -------------------------------------------------------
+match_size: [640, 512]        # Harris / patch matching resolution
+camera_image_size: [160, 128]  # pixel frame of the *_cam.txt intrinsics
+lighting: 3
+
+# ---- depth hypothesis sweep (millimetres, camera-frame z) -----------------
+depth_min_mm: 400.0
+depth_max_mm: 1100.0
+n_depth_coarse: 20            # coarse grid over the full interval
+n_depth_mid: 10               # refine inside +-0.75 coarse steps
+n_depth_fine: 8               # refine inside +-0.75 mid steps
+n_depth_front: 8              # front-most (free-space) probes
+
+# ---- photometric gate -----------------------------------------------------
+patch_radius: 2               # 5x5 patch
+min_patch_std: 0.02           # reject flat patches
+patch_residual_max: 0.55      # sqrt(2-2NCC) => NCC >= 0.85 for a match
+support_residual_max: 0.55    # same gate for multi-view support
+
+# ---- front-most consistent depth -----------------------------------------
+front_most_ratio: 1.15
+front_most_margin: 0.02
+
+# ---- Harris keypoints -----------------------------------------------------
+harris_k: 0.04
+harris_block: 5
+nms_radius: 2
+min_response_ratio: 1.0e-5       # relative to the strongest corner of the image
+grid_cell_px: 24
+max_per_cell: 12
+max_keypoints: 2400
+
+# ---- pairs / verification -------------------------------------------------
+partner_max_angle_deg: 55.0
+max_partners: 4
+max_candidates_per_pair: 300
+min_support_ratio: 0.25        # min_support = max(abs, ceil(ratio * n_views))
+min_support_abs: 2
+lr_check_px: 5.0               # feature repeatability (left-right) tolerance
+consensus_radius_mm: 6.0       # independent pairs must agree in 3D
+consensus_min_distinct_views: 2
+max_reproject_views: 3
+reproject_search_px: 2
+
+# ---- deduplication / volume target ---------------------------------------
+voxel_size_mm: 4.0
+max_points: 4000
+min_points_target: 600
+max_attempts: 3
+relaxation_factor: 1.35
+
+# ---- fixed per-view-count profile ----------------------------------------
+# Rationale (fixed rule, not a per-scan tuning): the spread split can place the 3
+# training views up to ~100 deg apart, so a single gate cannot serve every view count.
+# With 12 views the multi-view check is the safety net; with 3 views there is almost
+# no redundant confirmation, so denser keypoints, a larger pair budget and (only for
+# 3 views) the 3D-coincidence filter is switched off in favour of the pixel-level
+# left-right repeatability check.
+view_profiles:
+  3:
+    max_keypoints: 3000
+    max_candidates_per_pair: 900
+    max_partners: 2
+    consensus_min_distinct_views: 1
+    max_points: 2000
+    min_points_target: 300
+  6:
+    max_keypoints: 2600
+    max_candidates_per_pair: 500
+    max_partners: 3
+    consensus_radius_mm: 8.0
+  12:
+    max_keypoints: 2400
+    max_candidates_per_pair: 300
+    max_partners: 4
+    consensus_radius_mm: 6.0
+
+note: |
+  Fixed thresholds, no GT tuning: the values were chosen from image-only statistics
+  (number of surviving points, visibility distribution, patch residual and reprojection
+  error) while the task required 800..4000 points per initialization.  The evaluation
+  only GT report (`eval_only_*` columns) is produced after the .npz files are written
+  and was not used to adjust any threshold.

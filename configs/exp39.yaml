@@ -1,0 +1,169 @@
+# Phase 39 - DTU smoke test on the v0.5 continuous surface-volume stack.
+#
+# One cell = (scan, method): 6 training views (splits: 6views_seed0), 100
+# iterations, 3 methods (FixedSurface / FixedVolume / ContinuousThickness) with
+# the panel-6 consistent renderer and the constant appearance branch.  DTU GT
+# depth is loaded for evaluation only.
+#
+# Two run profiles (see `run:` at the bottom):
+#   * `smoke` (default) - CPU-reduced pipeline self-check, ~1/6 of the cost;
+#   * `full`           - the Phase 39 specification: 10368 rays x 2000 primitives
+#                        per iteration, 6 cells (2 scans x 3 methods) x 100 it.
+#                        Measured anchor (one full-resolution iteration right
+#                        after a warm-up run, ContinuousThickness, both scans):
+#                        6.97 s (scan24) / 7.36 s (scan65) per iteration
+#                        => ~75 min wall-clock on a quiet CPU, ~100 min when
+#                        other jobs share the machine.
+# Every output JSON records which profile was used; only `full` numbers are
+# Phase 39 results.  Train/test PSNR always comes from the eval renderer, never
+# from the training renderer.
+experiment: phase39
+phase: 39_dtu_smoke
+seed_base: 39000
+
+# ---- data ------------------------------------------------------------------
+results_dir: results/dtu
+cache_dir: results/dtu/cache
+split_dir: results/dtu/splits
+initialization_dir: results/dtu/initialization
+scans: [24, 65]
+view_split: 6views_seed0
+view_count: 6
+image_size: [48, 36]
+eval_splits: [train, validation, test]
+
+# ---- training --------------------------------------------------------------
+iterations: 100
+methods: [FixedSurface, FixedVolume, ContinuousThickness]
+appearance: constant
+
+# panel-6 consistent renderer (mode "fixed_node" = exact path with 6 nodes)
+train_renderer:
+  mode: fixed_node
+  panel_scheme: fixed_sigma
+  node_count: 6
+  tail_correction: none
+  depth_mode: center
+  dtype: float64
+  max_active: 8
+  ray_chunk: 64
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+
+# evaluation renderer: different profile from the trainer (3*pid nodes vs 6,
+# larger top-k) so a renderer never grades itself.  mode "exact" is available
+# but ~20x the cost at node_count 32 / max_active 32.
+eval_renderer:
+  mode: fixed_node
+  panel_scheme: fixed_sigma
+  node_count: 12
+  max_active: 12
+  tail_correction: none
+  depth_mode: center
+  dtype: float64
+  ray_chunk: 64
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+
+# photo_only: DTU ships GT depth / point cloud / mask for evaluation only, so
+# no geometry term may enter the training loss.
+loss:
+  regime: photo_only
+  w_photometric: 1.0
+  w_depth: 0.0
+  w_normal: 0.0
+
+optimizer:
+  lr_center: 1.0e-2
+  lr_normal: 1.0e-2
+  lr_scale: 2.0e-2
+  lr_omega: 5.0e-2
+  lr_thickness: 2.0e-2
+  lr_appearance: 5.0e-2
+  h_min: 1.0e-5
+  h_max: 5.0e-2
+  grad_clip: 1.0
+  depth_field: center
+
+# ---- initialisation -> primitives (rules, no GT) ---------------------------
+primitives:
+  target: 2000
+  min: 1000
+  max: 5000
+  radius_factor: 1.5           # radius = factor * median nearest-neighbour spacing (mm)
+  max_radius_mm: 60.0
+  init_thickness: 0.02         # unit frame (1 = frame scale, ~485 mm on scan24)
+  init_omega: 1.5
+  normal_rule: point_to_mean_training_camera_centre
+  underflow_rule: cycle_with_seeded_jitter
+  underflow_jitter_margin: 0.35
+  overflow_rule: seeded_uniform_subsample
+
+unit_frame:
+  rule: median_init_to_mean_training_camera_centre_distance_mm
+  min_mm: 100.0
+  max_mm: 5000.0
+
+near_far:
+  source: init_cloud
+  margin: 0.15
+
+# ---- per-iteration pixel grid (base = the full specification) --------------
+# 1 = the full 48x36 view image (6 views -> one 36 x 288 tiled training image).
+# The `run.profile` block can override these with `--profile smoke`.
+train_pixel_stride: 1
+eval_pixel_stride: 1
+figure_pixel_stride: 1
+
+# ---- run profile -----------------------------------------------------------
+# `smoke`: CPU-reduced self-check (30 iterations, every 3rd pixel, 1000
+#          primitives, 2 scans) -> ~7 min wall-clock; tagged SMOKE_REDUCED.
+# `full` : Phase 39 specification (100 iterations, all pixels, 2000 primitives)
+#          -> ~75 min wall-clock on a quiet CPU (~100 min if shared);
+#          tagged PHASE39_FULL.  Run: --profile full
+run:
+  profile: smoke
+  profiles:
+    smoke:
+      scans: [24, 65]
+      iterations: 30
+      train_pixel_stride: 3
+      eval_pixel_stride: 2
+      primitives_target: 1000
+    full: {}
+
+# ---- plumbing stand-in -----------------------------------------------------
+# When results/dtu/initialization/scan{N}_views6_seed0.npz is absent, a
+# PLUMBING-ONLY stand-in is generated (name contains _plumbing_standin_) and
+# every number derived from it is tagged PLUMBING_ONLY.  Real Phase 39 results
+# require the Phase 38 npz files.
+allow_plumbing_standin: true
+plumbing_standin:
+  n_points: 1000
+  depth_span_mm: 400.0
+  lateral_jitter_mm: 65.0
+  seed: 39100
+
+# reductions applied ONLY to the plumbing self-check (never to a real run)
+plumbing_reductions:
+  train_pixel_stride: 3
+  eval_pixel_stride: 2
+  figure_pixel_stride: 1
+
+# ---- cost anchor for the Phase 40 projection ------------------------------
+# One full-resolution iteration (6 views = 10368 rays, 2000 primitives) is
+# timed per scan so the projection rests on a measurement, not a guess.
+timing_probe:
+  enabled: true
+  primitives: 2000
+  iterations: 1
+  method: ContinuousThickness
+
+# ---- Phase 40 grid (projection only; nothing is run here) ------------------
+phase40_grid:
+  scans: 5
+  view_counts: [3, 6, 12]
+  methods: [FixedSurface, FixedVolume, ContinuousThickness, HardTypeExchange]
+  seeds: 3
+  iterations: 100
+  exchange_overhead: 1.2       # HardTypeExchange re-renders for the type probe

@@ -1,0 +1,27 @@
+# Phase 33b - consistency confound check (v0.5, supplementary)
+experiment: phase33b
+seed_base: 33100
+n_primitives: 100
+resolution: [16, 16]
+seeds: 5
+levels: [low, medium, high]
+iterations: 100
+init_thickness: 2.0e-2
+camera_distance: 2.0
+fov_deg: 40.0
+gt_nodes: 32
+loss_regime: photo_depth_normal
+
+jitter:
+  center: 0.04
+  normal: 0.15
+  scale: 0.15
+  omega: 0.15
+  color: 0.12
+
+render:
+  panel_scheme: fixed_sigma
+  tail_correction: none
+  dtype: float64
+  max_active: 32
+  ray_chunk: 64

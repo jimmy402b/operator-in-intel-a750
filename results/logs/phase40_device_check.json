@@ -1,0 +1,221 @@
+{
+  "experiment": "phase40",
+  "check": "device_layer_equivalence",
+  "device_policy": {
+    "device": "cpu",
+    "dtype": "float64",
+    "sync_every": 10,
+    "batch_runs": 1,
+    "batch_runs_implemented": false,
+    "deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "ray_chunks": {
+    "train_ray_chunk": 64,
+    "train_source": "config:rays.train_ray_chunk.cpu",
+    "train_placement": "cpu",
+    "eval_ray_chunk": 64,
+    "eval_source": "config:rays.eval_ray_chunk.cpu",
+    "eval_placement": "cpu",
+    "allowed_max": 4096,
+    "numerically_neutral": true,
+    "note": "chunk size changes dispatch overhead only; CPU is slower with large chunks, CUDA is faster"
+  },
+  "reference": "training_regimes.train_followup / dtu_training.evaluate_views",
+  "candidate": "eggs_proto.dtu_device.train_resident / exp40 _view_metrics",
+  "scene": {
+    "scan": 24,
+    "split": "3views_seed0",
+    "views": [
+      5,
+      20
+    ],
+    "pixel_stride": 8,
+    "n_primitives": 100,
+    "n_rays": 60,
+    "iterations": 6
+  },
+  "reference_dtype": "float64",
+  "passed": true,
+  "results": {
+    "train_FixedSurface": {
+      "method": "FixedSurface",
+      "tolerance_abs": 1e-10,
+      "tolerance_rel": 1e-06,
+      "tolerance_mode": "abs_or_rel",
+      "max_abs_loss_diff": 0.0,
+      "max_rel_loss_diff": 0.0,
+      "max_abs_grad_norm_diff": 0.0,
+      "max_rel_grad_norm_diff": 0.0,
+      "max_abs_thickness_diff": 1.3552527156068805e-20,
+      "max_rel_thickness_diff": 1.3552527156068805e-16,
+      "iterations": [
+        6,
+        6
+      ],
+      "exchange_flips": [
+        0,
+        0
+      ],
+      "diverged": [
+        false,
+        false
+      ],
+      "pass": true,
+      "max_abs_diff": 1.3552527156068805e-20,
+      "device_host_syncs": 1
+    },
+    "train_HardTypeExchange": {
+      "method": "HardTypeExchange",
+      "tolerance_abs": 1e-10,
+      "tolerance_rel": 1e-06,
+      "tolerance_mode": "abs_or_rel",
+      "max_abs_loss_diff": 0.0,
+      "max_rel_loss_diff": 0.0,
+      "max_abs_grad_norm_diff": 0.0,
+      "max_rel_grad_norm_diff": 0.0,
+      "max_abs_thickness_diff": 1.3877787807814457e-17,
+      "max_rel_thickness_diff": 2.775557561562892e-16,
+      "iterations": [
+        6,
+        6
+      ],
+      "exchange_flips": [
+        0,
+        0
+      ],
+      "diverged": [
+        false,
+        false
+      ],
+      "pass": true,
+      "max_abs_diff": 1.3877787807814457e-17,
+      "device_host_syncs": 1
+    },
+    "train_ContinuousThickness": {
+      "method": "ContinuousThickness",
+      "tolerance_abs": 1e-10,
+      "tolerance_rel": 1e-06,
+      "tolerance_mode": "abs_or_rel",
+      "max_abs_loss_diff": 0.0,
+      "max_rel_loss_diff": 0.0,
+      "max_abs_grad_norm_diff": 0.0,
+      "max_rel_grad_norm_diff": 0.0,
+      "max_abs_thickness_diff": 1.3877787807814457e-17,
+      "max_rel_thickness_diff": 3.2772606211751386e-16,
+      "iterations": [
+        6,
+        6
+      ],
+      "exchange_flips": [
+        0,
+        0
+      ],
+      "diverged": [
+        false,
+        false
+      ],
+      "pass": true,
+      "max_abs_diff": 1.3877787807814457e-17,
+      "device_host_syncs": 1
+    },
+    "evaluation": {
+      "view_id": 5,
+      "stride": 8,
+      "max_abs_diff": {
+        "psnr_unmasked": 0.0,
+        "rgb_l1_unmasked": 0.0,
+        "rgb_mse_unmasked": 0.0,
+        "nan_count": 0.0,
+        "coverage_mean": 0.0,
+        "n_rays": 0.0
+      },
+      "pass": true
+    },
+    "exchange_rule": {
+      "n_primitives": 100,
+      "patience": 2,
+      "steps": 3,
+      "reference_flips": [
+        0,
+        100,
+        0
+      ],
+      "candidate_flips": [
+        0,
+        100,
+        0
+      ],
+      "flips_match": true,
+      "h_values_match": true,
+      "max_h_diff": 0.0,
+      "pass": true
+    }
+  },
+  "note": "the reference trainer is always float64; the candidate runs in the configured dtype",
+  "environment": {
+    "cublas_workspace_config": null,
+    "cublas_workspace_config_set_here": false,
+    "torch_deterministic_algorithms_available": true,
+    "determinism": {
+      "requested": true,
+      "use_deterministic_algorithms": true,
+      "warn_only": false,
+      "cudnn_deterministic": null,
+      "cudnn_benchmark": null,
+      "cublas_workspace_config": null,
+      "fallback_reason": null
+    },
+    "hardware": {
+      "device_policy": {
+        "device": "cpu",
+        "dtype": "float64",
+        "sync_every": 10,
+        "batch_runs": 1,
+        "batch_runs_implemented": false,
+        "deterministic": true,
+        "cudnn_benchmark": false
+      },
+      "torch": "2.15.0+xpu",
+      "torch_version_detail": "2.15.0+xpu",
+      "torch_cuda_version": null,
+      "torch_num_threads": 6,
+      "cuda_available": false,
+      "cuda_version": null,
+      "cudnn_version": null,
+      "cuda_device_name": null,
+      "cuda_device_capability": null,
+      "cuda_device_total_memory_MB": null
+    },
+    "determinism_probe": {
+      "device": "cpu",
+      "dtype": "float64",
+      "mode": "fixed_node",
+      "available": true,
+      "failures": [],
+      "seconds": 0.010223499964922667,
+      "warn_only_after_probe": false
+    },
+    "cuda_compat": {
+      "device": "cpu",
+      "torch": "2.15.0+xpu",
+      "torch_cuda": null,
+      "cuda_available": false,
+      "capability": null,
+      "cuda_device_name": null,
+      "recommended_pin": "torch==2.14.0+cu126",
+      "note": "Volta (sm_70) is supported by cu126 wheels up to torch 2.14; cu128+ and torch >= 2.15 do not ship Volta kernels"
+    },
+    "ray_chunks": {
+      "train_ray_chunk": 64,
+      "train_source": "config:rays.train_ray_chunk.cpu",
+      "train_placement": "cpu",
+      "eval_ray_chunk": 64,
+      "eval_source": "config:rays.eval_ray_chunk.cpu",
+      "eval_placement": "cpu",
+      "allowed_max": 4096,
+      "numerically_neutral": true,
+      "note": "chunk size changes dispatch overhead only; CPU is slower with large chunks, CUDA is faster"
+    }
+  }
+}

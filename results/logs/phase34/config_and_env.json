@@ -1,0 +1,75 @@
+{
+  "experiment": "phase34",
+  "run_id": "phase34_geometry_appearance_tradeoff",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-07T13:28:04+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase34",
+    "seed_base": 34000,
+    "n_primitives": 100,
+    "resolution": [
+      16,
+      16
+    ],
+    "seeds": 10,
+    "levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "iterations": [
+      20,
+      100
+    ],
+    "init_thickness": 0.02,
+    "camera_distance": 2.0,
+    "fov_deg": 40.0,
+    "gt_nodes": 32,
+    "train_nodes": 6,
+    "method": "ContinuousThickness",
+    "appearance": "sh1",
+    "train_mode": "fast",
+    "loss_regimes": [
+      "photo_only",
+      "photo_depth",
+      "photo_depth_normal",
+      "photo_depth_normal_freq"
+    ],
+    "loss_weights": {
+      "w_photometric": 1.0,
+      "w_depth": 0.25,
+      "w_normal": 0.05,
+      "w_thickness_smooth": 0.0,
+      "w_view_consistency": 0.02
+    },
+    "jitter": {
+      "center": 0.04,
+      "normal": 0.15,
+      "scale": 0.15,
+      "omega": 0.15,
+      "color": 0.12
+    },
+    "render": {
+      "panel_scheme": "fixed_sigma",
+      "tail_correction": "none",
+      "dtype": "float64",
+      "max_active": 32,
+      "ray_chunk": 64
+    },
+    "_config_path": "configs\\exp34.yaml"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "n_records": 200,
+  "n_instances_per_class": 10,
+  "resolution": "32x32",
+  "steps": 9,
+  "fast_popping_ratio_mean": 1.009188545601953,
+  "adaptive_popping_ratio_mean": 1.002424187859906,
+  "fast_mse_mean": 7.299913687013286e-05,
+  "adaptive_mse_mean": 3.438118484960182e-05,
+  "elapsed_seconds": 360.9401607513428
+}

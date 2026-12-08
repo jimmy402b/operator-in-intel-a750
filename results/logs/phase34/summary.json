@@ -1,0 +1,25 @@
+{
+  "experiment": "phase34",
+  "n_rows": 240,
+  "regimes": [
+    "photo_only",
+    "photo_depth",
+    "photo_depth_normal",
+    "photo_depth_normal_freq"
+  ],
+  "method": "ContinuousThickness",
+  "appearance": "sh1",
+  "resolution": "16x16",
+  "headline": {
+    "photo_depth_normal_freq|it100": {
+      "psnr": 47.13,
+      "ssim": 0.9996,
+      "depth_mae": 0.0336,
+      "normal_deg": 9.585,
+      "chamfer": 0.0276,
+      "wall_s": 2.77
+    }
+  },
+  "diverged": 0,
+  "elapsed_seconds": 631.4080913066864
+}

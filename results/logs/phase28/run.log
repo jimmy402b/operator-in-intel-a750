@@ -1,0 +1,22 @@
+[03:19:32] phase28: renderer-only sweep
+[03:20:24] phase28: optimisation sweep
+[03:21:12]   100p 32x32 low seed=28000: ContinuousThickness psnr=47.99
+[03:21:56]   100p 32x32 low seed=28001: ContinuousThickness psnr=47.48
+[03:22:41]   100p 32x32 low seed=28002: ContinuousThickness psnr=48.31
+[03:23:24]   100p 32x32 low seed=28003: ContinuousThickness psnr=46.47
+[03:24:07]   100p 32x32 low seed=28004: ContinuousThickness psnr=48.92
+[03:24:49]   100p 32x32 high seed=28000: ContinuousThickness psnr=45.20
+[03:25:31]   100p 32x32 high seed=28001: ContinuousThickness psnr=42.70
+[03:26:14]   100p 32x32 high seed=28002: ContinuousThickness psnr=45.47
+[03:26:58]   100p 32x32 high seed=28003: ContinuousThickness psnr=44.77
+[03:27:40]   100p 32x32 high seed=28004: ContinuousThickness psnr=46.19
+[03:29:15]   500p 32x32 low seed=28000: ContinuousThickness psnr=41.14
+[03:30:48]   500p 32x32 low seed=28001: ContinuousThickness psnr=39.96
+[03:32:18]   500p 32x32 low seed=28002: ContinuousThickness psnr=38.78
+[03:33:46]   500p 32x32 low seed=28003: ContinuousThickness psnr=39.62
+[03:35:15]   500p 32x32 low seed=28004: ContinuousThickness psnr=40.13
+[03:36:43]   500p 32x32 high seed=28000: ContinuousThickness psnr=37.36
+[03:38:12]   500p 32x32 high seed=28001: ContinuousThickness psnr=37.37
+[03:39:41]   500p 32x32 high seed=28002: ContinuousThickness psnr=38.25
+[03:41:10]   500p 32x32 high seed=28003: ContinuousThickness psnr=37.90
+[03:42:39]   500p 32x32 high seed=28004: ContinuousThickness psnr=39.33

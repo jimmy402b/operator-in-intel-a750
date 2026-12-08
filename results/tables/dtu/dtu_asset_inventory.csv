@@ -1,0 +1,6 @@
+scan,n_train_images,n_cameras,n_gt_depth_small,n_gt_point_cloud,n_mask_files,lighting,image_size_source,image_size_gt_depth,image_size_render,all_rotations_orthogonal,all_rotations_proper,max_orthogonality_err,all_rays_normalized,principal_points_in_frame,intrinsics_complete,extrinsics_complete,missing
+24,49,49,49,1,1,3,640x512,160x128,48x36,False,True,1.2260569999256177e-06,True,True,True,True,
+37,49,49,49,1,1,3,640x512,160x128,48x36,False,True,1.2260569999256177e-06,True,True,True,True,
+55,49,49,49,1,1,3,640x512,160x128,48x36,False,True,1.2260569999256177e-06,True,True,True,True,
+65,49,49,49,1,1,3,640x512,160x128,48x36,False,True,1.2260569999256177e-06,True,True,True,True,
+97,49,49,49,1,1,3,640x512,160x128,48x36,False,True,1.2260569999256177e-06,True,True,True,True,

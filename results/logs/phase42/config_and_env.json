@@ -1,0 +1,102 @@
+{
+  "experiment": "phase42",
+  "run_id": "phase42_dtu_thickness",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-08T22:58:56+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+xpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "phase": "42_dtu_thickness",
+    "experiment": "phase42",
+    "runs_dir": "results/dtu/runs",
+    "runs_dir_note": "one sub-directory per cell written by Phase 40 (cell.json / done.json / prediction.ply / render_test_*.png / depth_test_*.npy / render_val_*.png). The Phase 40 server grid (180 cells: 5 scans x 3 view counts x 4 methods x 3 seeds) must be copied here before the real Phase 42 analysis is possible.\n",
+    "expected_mode_tags": [
+      "PHASE40_FULL"
+    ],
+    "include_smoke": false,
+    "include_scans": [],
+    "phase41_geometry_table": "results/tables/dtu/dtu_geometry_metrics.csv",
+    "min_cells_for_analysis": 6,
+    "selftest_when_insufficient": true,
+    "regions": {
+      "floor_ref": 0.0001,
+      "cap_ref": 0.05,
+      "h_min": 1e-05,
+      "h_max": 0.05,
+      "median_thirds": [
+        0.34,
+        0.66
+      ],
+      "labels": [
+        "surface_like",
+        "shell_like",
+        "volume_like"
+      ],
+      "dominance_threshold": 0.5,
+      "mixed_log_std_threshold": 0.5,
+      "dominant_floor_label": "surface_dominant",
+      "dominant_cap_label": "volume_dominant",
+      "mixed_label": "mixed_shell",
+      "rule_note": "t = (log(h_median) - log(floor_ref)) / (log(cap_ref) - log(floor_ref)), clipped to [0, 1]. Position label: t < median_thirds[0] -> labels[0], median_thirds[0] <= t <= median_thirds[1] -> labels[1], t > median_thirds[1] -> labels[2]. Dominance label: h_cap_fraction >= dominance_threshold -> volume_dominant, h_floor_fraction >= dominance_threshold -> surface_dominant. A cell with no dominant fraction but h_log_std >= mixed_log_std_threshold is labelled mixed_shell (the distribution spans the surface and volume levels). region_label = dominance label when one applies, else mixed_shell when the log spread is wide, else the position label. h_floor_fraction / h_cap_fraction are the Phase 40 harness definitions (h <= 1.5 * h_min and h >= 0.9 * h_max).\n"
+    },
+    "correlation": {
+      "min_n": 8,
+      "group_by": [
+        "method"
+      ],
+      "pairs": [
+        [
+          "h_median",
+          "depth_mae_mm_test"
+        ],
+        [
+          "h_cap_fraction",
+          "depth_mae_mm_test"
+        ],
+        [
+          "h_log_std",
+          "depth_mae_mm_test"
+        ],
+        [
+          "h_median",
+          "psnr_test_masked"
+        ],
+        [
+          "h_cap_fraction",
+          "psnr_test_masked"
+        ]
+      ],
+      "note": "Pearson and Spearman are reported with n; when n < min_n the row is marked insufficient_sample and no value is quoted. The per-view depth errors from cell.json eval_per_view are correlated separately (view_level_correlations).\n"
+    },
+    "pareto": {
+      "appearance_metric": "psnr_test_masked",
+      "geometry_metrics": [
+        "depth_mae_mm_test"
+      ],
+      "chamfer_metric": "chamfer_mean_mm",
+      "group_by": [
+        "views"
+      ],
+      "min_group_size": 2
+    },
+    "figures": {
+      "histogram_bins": 40,
+      "max_scans_per_figure": 6
+    },
+    "output_root": "",
+    "output_note": "empty -> the canonical paths: results/dtu/tables/dtu_thickness_summary.csv, results/dtu/tables/dtu_thickness_views.csv, results/dtu/tables/dtu_pareto.csv, results/dtu/figures/{thickness_histograms,thickness_vs_views, geometry_appearance_pareto}.png, results/dtu/logs/phase42_thickness.json, results/logs/phase42_summary.json and the results/tables/dtu mirrors. A non-empty output_root exists only for synthetic verification runs and is never a Phase 42 result.\n",
+    "_config_path": "configs\\exp42.yaml"
+  }
+}

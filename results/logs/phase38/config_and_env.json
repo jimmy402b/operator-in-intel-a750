@@ -1,0 +1,113 @@
+{
+  "experiment": "phase38",
+  "run_id": "phase38_dtu_initialization",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-08T19:09:35+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase38",
+    "seed_base": 38000,
+    "cache_dir": "results/dtu/cache",
+    "results_dir": "results/dtu",
+    "scans": [
+      24,
+      37,
+      55,
+      65,
+      97
+    ],
+    "view_counts": [
+      3,
+      6,
+      12
+    ],
+    "split_seeds": [
+      0,
+      1,
+      2
+    ],
+    "figure_scan": 24,
+    "figure_views": 12,
+    "figure_seed": 0,
+    "match_size": [
+      640,
+      512
+    ],
+    "camera_image_size": [
+      160,
+      128
+    ],
+    "lighting": 3,
+    "depth_min_mm": 400.0,
+    "depth_max_mm": 1100.0,
+    "n_depth_coarse": 20,
+    "n_depth_mid": 10,
+    "n_depth_fine": 8,
+    "n_depth_front": 8,
+    "patch_radius": 2,
+    "min_patch_std": 0.02,
+    "patch_residual_max": 0.55,
+    "support_residual_max": 0.55,
+    "front_most_ratio": 1.15,
+    "front_most_margin": 0.02,
+    "harris_k": 0.04,
+    "harris_block": 5,
+    "nms_radius": 2,
+    "min_response_ratio": 1e-05,
+    "grid_cell_px": 24,
+    "max_per_cell": 12,
+    "max_keypoints": 2400,
+    "partner_max_angle_deg": 55.0,
+    "max_partners": 4,
+    "max_candidates_per_pair": 300,
+    "min_support_ratio": 0.25,
+    "min_support_abs": 2,
+    "lr_check_px": 5.0,
+    "consensus_radius_mm": 6.0,
+    "consensus_min_distinct_views": 2,
+    "max_reproject_views": 3,
+    "reproject_search_px": 2,
+    "voxel_size_mm": 4.0,
+    "max_points": 4000,
+    "min_points_target": 600,
+    "max_attempts": 3,
+    "relaxation_factor": 1.35,
+    "view_profiles": {
+      "3": {
+        "max_keypoints": 3000,
+        "max_candidates_per_pair": 900,
+        "max_partners": 2,
+        "consensus_min_distinct_views": 1,
+        "max_points": 2000,
+        "min_points_target": 300
+      },
+      "6": {
+        "max_keypoints": 2600,
+        "max_candidates_per_pair": 500,
+        "max_partners": 3,
+        "consensus_radius_mm": 8.0
+      },
+      "12": {
+        "max_keypoints": 2400,
+        "max_candidates_per_pair": 300,
+        "max_partners": 4,
+        "consensus_radius_mm": 6.0
+      }
+    },
+    "note": "Fixed thresholds, no GT tuning: the values were chosen from image-only statistics\n(number of surviving points, visibility distribution, patch residual and reprojection\nerror) while the task required 800..4000 points per initialization.  The evaluation\nonly GT report (`eval_only_*` columns) is produced after the .npz files are written\nand was not used to adjust any threshold.\n",
+    "_config_path": "configs\\exp38.yaml"
+  }
+}

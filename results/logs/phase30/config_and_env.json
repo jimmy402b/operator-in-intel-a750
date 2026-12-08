@@ -1,0 +1,43 @@
+{
+  "experiment": "phase30",
+  "run_id": "phase30_ablations",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-07T03:42:51+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase30",
+    "seed_base": 30000,
+    "seeds": 5,
+    "jitter": {
+      "center": 0.04,
+      "normal": 0.15,
+      "scale": 0.15,
+      "omega": 0.15,
+      "color": 0.12
+    },
+    "render": {
+      "k_sigma_support": 6.0,
+      "k_sigma_panel": 6.0,
+      "gl_nodes": 16,
+      "max_active": 32,
+      "cull_footprint": 1e-09,
+      "ray_chunk": 64,
+      "dtype": "float64",
+      "mode": "exact"
+    },
+    "_config_path": "configs\\exp30.yaml"
+  }
+}

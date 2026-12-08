@@ -1,0 +1,675 @@
+[00:40:39] [16x16 low seed=27000] target rendered
+[00:40:48]   FixedSurface         it= 20 psnr=41.17 depth=0.0077 train=2.7s
+[00:40:54]   FixedVolume          it= 20 psnr=41.33 depth=0.0082 train=0.6s
+[00:41:01]   HardTypeExchange     it= 20 psnr=41.05 depth=0.0082 train=1.1s
+[00:41:06]   ContinuousThickness  it= 20 psnr=41.39 depth=0.0081 train=0.7s
+[00:41:28]   OracleContinuous     it= 20 psnr=41.64 depth=0.0077 train=16.9s
+[00:41:36]   FixedSurface         it=100 psnr=49.91 depth=0.0040 train=3.1s
+[00:41:44]   FixedVolume          it=100 psnr=47.24 depth=0.0030 train=3.2s
+[00:41:53]   HardTypeExchange     it=100 psnr=46.04 depth=0.0056 train=3.8s
+[00:42:01]   ContinuousThickness  it=100 psnr=49.04 depth=0.0039 train=3.3s
+[00:43:31]   OracleContinuous     it=100 psnr=50.60 depth=0.0045 train=85.1s
+[00:43:31] [16x16 low seed=27000] done (172s total)
+[00:43:31] [16x16 low seed=27001] target rendered
+[00:43:37]   FixedSurface         it= 20 psnr=39.43 depth=0.0097 train=0.7s
+[00:43:43]   FixedVolume          it= 20 psnr=39.47 depth=0.0096 train=0.9s
+[00:43:48]   HardTypeExchange     it= 20 psnr=39.37 depth=0.0097 train=0.8s
+[00:43:54]   ContinuousThickness  it= 20 psnr=39.14 depth=0.0087 train=0.7s
+[00:44:15]   OracleContinuous     it= 20 psnr=40.01 depth=0.0086 train=16.6s
+[00:44:23]   FixedSurface         it=100 psnr=47.14 depth=0.0034 train=3.0s
+[00:44:31]   FixedVolume          it=100 psnr=45.34 depth=0.0039 train=3.0s
+[00:44:40]   HardTypeExchange     it=100 psnr=44.90 depth=0.0046 train=3.6s
+[00:44:48]   ContinuousThickness  it=100 psnr=46.42 depth=0.0032 train=3.4s
+[00:46:18]   OracleContinuous     it=100 psnr=47.03 depth=0.0033 train=85.8s
+[00:46:18] [16x16 low seed=27001] done (340s total)
+[00:46:19] [16x16 low seed=27002] target rendered
+[00:46:24]   FixedSurface         it= 20 psnr=40.27 depth=0.0089 train=0.7s
+[00:46:30]   FixedVolume          it= 20 psnr=39.74 depth=0.0087 train=0.8s
+[00:46:35]   HardTypeExchange     it= 20 psnr=40.10 depth=0.0082 train=0.8s
+[00:46:41]   ContinuousThickness  it= 20 psnr=40.10 depth=0.0084 train=0.6s
+[00:47:02]   OracleContinuous     it= 20 psnr=40.66 depth=0.0089 train=16.8s
+[00:47:10]   FixedSurface         it=100 psnr=46.95 depth=0.0033 train=3.0s
+[00:47:18]   FixedVolume          it=100 psnr=44.39 depth=0.0037 train=3.0s
+[00:47:27]   HardTypeExchange     it=100 psnr=43.81 depth=0.0059 train=4.0s
+[00:47:35]   ContinuousThickness  it=100 psnr=45.82 depth=0.0037 train=3.1s
+[00:49:04]   OracleContinuous     it=100 psnr=46.40 depth=0.0034 train=84.4s
+[00:49:04] [16x16 low seed=27002] done (506s total)
+[00:49:05] [16x16 low seed=27003] target rendered
+[00:49:10]   FixedSurface         it= 20 psnr=41.05 depth=0.0090 train=0.7s
+[00:49:15]   FixedVolume          it= 20 psnr=40.73 depth=0.0092 train=0.6s
+[00:49:21]   HardTypeExchange     it= 20 psnr=40.93 depth=0.0095 train=0.9s
+[00:49:26]   ContinuousThickness  it= 20 psnr=41.22 depth=0.0083 train=0.6s
+[00:49:48]   OracleContinuous     it= 20 psnr=41.70 depth=0.0097 train=17.2s
+[00:49:56]   FixedSurface         it=100 psnr=48.13 depth=0.0040 train=3.0s
+[00:50:04]   FixedVolume          it=100 psnr=46.37 depth=0.0035 train=3.3s
+[00:50:13]   HardTypeExchange     it=100 psnr=45.32 depth=0.0042 train=4.2s
+[00:50:21]   ContinuousThickness  it=100 psnr=46.42 depth=0.0039 train=3.1s
+[00:51:52]   OracleContinuous     it=100 psnr=49.32 depth=0.0032 train=86.5s
+[00:51:52] [16x16 low seed=27003] done (674s total)
+[00:51:52] [16x16 low seed=27004] target rendered
+[00:51:58]   FixedSurface         it= 20 psnr=40.87 depth=0.0087 train=0.7s
+[00:52:04]   FixedVolume          it= 20 psnr=40.83 depth=0.0085 train=0.7s
+[00:52:10]   HardTypeExchange     it= 20 psnr=40.13 depth=0.0111 train=1.0s
+[00:52:16]   ContinuousThickness  it= 20 psnr=41.15 depth=0.0095 train=0.8s
+[00:52:39]   OracleContinuous     it= 20 psnr=41.28 depth=0.0087 train=18.2s
+[00:52:47]   FixedSurface         it=100 psnr=47.62 depth=0.0045 train=3.3s
+[00:52:55]   FixedVolume          it=100 psnr=45.70 depth=0.0035 train=3.1s
+[00:53:04]   HardTypeExchange     it=100 psnr=45.20 depth=0.0072 train=4.0s
+[00:53:12]   ContinuousThickness  it=100 psnr=47.46 depth=0.0037 train=3.1s
+[00:54:41]   OracleContinuous     it=100 psnr=49.47 depth=0.0040 train=84.4s
+[00:54:41] [16x16 low seed=27004] done (843s total)
+[00:54:42] [16x16 low seed=27005] target rendered
+[00:54:47]   FixedSurface         it= 20 psnr=41.36 depth=0.0094 train=0.8s
+[00:54:53]   FixedVolume          it= 20 psnr=40.96 depth=0.0089 train=0.7s
+[00:54:58]   HardTypeExchange     it= 20 psnr=40.70 depth=0.0094 train=0.9s
+[00:55:04]   ContinuousThickness  it= 20 psnr=41.29 depth=0.0085 train=0.6s
+[00:55:25]   OracleContinuous     it= 20 psnr=42.60 depth=0.0104 train=16.7s
+[00:55:34]   FixedSurface         it=100 psnr=49.77 depth=0.0043 train=3.6s
+[00:55:42]   FixedVolume          it=100 psnr=46.65 depth=0.0039 train=3.7s
+[00:55:51]   HardTypeExchange     it=100 psnr=46.72 depth=0.0039 train=3.7s
+[00:55:59]   ContinuousThickness  it=100 psnr=47.81 depth=0.0031 train=3.2s
+[00:57:32]   OracleContinuous     it=100 psnr=51.49 depth=0.0044 train=88.5s
+[00:57:32] [16x16 low seed=27005] done (1014s total)
+[00:57:33] [16x16 low seed=27006] target rendered
+[00:57:38]   FixedSurface         it= 20 psnr=41.04 depth=0.0075 train=0.8s
+[00:57:44]   FixedVolume          it= 20 psnr=40.98 depth=0.0092 train=0.6s
+[00:57:50]   HardTypeExchange     it= 20 psnr=41.20 depth=0.0091 train=0.9s
+[00:57:56]   ContinuousThickness  it= 20 psnr=41.14 depth=0.0077 train=1.0s
+[00:58:18]   OracleContinuous     it= 20 psnr=41.45 depth=0.0077 train=17.1s
+[00:58:26]   FixedSurface         it=100 psnr=49.60 depth=0.0043 train=3.1s
+[00:58:34]   FixedVolume          it=100 psnr=46.38 depth=0.0038 train=3.3s
+[00:58:42]   HardTypeExchange     it=100 psnr=46.75 depth=0.0052 train=3.8s
+[00:58:51]   ContinuousThickness  it=100 psnr=48.13 depth=0.0035 train=3.2s
+[01:00:25]   OracleContinuous     it=100 psnr=49.05 depth=0.0038 train=89.3s
+[01:00:25] [16x16 low seed=27006] done (1186s total)
+[01:00:25] [16x16 low seed=27007] target rendered
+[01:00:31]   FixedSurface         it= 20 psnr=40.32 depth=0.0114 train=0.6s
+[01:00:36]   FixedVolume          it= 20 psnr=39.35 depth=0.0105 train=0.6s
+[01:00:42]   HardTypeExchange     it= 20 psnr=39.82 depth=0.0107 train=0.9s
+[01:00:47]   ContinuousThickness  it= 20 psnr=40.32 depth=0.0117 train=0.6s
+[01:01:09]   OracleContinuous     it= 20 psnr=40.67 depth=0.0106 train=17.2s
+[01:01:17]   FixedSurface         it=100 psnr=48.85 depth=0.0046 train=3.1s
+[01:01:25]   FixedVolume          it=100 psnr=44.61 depth=0.0034 train=3.2s
+[01:01:34]   HardTypeExchange     it=100 psnr=46.27 depth=0.0054 train=3.8s
+[01:01:42]   ContinuousThickness  it=100 psnr=45.29 depth=0.0051 train=3.4s
+[01:03:14]   OracleContinuous     it=100 psnr=47.05 depth=0.0045 train=87.5s
+[01:03:14] [16x16 low seed=27007] done (1356s total)
+[01:03:14] [16x16 low seed=27008] target rendered
+[01:03:19]   FixedSurface         it= 20 psnr=39.44 depth=0.0092 train=0.5s
+[01:03:24]   FixedVolume          it= 20 psnr=38.93 depth=0.0090 train=0.5s
+[01:03:28]   HardTypeExchange     it= 20 psnr=38.73 depth=0.0087 train=0.6s
+[01:03:33]   ContinuousThickness  it= 20 psnr=39.22 depth=0.0092 train=0.5s
+[01:03:51]   OracleContinuous     it= 20 psnr=39.96 depth=0.0101 train=14.3s
+[01:03:58]   FixedSurface         it=100 psnr=45.87 depth=0.0039 train=2.6s
+[01:04:04]   FixedVolume          it=100 psnr=44.07 depth=0.0030 train=2.4s
+[01:04:11]   HardTypeExchange     it=100 psnr=44.37 depth=0.0047 train=2.9s
+[01:04:17]   ContinuousThickness  it=100 psnr=45.47 depth=0.0031 train=2.5s
+[01:05:33]   OracleContinuous     it=100 psnr=46.38 depth=0.0037 train=71.5s
+[01:05:33] [16x16 low seed=27008] done (1495s total)
+[01:05:34] [16x16 low seed=27009] target rendered
+[01:05:38]   FixedSurface         it= 20 psnr=38.47 depth=0.0102 train=0.6s
+[01:05:43]   FixedVolume          it= 20 psnr=38.71 depth=0.0094 train=0.5s
+[01:05:48]   HardTypeExchange     it= 20 psnr=38.37 depth=0.0100 train=0.8s
+[01:05:53]   ContinuousThickness  it= 20 psnr=39.09 depth=0.0088 train=0.6s
+[01:06:12]   OracleContinuous     it= 20 psnr=40.59 depth=0.0102 train=15.0s
+[01:06:19]   FixedSurface         it=100 psnr=47.84 depth=0.0051 train=2.7s
+[01:06:26]   FixedVolume          it=100 psnr=44.53 depth=0.0044 train=2.6s
+[01:06:33]   HardTypeExchange     it=100 psnr=44.67 depth=0.0059 train=2.9s
+[01:06:40]   ContinuousThickness  it=100 psnr=47.23 depth=0.0040 train=2.9s
+[01:07:59]   OracleContinuous     it=100 psnr=48.19 depth=0.0043 train=75.0s
+[01:07:59] [16x16 low seed=27009] done (1641s total)
+[01:08:00] [16x16 medium seed=27000] target rendered
+[01:08:04]   FixedSurface         it= 20 psnr=40.72 depth=0.0078 train=0.5s
+[01:08:09]   FixedVolume          it= 20 psnr=40.04 depth=0.0059 train=0.5s
+[01:08:13]   HardTypeExchange     it= 20 psnr=39.28 depth=0.0065 train=0.6s
+[01:08:18]   ContinuousThickness  it= 20 psnr=40.62 depth=0.0067 train=0.5s
+[01:08:37]   OracleContinuous     it= 20 psnr=43.25 depth=0.0081 train=15.1s
+[01:08:43]   FixedSurface         it=100 psnr=48.20 depth=0.0057 train=2.7s
+[01:08:50]   FixedVolume          it=100 psnr=45.44 depth=0.0031 train=2.5s
+[01:08:57]   HardTypeExchange     it=100 psnr=44.30 depth=0.0051 train=3.0s
+[01:09:04]   ContinuousThickness  it=100 psnr=45.57 depth=0.0048 train=2.9s
+[01:10:39]   OracleContinuous     it=100 psnr=50.97 depth=0.0056 train=89.8s
+[01:10:39] [16x16 medium seed=27000] done (1800s total)
+[01:10:39] [16x16 medium seed=27001] target rendered
+[01:10:44]   FixedSurface         it= 20 psnr=40.22 depth=0.0069 train=0.6s
+[01:10:50]   FixedVolume          it= 20 psnr=39.10 depth=0.0063 train=0.6s
+[01:10:56]   HardTypeExchange     it= 20 psnr=38.83 depth=0.0064 train=0.8s
+[01:11:01]   ContinuousThickness  it= 20 psnr=38.62 depth=0.0060 train=0.7s
+[01:11:25]   OracleContinuous     it= 20 psnr=42.09 depth=0.0077 train=18.8s
+[01:11:32]   FixedSurface         it=100 psnr=46.39 depth=0.0041 train=3.2s
+[01:11:41]   FixedVolume          it=100 psnr=43.37 depth=0.0028 train=3.5s
+[01:11:50]   HardTypeExchange     it=100 psnr=44.56 depth=0.0045 train=4.1s
+[01:11:58]   ContinuousThickness  it=100 psnr=45.20 depth=0.0031 train=3.4s
+[01:13:36]   OracleContinuous     it=100 psnr=47.69 depth=0.0041 train=93.7s
+[01:13:36] [16x16 medium seed=27001] done (1978s total)
+[01:13:36] [16x16 medium seed=27002] target rendered
+[01:13:41]   FixedSurface         it= 20 psnr=41.50 depth=0.0057 train=0.6s
+[01:13:46]   FixedVolume          it= 20 psnr=40.19 depth=0.0044 train=0.5s
+[01:13:51]   HardTypeExchange     it= 20 psnr=39.84 depth=0.0046 train=0.8s
+[01:13:56]   ContinuousThickness  it= 20 psnr=41.06 depth=0.0053 train=0.5s
+[01:14:18]   OracleContinuous     it= 20 psnr=42.87 depth=0.0057 train=18.2s
+[01:14:25]   FixedSurface         it=100 psnr=48.19 depth=0.0046 train=2.3s
+[01:14:32]   FixedVolume          it=100 psnr=43.70 depth=0.0030 train=2.8s
+[01:14:39]   HardTypeExchange     it=100 psnr=43.29 depth=0.0062 train=3.1s
+[01:14:46]   ContinuousThickness  it=100 psnr=46.23 depth=0.0036 train=2.5s
+[01:16:11]   OracleContinuous     it=100 psnr=50.01 depth=0.0044 train=81.2s
+[01:16:11] [16x16 medium seed=27002] done (2133s total)
+[01:16:12] [16x16 medium seed=27003] target rendered
+[01:16:17]   FixedSurface         it= 20 psnr=40.67 depth=0.0069 train=0.5s
+[01:16:21]   FixedVolume          it= 20 psnr=40.34 depth=0.0057 train=0.5s
+[01:16:26]   HardTypeExchange     it= 20 psnr=40.08 depth=0.0061 train=0.7s
+[01:16:31]   ContinuousThickness  it= 20 psnr=41.38 depth=0.0062 train=0.6s
+[01:16:52]   OracleContinuous     it= 20 psnr=42.89 depth=0.0072 train=17.1s
+[01:16:59]   FixedSurface         it=100 psnr=48.05 depth=0.0040 train=2.6s
+[01:17:05]   FixedVolume          it=100 psnr=43.43 depth=0.0030 train=2.5s
+[01:17:12]   HardTypeExchange     it=100 psnr=44.40 depth=0.0037 train=2.8s
+[01:17:18]   ContinuousThickness  it=100 psnr=46.60 depth=0.0031 train=2.4s
+[01:18:36]   OracleContinuous     it=100 psnr=49.70 depth=0.0042 train=74.2s
+[01:18:36] [16x16 medium seed=27003] done (2278s total)
+[01:18:37] [16x16 medium seed=27004] target rendered
+[01:18:41]   FixedSurface         it= 20 psnr=39.30 depth=0.0071 train=0.5s
+[01:18:46]   FixedVolume          it= 20 psnr=39.70 depth=0.0055 train=0.5s
+[01:18:50]   HardTypeExchange     it= 20 psnr=38.72 depth=0.0065 train=0.6s
+[01:18:55]   ContinuousThickness  it= 20 psnr=40.59 depth=0.0067 train=0.5s
+[01:19:14]   OracleContinuous     it= 20 psnr=41.90 depth=0.0075 train=15.0s
+[01:19:20]   FixedSurface         it=100 psnr=47.21 depth=0.0050 train=2.4s
+[01:19:26]   FixedVolume          it=100 psnr=45.02 depth=0.0028 train=2.3s
+[01:19:33]   HardTypeExchange     it=100 psnr=43.96 depth=0.0049 train=3.0s
+[01:19:40]   ContinuousThickness  it=100 psnr=47.12 depth=0.0039 train=2.5s
+[01:20:56]   OracleContinuous     it=100 psnr=50.69 depth=0.0050 train=72.3s
+[01:20:56] [16x16 medium seed=27004] done (2417s total)
+[01:20:56] [16x16 medium seed=27005] target rendered
+[01:21:01]   FixedSurface         it= 20 psnr=41.66 depth=0.0063 train=0.5s
+[01:21:05]   FixedVolume          it= 20 psnr=40.82 depth=0.0059 train=0.5s
+[01:21:09]   HardTypeExchange     it= 20 psnr=42.53 depth=0.0067 train=0.6s
+[01:21:14]   ContinuousThickness  it= 20 psnr=41.15 depth=0.0057 train=0.5s
+[01:21:33]   OracleContinuous     it= 20 psnr=43.74 depth=0.0060 train=15.2s
+[01:21:40]   FixedSurface         it=100 psnr=49.91 depth=0.0051 train=2.8s
+[01:21:47]   FixedVolume          it=100 psnr=45.01 depth=0.0025 train=2.5s
+[01:21:53]   HardTypeExchange     it=100 psnr=44.19 depth=0.0044 train=2.7s
+[01:21:59]   ContinuousThickness  it=100 psnr=46.50 depth=0.0039 train=2.4s
+[01:23:16]   OracleContinuous     it=100 psnr=49.95 depth=0.0047 train=72.8s
+[01:23:16] [16x16 medium seed=27005] done (2558s total)
+[01:23:16] [16x16 medium seed=27006] target rendered
+[01:23:21]   FixedSurface         it= 20 psnr=40.70 depth=0.0066 train=0.5s
+[01:23:25]   FixedVolume          it= 20 psnr=40.57 depth=0.0065 train=0.5s
+[01:23:30]   HardTypeExchange     it= 20 psnr=40.58 depth=0.0066 train=0.6s
+[01:23:34]   ContinuousThickness  it= 20 psnr=40.90 depth=0.0063 train=0.5s
+[01:23:54]   OracleContinuous     it= 20 psnr=42.60 depth=0.0073 train=15.5s
+[01:24:00]   FixedSurface         it=100 psnr=48.74 depth=0.0053 train=2.3s
+[01:24:06]   FixedVolume          it=100 psnr=44.53 depth=0.0033 train=2.2s
+[01:24:13]   HardTypeExchange     it=100 psnr=44.56 depth=0.0044 train=2.8s
+[01:24:19]   ContinuousThickness  it=100 psnr=46.23 depth=0.0044 train=2.3s
+[01:25:37]   OracleContinuous     it=100 psnr=50.01 depth=0.0051 train=73.9s
+[01:25:37] [16x16 medium seed=27006] done (2698s total)
+[01:25:37] [16x16 medium seed=27007] target rendered
+[01:25:41]   FixedSurface         it= 20 psnr=39.68 depth=0.0072 train=0.5s
+[01:25:46]   FixedVolume          it= 20 psnr=39.37 depth=0.0066 train=0.4s
+[01:25:50]   HardTypeExchange     it= 20 psnr=39.42 depth=0.0058 train=0.5s
+[01:25:55]   ContinuousThickness  it= 20 psnr=39.30 depth=0.0060 train=0.5s
+[01:26:13]   OracleContinuous     it= 20 psnr=40.93 depth=0.0070 train=14.8s
+[01:26:20]   FixedSurface         it=100 psnr=48.63 depth=0.0052 train=2.3s
+[01:26:26]   FixedVolume          it=100 psnr=43.50 depth=0.0032 train=2.3s
+[01:26:32]   HardTypeExchange     it=100 psnr=45.67 depth=0.0053 train=2.8s
+[01:26:39]   ContinuousThickness  it=100 psnr=45.32 depth=0.0040 train=2.4s
+[01:27:57]   OracleContinuous     it=100 psnr=50.08 depth=0.0049 train=74.4s
+[01:27:57] [16x16 medium seed=27007] done (2839s total)
+[01:27:57] [16x16 medium seed=27008] target rendered
+[01:28:02]   FixedSurface         it= 20 psnr=41.02 depth=0.0075 train=0.5s
+[01:28:06]   FixedVolume          it= 20 psnr=40.60 depth=0.0064 train=0.5s
+[01:28:11]   HardTypeExchange     it= 20 psnr=40.70 depth=0.0067 train=0.6s
+[01:28:15]   ContinuousThickness  it= 20 psnr=39.30 depth=0.0075 train=0.5s
+[01:28:34]   OracleContinuous     it= 20 psnr=42.52 depth=0.0087 train=15.4s
+[01:28:40]   FixedSurface         it=100 psnr=46.49 depth=0.0060 train=2.3s
+[01:28:47]   FixedVolume          it=100 psnr=41.33 depth=0.0032 train=2.5s
+[01:28:54]   HardTypeExchange     it=100 psnr=42.37 depth=0.0047 train=3.1s
+[01:29:00]   ContinuousThickness  it=100 psnr=44.98 depth=0.0050 train=2.4s
+[01:30:18]   OracleContinuous     it=100 psnr=47.01 depth=0.0062 train=73.6s
+[01:30:18] [16x16 medium seed=27008] done (2979s total)
+[01:30:18] [16x16 medium seed=27009] target rendered
+[01:30:23]   FixedSurface         it= 20 psnr=40.75 depth=0.0086 train=0.5s
+[01:30:27]   FixedVolume          it= 20 psnr=38.22 depth=0.0070 train=0.5s
+[01:30:32]   HardTypeExchange     it= 20 psnr=37.47 depth=0.0076 train=0.5s
+[01:30:36]   ContinuousThickness  it= 20 psnr=41.00 depth=0.0079 train=0.5s
+[01:30:55]   OracleContinuous     it= 20 psnr=41.78 depth=0.0097 train=14.5s
+[01:31:01]   FixedSurface         it=100 psnr=47.42 depth=0.0059 train=2.3s
+[01:31:07]   FixedVolume          it=100 psnr=41.70 depth=0.0038 train=2.3s
+[01:31:14]   HardTypeExchange     it=100 psnr=43.54 depth=0.0044 train=2.8s
+[01:31:20]   ContinuousThickness  it=100 psnr=45.55 depth=0.0046 train=2.3s
+[01:32:37]   OracleContinuous     it=100 psnr=49.99 depth=0.0059 train=73.3s
+[01:32:37] [16x16 medium seed=27009] done (3119s total)
+[01:32:38] [16x16 high seed=27000] target rendered
+[01:32:42]   FixedSurface         it= 20 psnr=38.60 depth=0.0089 train=0.5s
+[01:32:46]   FixedVolume          it= 20 psnr=39.50 depth=0.0067 train=0.5s
+[01:32:51]   HardTypeExchange     it= 20 psnr=38.48 depth=0.0075 train=0.6s
+[01:32:55]   ContinuousThickness  it= 20 psnr=38.12 depth=0.0076 train=0.5s
+[01:33:14]   OracleContinuous     it= 20 psnr=41.69 depth=0.0095 train=14.8s
+[01:33:21]   FixedSurface         it=100 psnr=46.45 depth=0.0082 train=2.4s
+[01:33:27]   FixedVolume          it=100 psnr=41.10 depth=0.0048 train=2.3s
+[01:33:34]   HardTypeExchange     it=100 psnr=43.25 depth=0.0084 train=2.7s
+[01:33:40]   ContinuousThickness  it=100 psnr=41.75 depth=0.0070 train=2.4s
+[01:34:58]   OracleContinuous     it=100 psnr=48.61 depth=0.0083 train=74.0s
+[01:34:58] [16x16 high seed=27000] done (3259s total)
+[01:34:58] [16x16 high seed=27001] target rendered
+[01:35:03]   FixedSurface         it= 20 psnr=38.43 depth=0.0074 train=0.5s
+[01:35:07]   FixedVolume          it= 20 psnr=37.85 depth=0.0057 train=0.5s
+[01:35:11]   HardTypeExchange     it= 20 psnr=38.02 depth=0.0066 train=0.6s
+[01:35:16]   ContinuousThickness  it= 20 psnr=39.08 depth=0.0059 train=0.5s
+[01:35:34]   OracleContinuous     it= 20 psnr=41.54 depth=0.0077 train=14.3s
+[01:35:40]   FixedSurface         it=100 psnr=46.67 depth=0.0063 train=2.3s
+[01:35:46]   FixedVolume          it=100 psnr=41.16 depth=0.0030 train=2.4s
+[01:35:53]   HardTypeExchange     it=100 psnr=42.55 depth=0.0058 train=2.7s
+[01:35:59]   ContinuousThickness  it=100 psnr=42.71 depth=0.0046 train=2.3s
+[01:37:18]   OracleContinuous     it=100 psnr=48.81 depth=0.0065 train=75.1s
+[01:37:18] [16x16 high seed=27001] done (3400s total)
+[01:37:19] [16x16 high seed=27002] target rendered
+[01:37:23]   FixedSurface         it= 20 psnr=39.84 depth=0.0072 train=0.5s
+[01:37:28]   FixedVolume          it= 20 psnr=37.23 depth=0.0042 train=0.6s
+[01:37:32]   HardTypeExchange     it= 20 psnr=38.41 depth=0.0055 train=0.6s
+[01:37:37]   ContinuousThickness  it= 20 psnr=39.76 depth=0.0060 train=0.5s
+[01:37:55]   OracleContinuous     it= 20 psnr=42.80 depth=0.0071 train=14.7s
+[01:38:01]   FixedSurface         it=100 psnr=49.75 depth=0.0064 train=2.2s
+[01:38:07]   FixedVolume          it=100 psnr=41.90 depth=0.0037 train=2.2s
+[01:38:14]   HardTypeExchange     it=100 psnr=41.65 depth=0.0053 train=2.8s
+[01:38:20]   ContinuousThickness  it=100 psnr=44.38 depth=0.0046 train=2.4s
+[01:39:37]   OracleContinuous     it=100 psnr=48.98 depth=0.0060 train=72.6s
+[01:39:37] [16x16 high seed=27002] done (3538s total)
+[01:39:37] [16x16 high seed=27003] target rendered
+[01:39:42]   FixedSurface         it= 20 psnr=37.36 depth=0.0081 train=0.5s
+[01:39:46]   FixedVolume          it= 20 psnr=38.18 depth=0.0058 train=0.4s
+[01:39:50]   HardTypeExchange     it= 20 psnr=38.65 depth=0.0072 train=0.6s
+[01:39:55]   ContinuousThickness  it= 20 psnr=39.19 depth=0.0066 train=0.5s
+[01:40:13]   OracleContinuous     it= 20 psnr=42.41 depth=0.0084 train=14.5s
+[01:40:19]   FixedSurface         it=100 psnr=46.89 depth=0.0067 train=2.3s
+[01:40:25]   FixedVolume          it=100 psnr=41.73 depth=0.0043 train=2.2s
+[01:40:32]   HardTypeExchange     it=100 psnr=41.18 depth=0.0065 train=2.7s
+[01:40:38]   ContinuousThickness  it=100 psnr=45.38 depth=0.0051 train=2.4s
+[01:41:55]   OracleContinuous     it=100 psnr=48.93 depth=0.0065 train=73.4s
+[01:41:55] [16x16 high seed=27003] done (3677s total)
+[01:41:56] [16x16 high seed=27004] target rendered
+[01:42:00]   FixedSurface         it= 20 psnr=39.75 depth=0.0080 train=0.5s
+[01:42:04]   FixedVolume          it= 20 psnr=39.73 depth=0.0056 train=0.5s
+[01:42:09]   HardTypeExchange     it= 20 psnr=38.50 depth=0.0069 train=0.5s
+[01:42:13]   ContinuousThickness  it= 20 psnr=39.75 depth=0.0069 train=0.5s
+[01:42:32]   OracleContinuous     it= 20 psnr=41.78 depth=0.0079 train=15.0s
+[01:42:39]   FixedSurface         it=100 psnr=47.54 depth=0.0067 train=2.4s
+[01:42:45]   FixedVolume          it=100 psnr=42.24 depth=0.0041 train=2.4s
+[01:42:53]   HardTypeExchange     it=100 psnr=41.01 depth=0.0055 train=3.2s
+[01:42:59]   ContinuousThickness  it=100 psnr=45.58 depth=0.0053 train=2.4s
+[01:44:18]   OracleContinuous     it=100 psnr=49.04 depth=0.0069 train=75.2s
+[01:44:18] [16x16 high seed=27004] done (3820s total)
+[01:44:19] [16x16 high seed=27005] target rendered
+[01:44:23]   FixedSurface         it= 20 psnr=39.41 depth=0.0086 train=0.5s
+[01:44:27]   FixedVolume          it= 20 psnr=39.21 depth=0.0044 train=0.5s
+[01:44:32]   HardTypeExchange     it= 20 psnr=38.68 depth=0.0058 train=0.5s
+[01:44:36]   ContinuousThickness  it= 20 psnr=39.32 depth=0.0061 train=0.5s
+[01:44:54]   OracleContinuous     it= 20 psnr=43.44 depth=0.0074 train=14.5s
+[01:45:01]   FixedSurface         it=100 psnr=45.61 depth=0.0076 train=2.3s
+[01:45:07]   FixedVolume          it=100 psnr=40.89 depth=0.0040 train=2.3s
+[01:45:13]   HardTypeExchange     it=100 psnr=41.11 depth=0.0062 train=2.8s
+[01:45:19]   ContinuousThickness  it=100 psnr=44.42 depth=0.0056 train=2.3s
+[01:46:38]   OracleContinuous     it=100 psnr=50.12 depth=0.0073 train=74.6s
+[01:46:38] [16x16 high seed=27005] done (3960s total)
+[01:46:38] [16x16 high seed=27006] target rendered
+[01:46:43]   FixedSurface         it= 20 psnr=40.43 depth=0.0088 train=0.5s
+[01:46:47]   FixedVolume          it= 20 psnr=37.74 depth=0.0054 train=0.5s
+[01:46:52]   HardTypeExchange     it= 20 psnr=38.10 depth=0.0059 train=0.6s
+[01:46:56]   ContinuousThickness  it= 20 psnr=39.04 depth=0.0079 train=0.5s
+[01:47:15]   OracleContinuous     it= 20 psnr=41.94 depth=0.0081 train=14.6s
+[01:47:21]   FixedSurface         it=100 psnr=47.89 depth=0.0080 train=2.2s
+[01:47:27]   FixedVolume          it=100 psnr=40.52 depth=0.0037 train=2.4s
+[01:47:33]   HardTypeExchange     it=100 psnr=42.50 depth=0.0058 train=2.8s
+[01:47:40]   ContinuousThickness  it=100 psnr=43.00 depth=0.0057 train=2.4s
+[01:48:58]   OracleContinuous     it=100 psnr=50.33 depth=0.0079 train=74.1s
+[01:48:58] [16x16 high seed=27006] done (4099s total)
+[01:48:58] [16x16 high seed=27007] target rendered
+[01:49:02]   FixedSurface         it= 20 psnr=38.46 depth=0.0087 train=0.5s
+[01:49:07]   FixedVolume          it= 20 psnr=39.18 depth=0.0060 train=0.4s
+[01:49:11]   HardTypeExchange     it= 20 psnr=37.83 depth=0.0069 train=0.6s
+[01:49:16]   ContinuousThickness  it= 20 psnr=40.00 depth=0.0070 train=0.5s
+[01:49:34]   OracleContinuous     it= 20 psnr=41.83 depth=0.0086 train=14.5s
+[01:49:41]   FixedSurface         it=100 psnr=48.09 depth=0.0074 train=2.3s
+[01:49:47]   FixedVolume          it=100 psnr=40.90 depth=0.0039 train=2.4s
+[01:49:54]   HardTypeExchange     it=100 psnr=41.43 depth=0.0067 train=2.8s
+[01:50:00]   ContinuousThickness  it=100 psnr=43.50 depth=0.0053 train=2.4s
+[01:51:19]   OracleContinuous     it=100 psnr=48.53 depth=0.0071 train=74.5s
+[01:51:19] [16x16 high seed=27007] done (4240s total)
+[01:51:19] [16x16 high seed=27008] target rendered
+[01:51:23]   FixedSurface         it= 20 psnr=39.17 depth=0.0094 train=0.5s
+[01:51:28]   FixedVolume          it= 20 psnr=38.37 depth=0.0066 train=0.5s
+[01:51:33]   HardTypeExchange     it= 20 psnr=38.59 depth=0.0086 train=0.6s
+[01:51:37]   ContinuousThickness  it= 20 psnr=38.95 depth=0.0078 train=0.5s
+[01:51:56]   OracleContinuous     it= 20 psnr=43.17 depth=0.0097 train=14.7s
+[01:52:03]   FixedSurface         it=100 psnr=45.77 depth=0.0095 train=2.6s
+[01:52:09]   FixedVolume          it=100 psnr=41.65 depth=0.0054 train=2.3s
+[01:52:15]   HardTypeExchange     it=100 psnr=42.01 depth=0.0091 train=2.8s
+[01:52:22]   ContinuousThickness  it=100 psnr=44.37 depth=0.0072 train=2.4s
+[01:53:40]   OracleContinuous     it=100 psnr=49.40 depth=0.0093 train=74.4s
+[01:53:40] [16x16 high seed=27008] done (4382s total)
+[01:53:40] [16x16 high seed=27009] target rendered
+[01:53:45]   FixedSurface         it= 20 psnr=36.52 depth=0.0103 train=0.5s
+[01:53:49]   FixedVolume          it= 20 psnr=37.84 depth=0.0063 train=0.5s
+[01:53:54]   HardTypeExchange     it= 20 psnr=37.16 depth=0.0070 train=0.6s
+[01:53:58]   ContinuousThickness  it= 20 psnr=38.15 depth=0.0087 train=0.5s
+[01:54:17]   OracleContinuous     it= 20 psnr=43.27 depth=0.0097 train=14.6s
+[01:54:23]   FixedSurface         it=100 psnr=46.21 depth=0.0084 train=2.3s
+[01:54:29]   FixedVolume          it=100 psnr=39.99 depth=0.0050 train=2.5s
+[01:54:36]   HardTypeExchange     it=100 psnr=39.74 depth=0.0066 train=2.8s
+[01:54:42]   ContinuousThickness  it=100 psnr=43.68 depth=0.0072 train=2.5s
+[01:56:00]   OracleContinuous     it=100 psnr=49.17 depth=0.0086 train=73.4s
+[01:56:00] [16x16 high seed=27009] done (4521s total)
+[01:56:01] [32x32 low seed=27000] target rendered
+[01:56:08]   FixedSurface         it= 20 psnr=40.10 depth=0.0100 train=1.8s
+[01:56:15]   FixedVolume          it= 20 psnr=39.77 depth=0.0110 train=1.8s
+[01:56:22]   HardTypeExchange     it= 20 psnr=40.24 depth=0.0113 train=2.2s
+[01:56:28]   ContinuousThickness  it= 20 psnr=40.36 depth=0.0102 train=1.8s
+[01:57:32]   OracleContinuous     it= 20 psnr=40.63 depth=0.0100 train=59.3s
+[01:57:46]   FixedSurface         it=100 psnr=49.75 depth=0.0044 train=8.7s
+[01:58:00]   FixedVolume          it=100 psnr=46.83 depth=0.0038 train=8.7s
+[01:58:15]   HardTypeExchange     it=100 psnr=46.60 depth=0.0059 train=10.6s
+[01:58:29]   ContinuousThickness  it=100 psnr=48.71 depth=0.0049 train=8.8s
+[01:58:29] [32x32 low seed=27000] done (4670s total)
+[01:58:30] [32x32 low seed=27001] target rendered
+[01:58:37]   FixedSurface         it= 20 psnr=39.03 depth=0.0105 train=1.7s
+[01:58:43]   FixedVolume          it= 20 psnr=38.58 depth=0.0118 train=1.7s
+[01:58:50]   HardTypeExchange     it= 20 psnr=38.45 depth=0.0112 train=2.1s
+[01:58:57]   ContinuousThickness  it= 20 psnr=39.07 depth=0.0101 train=1.8s
+[02:00:02]   OracleContinuous     it= 20 psnr=39.60 depth=0.0106 train=60.2s
+[02:00:16]   FixedSurface         it=100 psnr=47.23 depth=0.0038 train=8.7s
+[02:00:30]   FixedVolume          it=100 psnr=46.19 depth=0.0043 train=9.1s
+[02:00:45]   HardTypeExchange     it=100 psnr=46.17 depth=0.0051 train=10.6s
+[02:00:59]   ContinuousThickness  it=100 psnr=48.40 depth=0.0035 train=9.0s
+[02:00:59] [32x32 low seed=27001] done (4821s total)
+[02:01:00] [32x32 low seed=27002] target rendered
+[02:01:07]   FixedSurface         it= 20 psnr=39.58 depth=0.0090 train=2.0s
+[02:01:14]   FixedVolume          it= 20 psnr=38.79 depth=0.0089 train=1.8s
+[02:01:22]   HardTypeExchange     it= 20 psnr=38.59 depth=0.0099 train=2.3s
+[02:01:29]   ContinuousThickness  it= 20 psnr=39.68 depth=0.0089 train=2.1s
+[02:02:34]   OracleContinuous     it= 20 psnr=40.64 depth=0.0091 train=60.5s
+[02:02:48]   FixedSurface         it=100 psnr=46.14 depth=0.0035 train=8.9s
+[02:03:02]   FixedVolume          it=100 psnr=44.85 depth=0.0037 train=8.9s
+[02:03:17]   HardTypeExchange     it=100 psnr=44.30 depth=0.0063 train=10.5s
+[02:03:32]   ContinuousThickness  it=100 psnr=46.08 depth=0.0031 train=9.6s
+[02:03:32] [32x32 low seed=27002] done (4973s total)
+[02:03:33] [32x32 low seed=27003] target rendered
+[02:03:40]   FixedSurface         it= 20 psnr=40.49 depth=0.0096 train=1.7s
+[02:03:46]   FixedVolume          it= 20 psnr=40.19 depth=0.0091 train=1.8s
+[02:03:53]   HardTypeExchange     it= 20 psnr=40.45 depth=0.0097 train=2.1s
+[02:04:00]   ContinuousThickness  it= 20 psnr=40.15 depth=0.0093 train=1.8s
+[02:05:05]   OracleContinuous     it= 20 psnr=40.45 depth=0.0093 train=60.1s
+[02:05:18]   FixedSurface         it=100 psnr=49.23 depth=0.0041 train=8.6s
+[02:05:32]   FixedVolume          it=100 psnr=48.37 depth=0.0032 train=9.2s
+[02:05:48]   HardTypeExchange     it=100 psnr=46.90 depth=0.0050 train=11.0s
+[02:06:03]   ContinuousThickness  it=100 psnr=49.06 depth=0.0034 train=9.5s
+[02:06:03] [32x32 low seed=27003] done (5124s total)
+[02:06:04] [32x32 low seed=27004] target rendered
+[02:06:11]   FixedSurface         it= 20 psnr=40.89 depth=0.0103 train=1.8s
+[02:06:18]   FixedVolume          it= 20 psnr=41.22 depth=0.0096 train=1.8s
+[02:06:25]   HardTypeExchange     it= 20 psnr=40.65 depth=0.0122 train=2.3s
+[02:06:32]   ContinuousThickness  it= 20 psnr=41.43 depth=0.0100 train=1.8s
+[02:07:38]   OracleContinuous     it= 20 psnr=42.09 depth=0.0099 train=61.5s
+[02:07:52]   FixedSurface         it=100 psnr=49.47 depth=0.0044 train=8.8s
+[02:08:05]   FixedVolume          it=100 psnr=46.98 depth=0.0040 train=8.7s
+[02:08:20]   HardTypeExchange     it=100 psnr=46.39 depth=0.0060 train=10.3s
+[02:08:34]   ContinuousThickness  it=100 psnr=48.87 depth=0.0043 train=8.7s
+[02:08:34] [32x32 low seed=27004] done (5275s total)
+[02:08:35] [32x32 low seed=27005] target rendered
+[02:08:42]   FixedSurface         it= 20 psnr=41.59 depth=0.0098 train=1.8s
+[02:08:48]   FixedVolume          it= 20 psnr=40.82 depth=0.0092 train=1.8s
+[02:08:55]   HardTypeExchange     it= 20 psnr=41.52 depth=0.0105 train=2.2s
+[02:09:02]   ContinuousThickness  it= 20 psnr=41.37 depth=0.0094 train=1.8s
+[02:09:16]   FixedSurface         it=100 psnr=49.90 depth=0.0036 train=8.6s
+[02:09:30]   FixedVolume          it=100 psnr=47.45 depth=0.0036 train=9.7s
+[02:09:46]   HardTypeExchange     it=100 psnr=48.42 depth=0.0044 train=10.9s
+[02:10:00]   ContinuousThickness  it=100 psnr=48.27 depth=0.0032 train=8.9s
+[02:10:00] [32x32 low seed=27005] done (5362s total)
+[02:10:01] [32x32 low seed=27006] target rendered
+[02:10:08]   FixedSurface         it= 20 psnr=41.13 depth=0.0085 train=1.8s
+[02:10:15]   FixedVolume          it= 20 psnr=40.63 depth=0.0083 train=2.0s
+[02:10:22]   HardTypeExchange     it= 20 psnr=40.67 depth=0.0080 train=2.1s
+[02:10:29]   ContinuousThickness  it= 20 psnr=41.01 depth=0.0088 train=1.7s
+[02:10:43]   FixedSurface         it=100 psnr=47.89 depth=0.0045 train=8.8s
+[02:10:57]   FixedVolume          it=100 psnr=46.69 depth=0.0035 train=9.3s
+[02:11:13]   HardTypeExchange     it=100 psnr=48.69 depth=0.0043 train=10.9s
+[02:11:28]   ContinuousThickness  it=100 psnr=49.39 depth=0.0039 train=9.4s
+[02:11:28] [32x32 low seed=27006] done (5449s total)
+[02:11:29] [32x32 low seed=27007] target rendered
+[02:11:36]   FixedSurface         it= 20 psnr=38.71 depth=0.0116 train=1.8s
+[02:11:42]   FixedVolume          it= 20 psnr=37.36 depth=0.0113 train=1.9s
+[02:11:50]   HardTypeExchange     it= 20 psnr=37.13 depth=0.0109 train=2.1s
+[02:11:56]   ContinuousThickness  it= 20 psnr=38.73 depth=0.0116 train=1.8s
+[02:12:12]   FixedSurface         it=100 psnr=48.76 depth=0.0046 train=9.1s
+[02:12:29]   FixedVolume          it=100 psnr=44.95 depth=0.0047 train=12.1s
+[02:12:45]   HardTypeExchange     it=100 psnr=45.18 depth=0.0065 train=10.8s
+[02:12:59]   ContinuousThickness  it=100 psnr=48.54 depth=0.0041 train=9.7s
+[02:12:59] [32x32 low seed=27007] done (5540s total)
+[02:13:01] [32x32 low seed=27008] target rendered
+[02:13:08]   FixedSurface         it= 20 psnr=39.80 depth=0.0101 train=1.9s
+[02:13:15]   FixedVolume          it= 20 psnr=38.92 depth=0.0091 train=2.0s
+[02:13:22]   HardTypeExchange     it= 20 psnr=39.12 depth=0.0100 train=2.4s
+[02:13:29]   ContinuousThickness  it= 20 psnr=39.52 depth=0.0098 train=1.9s
+[02:13:43]   FixedSurface         it=100 psnr=46.06 depth=0.0043 train=8.9s
+[02:13:58]   FixedVolume          it=100 psnr=44.53 depth=0.0034 train=9.6s
+[02:14:13]   HardTypeExchange     it=100 psnr=44.71 depth=0.0056 train=10.5s
+[02:14:27]   ContinuousThickness  it=100 psnr=46.03 depth=0.0035 train=8.6s
+[02:14:27] [32x32 low seed=27008] done (5627s total)
+[02:14:28] [32x32 low seed=27009] target rendered
+[02:14:34]   FixedSurface         it= 20 psnr=39.20 depth=0.0109 train=1.7s
+[02:14:41]   FixedVolume          it= 20 psnr=38.26 depth=0.0112 train=1.7s
+[02:14:48]   HardTypeExchange     it= 20 psnr=38.54 depth=0.0125 train=2.1s
+[02:14:55]   ContinuousThickness  it= 20 psnr=39.34 depth=0.0109 train=1.8s
+[02:15:08]   FixedSurface         it=100 psnr=47.99 depth=0.0044 train=8.6s
+[02:15:21]   FixedVolume          it=100 psnr=45.88 depth=0.0041 train=8.7s
+[02:15:37]   HardTypeExchange     it=100 psnr=45.85 depth=0.0056 train=11.1s
+[02:15:51]   ContinuousThickness  it=100 psnr=47.87 depth=0.0044 train=8.8s
+[02:15:51] [32x32 low seed=27009] done (5711s total)
+[02:15:52] [32x32 medium seed=27000] target rendered
+[02:15:59]   FixedSurface         it= 20 psnr=40.61 depth=0.0079 train=1.7s
+[02:16:05]   FixedVolume          it= 20 psnr=39.62 depth=0.0068 train=1.7s
+[02:16:12]   HardTypeExchange     it= 20 psnr=39.79 depth=0.0062 train=2.1s
+[02:16:19]   ContinuousThickness  it= 20 psnr=40.24 depth=0.0069 train=1.8s
+[02:17:25]   OracleContinuous     it= 20 psnr=41.79 depth=0.0079 train=60.7s
+[02:17:39]   FixedSurface         it=100 psnr=48.46 depth=0.0059 train=8.8s
+[02:17:53]   FixedVolume          it=100 psnr=44.31 depth=0.0038 train=9.4s
+[02:18:09]   HardTypeExchange     it=100 psnr=46.75 depth=0.0056 train=11.3s
+[02:18:24]   ContinuousThickness  it=100 psnr=47.54 depth=0.0046 train=10.1s
+[02:18:24] [32x32 medium seed=27000] done (5865s total)
+[02:18:26] [32x32 medium seed=27001] target rendered
+[02:18:33]   FixedSurface         it= 20 psnr=38.49 depth=0.0068 train=1.9s
+[02:18:39]   FixedVolume          it= 20 psnr=39.06 depth=0.0076 train=1.8s
+[02:18:47]   HardTypeExchange     it= 20 psnr=38.83 depth=0.0070 train=2.4s
+[02:18:53]   ContinuousThickness  it= 20 psnr=38.65 depth=0.0062 train=1.8s
+[02:19:59]   OracleContinuous     it= 20 psnr=40.45 depth=0.0070 train=60.3s
+[02:20:13]   FixedSurface         it=100 psnr=48.00 depth=0.0041 train=9.1s
+[02:20:26]   FixedVolume          it=100 psnr=45.95 depth=0.0028 train=8.9s
+[02:20:43]   HardTypeExchange     it=100 psnr=45.33 depth=0.0040 train=11.1s
+[02:20:57]   ContinuousThickness  it=100 psnr=46.54 depth=0.0036 train=9.2s
+[02:20:57] [32x32 medium seed=27001] done (6017s total)
+[02:20:58] [32x32 medium seed=27002] target rendered
+[02:21:05]   FixedSurface         it= 20 psnr=39.68 depth=0.0063 train=1.9s
+[02:21:12]   FixedVolume          it= 20 psnr=38.92 depth=0.0053 train=2.0s
+[02:21:19]   HardTypeExchange     it= 20 psnr=39.31 depth=0.0054 train=2.2s
+[02:21:26]   ContinuousThickness  it= 20 psnr=39.72 depth=0.0053 train=1.8s
+[02:22:33]   OracleContinuous     it= 20 psnr=41.25 depth=0.0062 train=61.6s
+[02:22:47]   FixedSurface         it=100 psnr=47.85 depth=0.0044 train=9.0s
+[02:23:00]   FixedVolume          it=100 psnr=43.31 depth=0.0031 train=9.1s
+[02:23:17]   HardTypeExchange     it=100 psnr=42.37 depth=0.0040 train=11.3s
+[02:23:32]   ContinuousThickness  it=100 psnr=47.73 depth=0.0038 train=10.0s
+[02:23:32] [32x32 medium seed=27002] done (6172s total)
+[02:23:33] [32x32 medium seed=27003] target rendered
+[02:23:41]   FixedSurface         it= 20 psnr=39.68 depth=0.0068 train=2.0s
+[02:23:48]   FixedVolume          it= 20 psnr=38.70 depth=0.0056 train=1.8s
+[02:23:55]   HardTypeExchange     it= 20 psnr=39.17 depth=0.0068 train=2.4s
+[02:24:02]   ContinuousThickness  it= 20 psnr=39.81 depth=0.0068 train=1.9s
+[02:25:11]   OracleContinuous     it= 20 psnr=41.39 depth=0.0068 train=63.6s
+[02:25:24]   FixedSurface         it=100 psnr=47.65 depth=0.0042 train=8.9s
+[02:25:38]   FixedVolume          it=100 psnr=45.41 depth=0.0032 train=8.5s
+[02:25:53]   HardTypeExchange     it=100 psnr=45.83 depth=0.0042 train=10.4s
+[02:26:07]   ContinuousThickness  it=100 psnr=46.48 depth=0.0035 train=9.1s
+[02:26:07] [32x32 medium seed=27003] done (6328s total)
+[02:26:09] [32x32 medium seed=27004] target rendered
+[02:26:16]   FixedSurface         it= 20 psnr=41.12 depth=0.0076 train=2.1s
+[02:26:22]   FixedVolume          it= 20 psnr=40.34 depth=0.0062 train=1.9s
+[02:26:30]   HardTypeExchange     it= 20 psnr=40.45 depth=0.0077 train=2.7s
+[02:26:37]   ContinuousThickness  it= 20 psnr=41.64 depth=0.0074 train=1.9s
+[02:27:41]   OracleContinuous     it= 20 psnr=43.28 depth=0.0076 train=58.8s
+[02:27:54]   FixedSurface         it=100 psnr=48.39 depth=0.0052 train=8.5s
+[02:28:08]   FixedVolume          it=100 psnr=46.15 depth=0.0030 train=8.7s
+[02:28:23]   HardTypeExchange     it=100 psnr=45.87 depth=0.0051 train=10.4s
+[02:28:36]   ContinuousThickness  it=100 psnr=48.44 depth=0.0038 train=8.6s
+[02:28:36] [32x32 medium seed=27004] done (6477s total)
+[02:28:38] [32x32 medium seed=27005] target rendered
+[02:28:44]   FixedSurface         it= 20 psnr=41.90 depth=0.0062 train=1.7s
+[02:28:51]   FixedVolume          it= 20 psnr=41.02 depth=0.0058 train=1.8s
+[02:28:58]   HardTypeExchange     it= 20 psnr=40.61 depth=0.0066 train=2.1s
+[02:29:04]   ContinuousThickness  it= 20 psnr=41.79 depth=0.0058 train=1.8s
+[02:29:18]   FixedSurface         it=100 psnr=50.09 depth=0.0052 train=8.6s
+[02:29:31]   FixedVolume          it=100 psnr=44.17 depth=0.0028 train=8.6s
+[02:29:47]   HardTypeExchange     it=100 psnr=46.39 depth=0.0042 train=10.7s
+[02:30:00]   ContinuousThickness  it=100 psnr=47.50 depth=0.0041 train=8.8s
+[02:30:00] [32x32 medium seed=27005] done (6561s total)
+[02:30:01] [32x32 medium seed=27006] target rendered
+[02:30:08]   FixedSurface         it= 20 psnr=41.61 depth=0.0071 train=1.8s
+[02:30:15]   FixedVolume          it= 20 psnr=40.55 depth=0.0066 train=1.8s
+[02:30:22]   HardTypeExchange     it= 20 psnr=40.04 depth=0.0063 train=2.1s
+[02:30:28]   ContinuousThickness  it= 20 psnr=41.07 depth=0.0062 train=1.8s
+[02:30:42]   FixedSurface         it=100 psnr=47.65 depth=0.0050 train=8.4s
+[02:30:55]   FixedVolume          it=100 psnr=45.18 depth=0.0036 train=8.7s
+[02:31:10]   HardTypeExchange     it=100 psnr=45.88 depth=0.0060 train=10.3s
+[02:31:24]   ContinuousThickness  it=100 psnr=47.08 depth=0.0045 train=8.7s
+[02:31:24] [32x32 medium seed=27006] done (6644s total)
+[02:31:25] [32x32 medium seed=27007] target rendered
+[02:31:32]   FixedSurface         it= 20 psnr=39.12 depth=0.0088 train=1.7s
+[02:31:38]   FixedVolume          it= 20 psnr=38.47 depth=0.0075 train=1.8s
+[02:31:45]   HardTypeExchange     it= 20 psnr=38.57 depth=0.0085 train=2.1s
+[02:31:52]   ContinuousThickness  it= 20 psnr=38.64 depth=0.0085 train=1.9s
+[02:32:05]   FixedSurface         it=100 psnr=47.63 depth=0.0049 train=8.5s
+[02:32:19]   FixedVolume          it=100 psnr=45.89 depth=0.0038 train=8.7s
+[02:32:34]   HardTypeExchange     it=100 psnr=42.65 depth=0.0049 train=10.3s
+[02:32:47]   ContinuousThickness  it=100 psnr=46.28 depth=0.0041 train=8.8s
+[02:32:47] [32x32 medium seed=27007] done (6728s total)
+[02:32:49] [32x32 medium seed=27008] target rendered
+[02:32:55]   FixedSurface         it= 20 psnr=40.69 depth=0.0075 train=1.7s
+[02:33:02]   FixedVolume          it= 20 psnr=39.81 depth=0.0061 train=1.8s
+[02:33:09]   HardTypeExchange     it= 20 psnr=40.22 depth=0.0063 train=2.1s
+[02:33:16]   ContinuousThickness  it= 20 psnr=41.35 depth=0.0074 train=1.8s
+[02:33:29]   FixedSurface         it=100 psnr=48.00 depth=0.0056 train=8.5s
+[02:33:43]   FixedVolume          it=100 psnr=44.77 depth=0.0037 train=8.8s
+[02:33:58]   HardTypeExchange     it=100 psnr=44.81 depth=0.0050 train=10.2s
+[02:34:11]   ContinuousThickness  it=100 psnr=45.88 depth=0.0047 train=8.7s
+[02:34:11] [32x32 medium seed=27008] done (6811s total)
+[02:34:12] [32x32 medium seed=27009] target rendered
+[02:34:19]   FixedSurface         it= 20 psnr=39.68 depth=0.0081 train=1.7s
+[02:34:25]   FixedVolume          it= 20 psnr=38.32 depth=0.0073 train=1.7s
+[02:34:32]   HardTypeExchange     it= 20 psnr=38.51 depth=0.0075 train=2.1s
+[02:34:39]   ContinuousThickness  it= 20 psnr=39.72 depth=0.0070 train=1.8s
+[02:34:52]   FixedSurface         it=100 psnr=47.31 depth=0.0063 train=8.5s
+[02:35:06]   FixedVolume          it=100 psnr=42.58 depth=0.0040 train=8.7s
+[02:35:21]   HardTypeExchange     it=100 psnr=45.49 depth=0.0052 train=10.2s
+[02:35:34]   ContinuousThickness  it=100 psnr=46.35 depth=0.0050 train=8.7s
+[02:35:34] [32x32 medium seed=27009] done (6894s total)
+[02:35:35] [32x32 high seed=27000] target rendered
+[02:35:42]   FixedSurface         it= 20 psnr=39.76 depth=0.0095 train=1.7s
+[02:35:49]   FixedVolume          it= 20 psnr=37.63 depth=0.0067 train=1.7s
+[02:35:55]   HardTypeExchange     it= 20 psnr=37.24 depth=0.0081 train=2.1s
+[02:36:02]   ContinuousThickness  it= 20 psnr=39.59 depth=0.0082 train=1.8s
+[02:37:06]   OracleContinuous     it= 20 psnr=41.48 depth=0.0095 train=59.3s
+[02:37:20]   FixedSurface         it=100 psnr=48.95 depth=0.0088 train=8.9s
+[02:37:34]   FixedVolume          it=100 psnr=44.58 depth=0.0049 train=8.9s
+[02:37:49]   HardTypeExchange     it=100 psnr=43.46 depth=0.0069 train=10.3s
+[02:38:02]   ContinuousThickness  it=100 psnr=44.94 depth=0.0069 train=8.7s
+[02:38:02] [32x32 high seed=27000] done (7043s total)
+[02:38:04] [32x32 high seed=27001] target rendered
+[02:38:10]   FixedSurface         it= 20 psnr=39.09 depth=0.0077 train=1.7s
+[02:38:17]   FixedVolume          it= 20 psnr=37.83 depth=0.0054 train=1.8s
+[02:38:24]   HardTypeExchange     it= 20 psnr=37.81 depth=0.0063 train=2.1s
+[02:38:30]   ContinuousThickness  it= 20 psnr=39.13 depth=0.0062 train=1.8s
+[02:39:34]   OracleContinuous     it= 20 psnr=42.14 depth=0.0077 train=59.0s
+[02:39:48]   FixedSurface         it=100 psnr=48.07 depth=0.0067 train=8.7s
+[02:40:01]   FixedVolume          it=100 psnr=43.65 depth=0.0035 train=8.6s
+[02:40:16]   HardTypeExchange     it=100 psnr=43.85 depth=0.0055 train=10.3s
+[02:40:30]   ContinuousThickness  it=100 psnr=46.21 depth=0.0051 train=8.8s
+[02:40:30] [32x32 high seed=27001] done (7190s total)
+[02:40:31] [32x32 high seed=27002] target rendered
+[02:40:38]   FixedSurface         it= 20 psnr=38.95 depth=0.0077 train=1.8s
+[02:40:45]   FixedVolume          it= 20 psnr=37.28 depth=0.0052 train=1.7s
+[02:40:51]   HardTypeExchange     it= 20 psnr=37.62 depth=0.0054 train=2.1s
+[02:40:58]   ContinuousThickness  it= 20 psnr=38.31 depth=0.0066 train=1.8s
+[02:42:02]   OracleContinuous     it= 20 psnr=40.91 depth=0.0078 train=59.2s
+[02:42:16]   FixedSurface         it=100 psnr=47.37 depth=0.0066 train=8.7s
+[02:42:29]   FixedVolume          it=100 psnr=42.61 depth=0.0035 train=8.5s
+[02:42:44]   HardTypeExchange     it=100 psnr=44.38 depth=0.0049 train=10.3s
+[02:42:57]   ContinuousThickness  it=100 psnr=46.19 depth=0.0047 train=8.6s
+[02:42:57] [32x32 high seed=27002] done (7338s total)
+[02:42:59] [32x32 high seed=27003] target rendered
+[02:43:05]   FixedSurface         it= 20 psnr=39.43 depth=0.0083 train=1.7s
+[02:43:12]   FixedVolume          it= 20 psnr=38.29 depth=0.0057 train=1.8s
+[02:43:19]   HardTypeExchange     it= 20 psnr=37.65 depth=0.0066 train=2.1s
+[02:43:25]   ContinuousThickness  it= 20 psnr=38.75 depth=0.0066 train=1.9s
+[02:44:29]   OracleContinuous     it= 20 psnr=41.36 depth=0.0080 train=58.8s
+[02:44:42]   FixedSurface         it=100 psnr=47.49 depth=0.0073 train=8.5s
+[02:44:56]   FixedVolume          it=100 psnr=40.45 depth=0.0043 train=8.7s
+[02:45:11]   HardTypeExchange     it=100 psnr=43.23 depth=0.0066 train=10.2s
+[02:45:25]   ContinuousThickness  it=100 psnr=45.46 depth=0.0053 train=8.9s
+[02:45:25] [32x32 high seed=27003] done (7485s total)
+[02:45:26] [32x32 high seed=27004] target rendered
+[02:45:33]   FixedSurface         it= 20 psnr=39.48 depth=0.0073 train=1.8s
+[02:45:39]   FixedVolume          it= 20 psnr=38.47 depth=0.0055 train=1.7s
+[02:45:46]   HardTypeExchange     it= 20 psnr=38.84 depth=0.0054 train=2.2s
+[02:45:53]   ContinuousThickness  it= 20 psnr=40.40 depth=0.0056 train=1.8s
+[02:46:56]   OracleContinuous     it= 20 psnr=43.55 depth=0.0078 train=58.9s
+[02:47:10]   FixedSurface         it=100 psnr=47.47 depth=0.0072 train=8.7s
+[02:47:23]   FixedVolume          it=100 psnr=42.77 depth=0.0038 train=8.5s
+[02:47:38]   HardTypeExchange     it=100 psnr=42.86 depth=0.0069 train=10.1s
+[02:47:52]   ContinuousThickness  it=100 psnr=44.31 depth=0.0053 train=8.8s
+[02:47:52] [32x32 high seed=27004] done (7632s total)
+[02:47:53] [32x32 high seed=27005] target rendered
+[02:48:00]   FixedSurface         it= 20 psnr=39.48 depth=0.0078 train=1.8s
+[02:48:06]   FixedVolume          it= 20 psnr=38.67 depth=0.0052 train=1.8s
+[02:48:13]   HardTypeExchange     it= 20 psnr=39.09 depth=0.0061 train=2.1s
+[02:48:20]   ContinuousThickness  it= 20 psnr=39.38 depth=0.0072 train=1.8s
+[02:48:33]   FixedSurface         it=100 psnr=48.18 depth=0.0074 train=8.5s
+[02:48:47]   FixedVolume          it=100 psnr=43.17 depth=0.0042 train=8.8s
+[02:49:02]   HardTypeExchange     it=100 psnr=42.51 depth=0.0069 train=10.4s
+[02:49:16]   ContinuousThickness  it=100 psnr=46.09 depth=0.0060 train=8.7s
+[02:49:16] [32x32 high seed=27005] done (7716s total)
+[02:49:17] [32x32 high seed=27006] target rendered
+[02:49:23]   FixedSurface         it= 20 psnr=40.64 depth=0.0080 train=1.7s
+[02:49:30]   FixedVolume          it= 20 psnr=38.07 depth=0.0052 train=1.7s
+[02:49:37]   HardTypeExchange     it= 20 psnr=38.73 depth=0.0066 train=2.2s
+[02:49:43]   ContinuousThickness  it= 20 psnr=40.77 depth=0.0067 train=1.7s
+[02:49:57]   FixedSurface         it=100 psnr=48.12 depth=0.0076 train=8.4s
+[02:50:10]   FixedVolume          it=100 psnr=42.54 depth=0.0044 train=8.6s
+[02:50:25]   HardTypeExchange     it=100 psnr=45.15 depth=0.0066 train=10.3s
+[02:50:39]   ContinuousThickness  it=100 psnr=47.49 depth=0.0067 train=8.8s
+[02:50:39] [32x32 high seed=27006] done (7799s total)
+[02:50:40] [32x32 high seed=27007] target rendered
+[02:50:47]   FixedSurface         it= 20 psnr=38.53 depth=0.0076 train=1.8s
+[02:50:53]   FixedVolume          it= 20 psnr=37.08 depth=0.0062 train=1.7s
+[02:51:00]   HardTypeExchange     it= 20 psnr=36.63 depth=0.0063 train=2.1s
+[02:51:07]   ContinuousThickness  it= 20 psnr=38.83 depth=0.0061 train=1.8s
+[02:51:20]   FixedSurface         it=100 psnr=46.82 depth=0.0070 train=8.6s
+[02:51:34]   FixedVolume          it=100 psnr=40.30 depth=0.0044 train=8.7s
+[02:51:49]   HardTypeExchange     it=100 psnr=40.71 depth=0.0081 train=10.3s
+[02:52:02]   ContinuousThickness  it=100 psnr=43.86 depth=0.0057 train=8.7s
+[02:52:02] [32x32 high seed=27007] done (7882s total)
+[02:52:03] [32x32 high seed=27008] target rendered
+[02:52:10]   FixedSurface         it= 20 psnr=38.59 depth=0.0099 train=1.7s
+[02:52:17]   FixedVolume          it= 20 psnr=37.85 depth=0.0069 train=1.9s
+[02:52:24]   HardTypeExchange     it= 20 psnr=37.73 depth=0.0082 train=2.1s
+[02:52:30]   ContinuousThickness  it= 20 psnr=38.77 depth=0.0081 train=1.8s
+[02:52:44]   FixedSurface         it=100 psnr=47.41 depth=0.0088 train=8.4s
+[02:52:57]   FixedVolume          it=100 psnr=41.88 depth=0.0050 train=8.5s
+[02:53:12]   HardTypeExchange     it=100 psnr=41.98 depth=0.0069 train=10.3s
+[02:53:25]   ContinuousThickness  it=100 psnr=45.46 depth=0.0073 train=8.7s
+[02:53:25] [32x32 high seed=27008] done (7966s total)
+[02:53:27] [32x32 high seed=27009] target rendered
+[02:53:33]   FixedSurface         it= 20 psnr=38.82 depth=0.0096 train=1.7s
+[02:53:40]   FixedVolume          it= 20 psnr=38.30 depth=0.0063 train=1.7s
+[02:53:47]   HardTypeExchange     it= 20 psnr=37.91 depth=0.0069 train=2.2s
+[02:53:53]   ContinuousThickness  it= 20 psnr=38.71 depth=0.0078 train=1.9s
+[02:54:07]   FixedSurface         it=100 psnr=47.88 depth=0.0086 train=8.4s
+[02:54:20]   FixedVolume          it=100 psnr=42.75 depth=0.0055 train=8.6s
+[02:54:36]   HardTypeExchange     it=100 psnr=43.22 depth=0.0080 train=11.2s
+[02:54:50]   ContinuousThickness  it=100 psnr=45.61 depth=0.0072 train=8.7s
+[02:54:50] [32x32 high seed=27009] done (8050s total)

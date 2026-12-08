@@ -1,0 +1,26 @@
+# Phase 2 - five families of small 2D scenes at 32x32 and 64x64
+experiment: phase2
+seed_base: 2000
+instances_per_class: 50
+classes:
+  - two_parallel_surfaces
+  - crossed_sheets
+  - surfel_over_volume
+  - volume_over_surfel
+  - near_depth_cluster
+resolutions: [[32, 32], [64, 64]]
+fov_deg: 40.0
+camera_distance: 2.0
+render:
+  gl_nodes: 6
+  panel_sigmas: [1.0, 2.0, 3.0, 4.0, 5.0]
+  k_sigma_interval: 3.0
+  k_sigma_support: 5.0
+  risk_lambda: 1.0
+  risk_threshold: 0.02
+  overlap_threshold: 0.15
+  max_cheap_members: 4
+  max_prims_per_ray: 64
+  cull_alpha: 1.0e-7
+  ray_chunk: 128
+  dtype: float64

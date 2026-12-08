@@ -1,0 +1,63 @@
+{
+  "experiment": "phase7",
+  "run_id": "phase7",
+  "seed": 7000,
+  "environment": {
+    "timestamp": "2026-12-06T17:12:18+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 4,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase7",
+    "seed_base": 7000,
+    "n_instances": 100,
+    "modes": [
+      "1d",
+      "2d"
+    ],
+    "resolution": [
+      32,
+      32
+    ],
+    "fov_deg": 40.0,
+    "camera_distance": 2.0,
+    "classes": [
+      "single_volume",
+      "separated_volumes",
+      "volume_volume_overlap",
+      "event_inside_volume",
+      "surface_only",
+      "full_mixed"
+    ],
+    "render": {
+      "gl_nodes": 6,
+      "panel_sigmas": [
+        1.5,
+        3.0,
+        5.0
+      ],
+      "k_sigma_interval": 3.0,
+      "k_sigma_support": 5.0,
+      "risk_lambda": 1.0,
+      "risk_threshold": 0.02,
+      "overlap_threshold": 0.15,
+      "max_cheap_members": 4,
+      "max_panels_local": 48,
+      "max_prims_per_ray": 32,
+      "cull_alpha": 1e-07,
+      "ray_chunk": 64,
+      "dtype": "float64"
+    },
+    "_config_path": "configs\\exp07.yaml"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "experiment": "phase24",
+  "n_records": 12800,
+  "angles_deg": [
+    0.0,
+    15.0,
+    30.0,
+    60.0,
+    75.0
+  ],
+  "scales": [
+    [
+      0.02,
+      0.02
+    ],
+    [
+      0.05,
+      0.05
+    ],
+    [
+      0.1,
+      0.1
+    ],
+    [
+      0.05,
+      0.08
+    ]
+  ],
+  "offset_fractions": [
+    0.0,
+    0.3
+  ],
+  "thickness_values": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "seeds": 10,
+  "headline": {
+    "alpha_error_slab_deg0": 4.423544863740858e-17,
+    "alpha_error_surfel_deg0": 0.004065965845290276,
+    "convention_gap_deg0": 0.004065965845290292,
+    "alpha_error_slab_deg15": 1.0596929615365458e-07,
+    "alpha_error_surfel_deg15": 0.016511969109991857,
+    "convention_gap_deg15": 0.016512075079288015,
+    "alpha_error_slab_deg30": 4.997853693284107e-07,
+    "alpha_error_surfel_deg30": 0.05618539348239221,
+    "convention_gap_deg30": 0.056185893267761536,
+    "alpha_error_slab_deg60": 4.02148969597775e-06,
+    "alpha_error_surfel_deg60": 0.25218073677873115,
+    "convention_gap_deg60": 0.2521847582684272,
+    "alpha_error_slab_deg75": 8.400072572982767e-06,
+    "alpha_error_surfel_deg75": 0.41266676069018154,
+    "convention_gap_deg75": 0.4126751607627546,
+    "alpha_slab_slope_deg0": -0.024216137914120625,
+    "alpha_slab_slope_deg60": 1.994723271845506,
+    "alpha_slab_slope_deg75": 1.9962017216629118
+  },
+  "alpha_error_slab_max": 0.023364084066679114,
+  "alpha_error_surfel_max": 0.42147776692838246,
+  "elapsed_seconds": 9.300710201263428
+}

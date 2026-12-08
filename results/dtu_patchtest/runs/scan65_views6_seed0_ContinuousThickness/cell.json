@@ -1,0 +1,702 @@
+{
+  "experiment": "phase40",
+  "cell_id": "scan65_views6_seed0_ContinuousThickness",
+  "status": "ok",
+  "created": "2026-12-08T22:59:45",
+  "mode_tag": "PHASE40_FULL",
+  "note": "full Phase 40 specification (100 iterations, 2000 primitives)",
+  "smoke": false,
+  "scan": 65,
+  "views": 6,
+  "method": "ContinuousThickness",
+  "seed": 0,
+  "split": "6views_seed0",
+  "train_views": [
+    5,
+    15,
+    29,
+    30,
+    36,
+    38
+  ],
+  "validation_views": [
+    14,
+    43
+  ],
+  "test_views": [
+    17,
+    19,
+    22,
+    28,
+    33,
+    46,
+    47,
+    48
+  ],
+  "iterations_planned": 2,
+  "iterations_run": 2,
+  "n_primitives": 2000,
+  "n_train_rays": 10368,
+  "train_pixel_stride": 1,
+  "eval_pixel_stride": 1,
+  "dtype": "float64",
+  "device": "cpu",
+  "device_policy": {
+    "device": "cpu",
+    "dtype": "float64",
+    "sync_every": 10,
+    "batch_runs": 1,
+    "batch_runs_implemented": false,
+    "deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "renderer": {
+    "train": {
+      "mode": "fixed_node",
+      "panel_scheme": "fixed_sigma",
+      "node_count": 6,
+      "max_active": 8,
+      "ray_chunk": 64,
+      "tail_correction": "none",
+      "depth_mode": "center",
+      "dtype": "float64",
+      "quadrature_per_ray": 6.0,
+      "config": {
+        "k_sigma_support": 6.0,
+        "k_sigma_panel": 6.0,
+        "gl_nodes": 6,
+        "max_active": 8,
+        "cull_footprint": 1e-09,
+        "ray_chunk": 64,
+        "dtype": "float64",
+        "device": "cpu",
+        "mode": "exact",
+        "panel_scheme": "fixed_sigma",
+        "tail_correction": "none",
+        "surface_safe": false,
+        "h_safe": 2e-05,
+        "depth_mode": "center"
+      },
+      "config_dtype_override": false
+    },
+    "eval": {
+      "mode": "fixed_node",
+      "panel_scheme": "fixed_sigma",
+      "node_count": 12,
+      "max_active": 12,
+      "ray_chunk": 64,
+      "tail_correction": "none",
+      "depth_mode": "center",
+      "dtype": "float64",
+      "quadrature_per_ray": 12.0,
+      "config": {
+        "k_sigma_support": 6.0,
+        "k_sigma_panel": 6.0,
+        "gl_nodes": 12,
+        "max_active": 12,
+        "cull_footprint": 1e-09,
+        "ray_chunk": 64,
+        "dtype": "float64",
+        "device": "cpu",
+        "mode": "exact",
+        "panel_scheme": "fixed_sigma",
+        "tail_correction": "none",
+        "surface_safe": false,
+        "h_safe": 2e-05,
+        "depth_mode": "center"
+      },
+      "config_dtype_override": false
+    }
+  },
+  "renderer_config_record": {
+    "mode": "fixed_node",
+    "node_count": 6,
+    "max_active": 8,
+    "ray_chunk": 64,
+    "panel_scheme": "fixed_sigma",
+    "eval_mode": "fixed_node",
+    "eval_node_count": 12,
+    "eval_max_active": 12,
+    "eval_ray_chunk": 64
+  },
+  "ray_chunk": {
+    "train_ray_chunk": 64,
+    "train_source": "config:rays.train_ray_chunk.cpu",
+    "train_placement": "cpu",
+    "eval_ray_chunk": 64,
+    "eval_source": "config:rays.eval_ray_chunk.cpu",
+    "eval_placement": "cpu",
+    "allowed_max": 4096,
+    "numerically_neutral": true,
+    "note": "chunk size changes dispatch overhead only; CPU is slower with large chunks, CUDA is faster"
+  },
+  "timing": {
+    "build_seconds": 0.6283899000263773,
+    "train_seconds": 10.674478999979328,
+    "eval_seconds": 9.961014400003478,
+    "eval_split_seconds": {
+      "train": 3.8862288999953307,
+      "validation": 1.2622629000106826,
+      "test": 4.812488299969118
+    },
+    "artifact_seconds": 0.013898700010031462,
+    "thickness_arrays_seconds": 0.002528799988795072,
+    "seconds_per_iteration": 5.337239499989664,
+    "wall_seconds": 21.277782000019215
+  },
+  "peak_memory_MB": 8538.6875,
+  "peak_memory_measurement": "process_peak_working_set (monotone high-water mark)",
+  "loss": {
+    "first": 0.24125652559345656,
+    "last": 0.19597575769972844,
+    "min": 0.19597575769972844,
+    "curve_every_10": [
+      0.241257
+    ],
+    "decrease_ratio": 0.1876872253811328,
+    "parts_last": {
+      "photometric": 0.19597575769972844,
+      "depth": 0.0,
+      "normal": 0.0,
+      "thickness_smooth": 0.0,
+      "view_consistency": 0.0
+    }
+  },
+  "grad_norm_mean": 0.1704580663673355,
+  "grad_norm_max": 0.19785685416249219,
+  "n_quadrature_total": 3110400.0,
+  "thickness_final": {
+    "iteration": 2,
+    "h_mean": 0.020066010572984693,
+    "h_median": 0.020199217929184388,
+    "h_log_std": 0.032056436880901346,
+    "h_floor_fraction": 0.0,
+    "h_cap_fraction": 0.0
+  },
+  "thickness_arrays": {
+    "enabled": true,
+    "written": [
+      "primitive_thickness.npy",
+      "thickness_trace.npz"
+    ],
+    "paths": {
+      "primitive_thickness": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\primitive_thickness.npy",
+      "thickness_trace": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\thickness_trace.npz"
+    },
+    "n_primitives": 2000,
+    "trace_points": 2,
+    "trace_every_n": 1,
+    "source": "FollowupModel.thickness_values()",
+    "ordering": "build_init_scene primitive order (index i is the i-th initialised primitive; primitive ids are not stored)",
+    "errors": []
+  },
+  "diverged": false,
+  "exchange_flips": 0,
+  "nan_count_eval": 0,
+  "sync": {
+    "sync_every": 10,
+    "host_syncs": 1,
+    "sync_free_loss": true,
+    "windowed_divergence_check": true,
+    "resident_batch": {
+      "n_rays": 10368,
+      "shape": [
+        36,
+        288
+      ],
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "resident_MB": 1.522705078125,
+      "target_keys": [
+        "color",
+        "depth_center",
+        "depth_emission",
+        "mask_depth",
+        "mask_normal",
+        "normal",
+        "transmittance"
+      ],
+      "note": "rays/targets are materialised on the device once per cell; no per-iteration host transfer"
+    }
+  },
+  "psnr": {
+    "train_masked": 12.738428526002076,
+    "train_unmasked": 12.600252281261016,
+    "validation_masked": 11.69586652915172,
+    "validation_unmasked": 11.798030719911061,
+    "test_masked": 12.190304227500496,
+    "test_unmasked": 11.685105691441136,
+    "test_per_view": [
+      11.009859908942444,
+      12.172496691438141,
+      11.420257309797911,
+      11.848213564843174,
+      11.803661553415388,
+      12.168229165032198,
+      11.699284888852317,
+      11.358842449207515
+    ],
+    "mask_definition": "mask = GT depth valid (PFM at 48x36, nearest resample) AND finite prediction; the official obs-mask variant is built by Phase 41"
+  },
+  "depth_mae_mm_test": 68.08690073681373,
+  "depth_mae_mm_validation": 67.85566695515931,
+  "coverage_mean": {
+    "train": 0.7143364251037451,
+    "validation": 0.7187224368670431,
+    "test": 0.7148707701352612
+  },
+  "eval_per_view": {
+    "train": [
+      {
+        "view_id": 5,
+        "psnr_unmasked": 13.43064685768706,
+        "rgb_l1_unmasked": 0.16761197712258974,
+        "rgb_mse_unmasked": 0.045387400958407105,
+        "nan_count": 0,
+        "coverage_mean": 0.6948927887214734,
+        "n_rays": 1728,
+        "psnr_masked": 13.664540308345785,
+        "mask_fraction": 0.8923611111111112,
+        "depth_mae_mm": 112.8220054684915,
+        "depth_valid_fraction": 0.8923611111111112,
+        "split": "train"
+      },
+      {
+        "view_id": 15,
+        "psnr_unmasked": 11.551922437744967,
+        "rgb_l1_unmasked": 0.2058306666789256,
+        "rgb_mse_unmasked": 0.069953227414482,
+        "nan_count": 0,
+        "coverage_mean": 0.7431617130273701,
+        "n_rays": 1728,
+        "psnr_masked": 11.54352716501467,
+        "mask_fraction": 0.8362268518518519,
+        "depth_mae_mm": 78.75542430491082,
+        "depth_valid_fraction": 0.8362268518518519,
+        "split": "train"
+      },
+      {
+        "view_id": 29,
+        "psnr_unmasked": 12.31648850957934,
+        "rgb_l1_unmasked": 0.17118144275430056,
+        "rgb_mse_unmasked": 0.05866122784958661,
+        "nan_count": 0,
+        "coverage_mean": 0.7539875287181446,
+        "n_rays": 1728,
+        "psnr_masked": 13.032694460789871,
+        "mask_fraction": 0.5625,
+        "depth_mae_mm": 52.86093326779902,
+        "depth_valid_fraction": 0.5625,
+        "split": "train"
+      },
+      {
+        "view_id": 30,
+        "psnr_unmasked": 12.947000169110005,
+        "rgb_l1_unmasked": 0.15919531817880367,
+        "rgb_mse_unmasked": 0.05073410262819361,
+        "nan_count": 0,
+        "coverage_mean": 0.7537659233018351,
+        "n_rays": 1728,
+        "psnr_masked": 13.622171387293383,
+        "mask_fraction": 0.5549768518518519,
+        "depth_mae_mm": 58.55724310959769,
+        "depth_valid_fraction": 0.5549768518518519,
+        "split": "train"
+      },
+      {
+        "view_id": 36,
+        "psnr_unmasked": 12.530706263979443,
+        "rgb_l1_unmasked": 0.1588985708797309,
+        "rgb_mse_unmasked": 0.05583793818601381,
+        "nan_count": 0,
+        "coverage_mean": 0.6599900254460331,
+        "n_rays": 1728,
+        "psnr_masked": 11.771981899823823,
+        "mask_fraction": 0.6446759259259259,
+        "depth_mae_mm": 80.32923005287542,
+        "depth_valid_fraction": 0.6446759259259259,
+        "split": "train"
+      },
+      {
+        "view_id": 38,
+        "psnr_unmasked": 12.824749449465276,
+        "rgb_l1_unmasked": 0.17302054287877314,
+        "rgb_mse_unmasked": 0.052182520819359424,
+        "nan_count": 0,
+        "coverage_mean": 0.680220571407615,
+        "n_rays": 1728,
+        "psnr_masked": 12.795655934744936,
+        "mask_fraction": 0.53125,
+        "depth_mae_mm": 53.43371041882099,
+        "depth_valid_fraction": 0.53125,
+        "split": "train"
+      }
+    ],
+    "validation": [
+      {
+        "view_id": 14,
+        "psnr_unmasked": 11.674832535943358,
+        "rgb_l1_unmasked": 0.20234871363520152,
+        "rgb_mse_unmasked": 0.06800122657871009,
+        "nan_count": 0,
+        "coverage_mean": 0.7658840554858215,
+        "n_rays": 1728,
+        "psnr_masked": 11.533460179408564,
+        "mask_fraction": 0.8171296296296297,
+        "depth_mae_mm": 79.62429677768033,
+        "depth_valid_fraction": 0.8171296296296297,
+        "split": "val"
+      },
+      {
+        "view_id": 43,
+        "psnr_unmasked": 11.921228903878767,
+        "rgb_l1_unmasked": 0.19050073392103803,
+        "rgb_mse_unmasked": 0.06425058845448378,
+        "nan_count": 0,
+        "coverage_mean": 0.6715608182482645,
+        "n_rays": 1728,
+        "psnr_masked": 11.858272878894876,
+        "mask_fraction": 0.5063657407407407,
+        "depth_mae_mm": 56.0870371326383,
+        "depth_valid_fraction": 0.5063657407407407,
+        "split": "val"
+      }
+    ],
+    "test": [
+      {
+        "view_id": 17,
+        "psnr_unmasked": 11.009859908942444,
+        "rgb_l1_unmasked": 0.2138958322790992,
+        "rgb_mse_unmasked": 0.07925268947334799,
+        "nan_count": 0,
+        "coverage_mean": 0.6852028017449533,
+        "n_rays": 1728,
+        "psnr_masked": 11.418271751816516,
+        "mask_fraction": 0.8587962962962963,
+        "depth_mae_mm": 97.93961626818215,
+        "depth_valid_fraction": 0.8587962962962963,
+        "split": "test"
+      },
+      {
+        "view_id": 19,
+        "psnr_unmasked": 12.172496691438141,
+        "rgb_l1_unmasked": 0.186995082546149,
+        "rgb_mse_unmasked": 0.06063876265497279,
+        "nan_count": 0,
+        "coverage_mean": 0.6743630944529594,
+        "n_rays": 1728,
+        "psnr_masked": 11.727997778035848,
+        "mask_fraction": 0.6857638888888888,
+        "depth_mae_mm": 98.75335192760552,
+        "depth_valid_fraction": 0.6857638888888888,
+        "split": "test"
+      },
+      {
+        "view_id": 22,
+        "psnr_unmasked": 11.420257309797911,
+        "rgb_l1_unmasked": 0.2013389227273667,
+        "rgb_mse_unmasked": 0.07210647564380969,
+        "nan_count": 0,
+        "coverage_mean": 0.6921951076390006,
+        "n_rays": 1728,
+        "psnr_masked": 11.162193921677686,
+        "mask_fraction": 0.7615740740740741,
+        "depth_mae_mm": 83.11186934218871,
+        "depth_valid_fraction": 0.7615740740740741,
+        "split": "test"
+      },
+      {
+        "view_id": 28,
+        "psnr_unmasked": 11.848213564843174,
+        "rgb_l1_unmasked": 0.1848864584265321,
+        "rgb_mse_unmasked": 0.06533992678705712,
+        "nan_count": 0,
+        "coverage_mean": 0.7630947838169345,
+        "n_rays": 1728,
+        "psnr_masked": 12.206949961660353,
+        "mask_fraction": 0.5682870370370371,
+        "depth_mae_mm": 62.9001158536742,
+        "depth_valid_fraction": 0.5682870370370371,
+        "split": "test"
+      },
+      {
+        "view_id": 33,
+        "psnr_unmasked": 11.803661553415388,
+        "rgb_l1_unmasked": 0.188650092672234,
+        "rgb_mse_unmasked": 0.06601366495827916,
+        "nan_count": 0,
+        "coverage_mean": 0.6910681289189052,
+        "n_rays": 1728,
+        "psnr_masked": 11.451389788173323,
+        "mask_fraction": 0.6174768518518519,
+        "depth_mae_mm": 66.65924545353344,
+        "depth_valid_fraction": 0.6174768518518519,
+        "split": "test"
+      },
+      {
+        "view_id": 46,
+        "psnr_unmasked": 12.168229165032198,
+        "rgb_l1_unmasked": 0.18703110042952328,
+        "rgb_mse_unmasked": 0.060698377666244405,
+        "nan_count": 0,
+        "coverage_mean": 0.7325975629832949,
+        "n_rays": 1728,
+        "psnr_masked": 13.041871067979582,
+        "mask_fraction": 0.4340277777777778,
+        "depth_mae_mm": 54.772027251884936,
+        "depth_valid_fraction": 0.4340277777777778,
+        "split": "test"
+      },
+      {
+        "view_id": 47,
+        "psnr_unmasked": 11.699284888852317,
+        "rgb_l1_unmasked": 0.19252652988230104,
+        "rgb_mse_unmasked": 0.06761943086691359,
+        "nan_count": 0,
+        "coverage_mean": 0.7399947387213359,
+        "n_rays": 1728,
+        "psnr_masked": 12.924278666223053,
+        "mask_fraction": 0.4519675925925926,
+        "depth_mae_mm": 42.291898943401364,
+        "depth_valid_fraction": 0.4519675925925926,
+        "split": "test"
+      },
+      {
+        "view_id": 48,
+        "psnr_unmasked": 11.358842449207515,
+        "rgb_l1_unmasked": 0.19737321014932152,
+        "rgb_mse_unmasked": 0.07313339842844983,
+        "nan_count": 0,
+        "coverage_mean": 0.7404499428047058,
+        "n_rays": 1728,
+        "psnr_masked": 13.589480884437608,
+        "mask_fraction": 0.47974537037037035,
+        "depth_mae_mm": 38.2670808540395,
+        "depth_valid_fraction": 0.47974537037037035,
+        "split": "test"
+      }
+    ]
+  },
+  "prediction_cloud": {
+    "rule": "surface_proxy_offsets_then_voxel_dedupe",
+    "lattice_offsets_sigma": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.6,
+        0.0
+      ],
+      [
+        -0.6,
+        0.0
+      ],
+      [
+        0.0,
+        0.6
+      ],
+      [
+        0.0,
+        -0.6
+      ]
+    ],
+    "relative_density_threshold": 0.25,
+    "voxel_mm": 1.0,
+    "max_points": 200000,
+    "n_primitives": 2000,
+    "n_points_raw": 10000,
+    "n_points_after_voxel": 9955,
+    "n_points": 9955,
+    "frame": "world millimetres (same frame as the DTU GT cloud)",
+    "normals": "primitive normals (point-to-mean-training-camera-centre rule)",
+    "deterministic": true,
+    "threshold_note": "the lattice offsets pass the density threshold by construction (exp(-0.5*offsets^2) >= threshold); the threshold is fixed by the config and never tuned on test GT",
+    "path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\prediction.ply"
+  },
+  "checks": {
+    "loss_decreased": true,
+    "train_no_nan": true,
+    "params_finite": true,
+    "eval_no_nan": true,
+    "test_view_rendered": true,
+    "validation_view_rendered": true,
+    "camera_pipeline": true,
+    "prediction_cloud_written": true,
+    "gt_only_in_evaluation": true
+  },
+  "checks_all_pass": true,
+  "failed_checks": [],
+  "artifacts": {
+    "prediction_ply": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\prediction.ply",
+    "render_test": [
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0017.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0019.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0022.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0028.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0033.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0046.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0047.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_test_0048.png"
+    ],
+    "depth_test": [
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0017.npy",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0019.npy",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0022.npy",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0028.npy",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0033.npy",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0046.npy",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0047.npy",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\depth_test_0048.npy"
+    ],
+    "render_val": [
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_val_0014.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\render_val_0043.png"
+    ],
+    "render_train": [],
+    "cell_json": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\cell.json",
+    "done_json": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\done.json",
+    "primitive_thickness": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\primitive_thickness.npy",
+    "thickness_trace": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu_patchtest\\runs\\scan65_views6_seed0_ContinuousThickness\\thickness_trace.npz"
+  },
+  "provenance": {
+    "config_path": "configs\\exp40_patchtest.yaml",
+    "init_npz": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\initialization\\scan65_views6_seed0.npz",
+    "dataset": {
+      "cache_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\cache",
+      "split_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\splits",
+      "initialization_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\initialization"
+    },
+    "init_rule": "cloud too small (1873 < target 2000): cycle + seeded jitter (sigma = 0.35 * median nn spacing) -> 2000",
+    "frame_scale_mm": 481.45670445712676,
+    "camera_check": {
+      "checks": {
+        "ray_direction_normalized": true,
+        "near_positive": true,
+        "far_gt_near": true,
+        "origins_finite": true,
+        "pixel_ids_in_bounds": true,
+        "pixel_ids_unique": true,
+        "principal_point_in_frame": true
+      },
+      "all_pass": true,
+      "ray_direction_max_norm_error": 2.220446049250313e-16,
+      "near_far_frame_range": [
+        0.7015987635482894,
+        2.5279176163553285
+      ],
+      "tiled_image_shape": [
+        36,
+        288
+      ],
+      "principal_point_probe": {
+        "view_id": 5,
+        "pixel": [
+          24.870131174881415,
+          18.715096643118272
+        ],
+        "z_mm": 500.00007475555446,
+        "in_frame": true,
+        "expected_principal_point": [
+          24.87015,
+          18.7151625
+        ]
+      }
+    },
+    "gt_usage": {
+      "training": [
+        "train view RGB"
+      ],
+      "evaluation": [
+        "train/validation/test view RGB",
+        "test view GT depth (PFM)"
+      ],
+      "dtu_gt_pointcloud_used_by_phase40": false,
+      "dtu_gt_mask_used_by_phase40": false
+    }
+  },
+  "manifest_entry": {
+    "run_id": "scan65_views6_seed0_ContinuousThickness",
+    "cell_id": "scan65_views6_seed0_ContinuousThickness",
+    "scan": 65,
+    "views": 6,
+    "seed": 0,
+    "method": "ContinuousThickness",
+    "split": "6views_seed0",
+    "stream": "phase40",
+    "train_views": [
+      5,
+      15,
+      29,
+      30,
+      36,
+      38
+    ],
+    "validation_views": [
+      14,
+      43
+    ],
+    "test_views": [
+      17,
+      19,
+      22,
+      28,
+      33,
+      46,
+      47,
+      48
+    ],
+    "pred_cloud": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/prediction.ply",
+    "pred_images_dir": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness",
+    "pred_images_pattern": "render_test_{view:04d}.png",
+    "pred_depth_dir": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness",
+    "pred_depth_pattern": "depth_test_{view:04d}.npy",
+    "outputs": {
+      "17": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0017.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0017.npy"
+      },
+      "19": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0019.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0019.npy"
+      },
+      "22": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0022.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0022.npy"
+      },
+      "28": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0028.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0028.npy"
+      },
+      "33": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0033.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0033.npy"
+      },
+      "46": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0046.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0046.npy"
+      },
+      "47": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0047.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0047.npy"
+      },
+      "48": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0048.png",
+        "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0048.npy"
+      },
+      "14": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_val_0014.png"
+      },
+      "43": {
+        "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_val_0043.png"
+      }
+    },
+    "iterations": 2,
+    "dtype": "float64",
+    "device": "cpu",
+    "mode_tag": "PHASE40_FULL",
+    "smoke_reduced": false,
+    "diverged": false,
+    "status": "ok"
+  }
+}

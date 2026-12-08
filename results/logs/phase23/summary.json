@@ -1,0 +1,28 @@
+{
+  "experiment": "phase23",
+  "n_records": 700,
+  "scenes": [
+    "single_surface",
+    "thin_shell",
+    "finite_volume",
+    "surface_volume_overlap",
+    "near_depth_multiple"
+  ],
+  "thickness_values": [
+    0.1,
+    0.03,
+    0.01,
+    0.003,
+    0.001,
+    0.0003,
+    0.0001
+  ],
+  "seeds": 20,
+  "alpha_step_max": 0.1734908044132063,
+  "color_step_max": 0.14276112642650074,
+  "grad_step_cosine_min": 0.9667799884502576,
+  "overflow_total": 0,
+  "nan_total": 0,
+  "limit_slope_mean": 1.9984313289569666,
+  "elapsed_seconds": 18.74034857749939
+}

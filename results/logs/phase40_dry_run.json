@@ -1,0 +1,1755 @@
+{
+  "experiment": "phase40",
+  "mode": "dry_run",
+  "mode_tag": "PHASE40_FULL",
+  "generated": "2026-12-08T20:15:00",
+  "device_policy": {
+    "device": "cpu",
+    "dtype": "float64",
+    "sync_every": 10,
+    "batch_runs": 1,
+    "batch_runs_implemented": false,
+    "deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "ray_chunks": {
+    "train_ray_chunk": 64,
+    "train_source": "config:rays.train_ray_chunk.cpu",
+    "train_placement": "cpu",
+    "eval_ray_chunk": 64,
+    "eval_source": "config:rays.eval_ray_chunk.cpu",
+    "eval_placement": "cpu",
+    "allowed_max": 4096,
+    "numerically_neutral": true,
+    "note": "chunk size changes dispatch overhead only; CPU is slower with large chunks, CUDA is faster"
+  },
+  "iterations": 100,
+  "primitives_target": 2000,
+  "cells": [
+    {
+      "cell_id": "scan24_views3_seed0_FixedSurface",
+      "scan": 24,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed1_FixedSurface",
+      "scan": 24,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed2_FixedSurface",
+      "scan": 24,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed0_FixedVolume",
+      "scan": 24,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed1_FixedVolume",
+      "scan": 24,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed2_FixedVolume",
+      "scan": 24,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed0_HardTypeExchange",
+      "scan": 24,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed1_HardTypeExchange",
+      "scan": 24,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed2_HardTypeExchange",
+      "scan": 24,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed0_ContinuousThickness",
+      "scan": 24,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed1_ContinuousThickness",
+      "scan": 24,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views3_seed2_ContinuousThickness",
+      "scan": 24,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed0_FixedSurface",
+      "scan": 37,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed1_FixedSurface",
+      "scan": 37,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed2_FixedSurface",
+      "scan": 37,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed0_FixedVolume",
+      "scan": 37,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed1_FixedVolume",
+      "scan": 37,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed2_FixedVolume",
+      "scan": 37,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed0_HardTypeExchange",
+      "scan": 37,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed1_HardTypeExchange",
+      "scan": 37,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed2_HardTypeExchange",
+      "scan": 37,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed0_ContinuousThickness",
+      "scan": 37,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed1_ContinuousThickness",
+      "scan": 37,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views3_seed2_ContinuousThickness",
+      "scan": 37,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed0_FixedSurface",
+      "scan": 55,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed1_FixedSurface",
+      "scan": 55,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed2_FixedSurface",
+      "scan": 55,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed0_FixedVolume",
+      "scan": 55,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed1_FixedVolume",
+      "scan": 55,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed2_FixedVolume",
+      "scan": 55,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed0_HardTypeExchange",
+      "scan": 55,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed1_HardTypeExchange",
+      "scan": 55,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed2_HardTypeExchange",
+      "scan": 55,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed0_ContinuousThickness",
+      "scan": 55,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed1_ContinuousThickness",
+      "scan": 55,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views3_seed2_ContinuousThickness",
+      "scan": 55,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed0_FixedSurface",
+      "scan": 65,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed1_FixedSurface",
+      "scan": 65,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed2_FixedSurface",
+      "scan": 65,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed0_FixedVolume",
+      "scan": 65,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed1_FixedVolume",
+      "scan": 65,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed2_FixedVolume",
+      "scan": 65,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed0_HardTypeExchange",
+      "scan": 65,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed1_HardTypeExchange",
+      "scan": 65,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed2_HardTypeExchange",
+      "scan": 65,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed0_ContinuousThickness",
+      "scan": 65,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed1_ContinuousThickness",
+      "scan": 65,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views3_seed2_ContinuousThickness",
+      "scan": 65,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed0_FixedSurface",
+      "scan": 97,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed1_FixedSurface",
+      "scan": 97,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed2_FixedSurface",
+      "scan": 97,
+      "views": 3,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed0_FixedVolume",
+      "scan": 97,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed1_FixedVolume",
+      "scan": 97,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed2_FixedVolume",
+      "scan": 97,
+      "views": 3,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed0_HardTypeExchange",
+      "scan": 97,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed1_HardTypeExchange",
+      "scan": 97,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed2_HardTypeExchange",
+      "scan": 97,
+      "views": 3,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed0_ContinuousThickness",
+      "scan": 97,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed1_ContinuousThickness",
+      "scan": 97,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "3views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views3_seed2_ContinuousThickness",
+      "scan": 97,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "3views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed0_FixedSurface",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed1_FixedSurface",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed2_FixedSurface",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed0_FixedVolume",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed1_FixedVolume",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed2_FixedVolume",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed0_HardTypeExchange",
+      "scan": 24,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed1_HardTypeExchange",
+      "scan": 24,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed2_HardTypeExchange",
+      "scan": 24,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed0_ContinuousThickness",
+      "scan": 24,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed1_ContinuousThickness",
+      "scan": 24,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed2_ContinuousThickness",
+      "scan": 24,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed0_FixedSurface",
+      "scan": 37,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed1_FixedSurface",
+      "scan": 37,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed2_FixedSurface",
+      "scan": 37,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed0_FixedVolume",
+      "scan": 37,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed1_FixedVolume",
+      "scan": 37,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed2_FixedVolume",
+      "scan": 37,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed0_HardTypeExchange",
+      "scan": 37,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed1_HardTypeExchange",
+      "scan": 37,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed2_HardTypeExchange",
+      "scan": 37,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed0_ContinuousThickness",
+      "scan": 37,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed1_ContinuousThickness",
+      "scan": 37,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views6_seed2_ContinuousThickness",
+      "scan": 37,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed0_FixedSurface",
+      "scan": 55,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed1_FixedSurface",
+      "scan": 55,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed2_FixedSurface",
+      "scan": 55,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed0_FixedVolume",
+      "scan": 55,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed1_FixedVolume",
+      "scan": 55,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed2_FixedVolume",
+      "scan": 55,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed0_HardTypeExchange",
+      "scan": 55,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed1_HardTypeExchange",
+      "scan": 55,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed2_HardTypeExchange",
+      "scan": 55,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed0_ContinuousThickness",
+      "scan": 55,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed1_ContinuousThickness",
+      "scan": 55,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views6_seed2_ContinuousThickness",
+      "scan": 55,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed0_FixedSurface",
+      "scan": 65,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed1_FixedSurface",
+      "scan": 65,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed2_FixedSurface",
+      "scan": 65,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed0_FixedVolume",
+      "scan": 65,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed1_FixedVolume",
+      "scan": 65,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed2_FixedVolume",
+      "scan": 65,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed0_HardTypeExchange",
+      "scan": 65,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed1_HardTypeExchange",
+      "scan": 65,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed2_HardTypeExchange",
+      "scan": 65,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed0_ContinuousThickness",
+      "scan": 65,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed1_ContinuousThickness",
+      "scan": 65,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed2_ContinuousThickness",
+      "scan": 65,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed0_FixedSurface",
+      "scan": 97,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed1_FixedSurface",
+      "scan": 97,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed2_FixedSurface",
+      "scan": 97,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed0_FixedVolume",
+      "scan": 97,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed1_FixedVolume",
+      "scan": 97,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed2_FixedVolume",
+      "scan": 97,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed0_HardTypeExchange",
+      "scan": 97,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed1_HardTypeExchange",
+      "scan": 97,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed2_HardTypeExchange",
+      "scan": 97,
+      "views": 6,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed0_ContinuousThickness",
+      "scan": 97,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed1_ContinuousThickness",
+      "scan": 97,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "6views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views6_seed2_ContinuousThickness",
+      "scan": 97,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "6views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed0_FixedSurface",
+      "scan": 24,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed1_FixedSurface",
+      "scan": 24,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed2_FixedSurface",
+      "scan": 24,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed0_FixedVolume",
+      "scan": 24,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed1_FixedVolume",
+      "scan": 24,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed2_FixedVolume",
+      "scan": 24,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed0_HardTypeExchange",
+      "scan": 24,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed1_HardTypeExchange",
+      "scan": 24,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed2_HardTypeExchange",
+      "scan": 24,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed0_ContinuousThickness",
+      "scan": 24,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed1_ContinuousThickness",
+      "scan": 24,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views12_seed2_ContinuousThickness",
+      "scan": 24,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed0_FixedSurface",
+      "scan": 37,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed1_FixedSurface",
+      "scan": 37,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed2_FixedSurface",
+      "scan": 37,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed0_FixedVolume",
+      "scan": 37,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed1_FixedVolume",
+      "scan": 37,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed2_FixedVolume",
+      "scan": 37,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed0_HardTypeExchange",
+      "scan": 37,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed1_HardTypeExchange",
+      "scan": 37,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed2_HardTypeExchange",
+      "scan": 37,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed0_ContinuousThickness",
+      "scan": 37,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed1_ContinuousThickness",
+      "scan": 37,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan37_views12_seed2_ContinuousThickness",
+      "scan": 37,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed0_FixedSurface",
+      "scan": 55,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed1_FixedSurface",
+      "scan": 55,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed2_FixedSurface",
+      "scan": 55,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed0_FixedVolume",
+      "scan": 55,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed1_FixedVolume",
+      "scan": 55,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed2_FixedVolume",
+      "scan": 55,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed0_HardTypeExchange",
+      "scan": 55,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed1_HardTypeExchange",
+      "scan": 55,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed2_HardTypeExchange",
+      "scan": 55,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed0_ContinuousThickness",
+      "scan": 55,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed1_ContinuousThickness",
+      "scan": 55,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan55_views12_seed2_ContinuousThickness",
+      "scan": 55,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed0_FixedSurface",
+      "scan": 65,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed1_FixedSurface",
+      "scan": 65,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed2_FixedSurface",
+      "scan": 65,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed0_FixedVolume",
+      "scan": 65,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed1_FixedVolume",
+      "scan": 65,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed2_FixedVolume",
+      "scan": 65,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed0_HardTypeExchange",
+      "scan": 65,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed1_HardTypeExchange",
+      "scan": 65,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed2_HardTypeExchange",
+      "scan": 65,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed0_ContinuousThickness",
+      "scan": 65,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed1_ContinuousThickness",
+      "scan": 65,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views12_seed2_ContinuousThickness",
+      "scan": 65,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed0_FixedSurface",
+      "scan": 97,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed1_FixedSurface",
+      "scan": 97,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed2_FixedSurface",
+      "scan": 97,
+      "views": 12,
+      "method": "FixedSurface",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed0_FixedVolume",
+      "scan": 97,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed1_FixedVolume",
+      "scan": 97,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed2_FixedVolume",
+      "scan": 97,
+      "views": 12,
+      "method": "FixedVolume",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed0_HardTypeExchange",
+      "scan": 97,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed1_HardTypeExchange",
+      "scan": 97,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed2_HardTypeExchange",
+      "scan": 97,
+      "views": 12,
+      "method": "HardTypeExchange",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed0_ContinuousThickness",
+      "scan": 97,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "12views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed1_ContinuousThickness",
+      "scan": 97,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 1,
+      "split": "12views_seed1",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan97_views12_seed2_ContinuousThickness",
+      "scan": 97,
+      "views": 12,
+      "method": "ContinuousThickness",
+      "seed": 2,
+      "split": "12views_seed2",
+      "iterations": 100
+    }
+  ],
+  "n_cells": 180,
+  "method_counts": {
+    "FixedSurface": 45,
+    "FixedVolume": 45,
+    "HardTypeExchange": 45,
+    "ContinuousThickness": 45
+  },
+  "estimate": {
+    "cost_model": {
+      "form": "t_iteration = (a + b * n_primitives) * n_rays",
+      "a_seconds_per_ray": 0.000494,
+      "b_seconds_per_ray_primitive": 1.07e-07,
+      "eval_seconds_per_ray": 0.00038,
+      "eval_views_fixed": 10,
+      "iterations_per_cell": 100,
+      "primitives_per_cell": 2000,
+      "hard_type_exchange_overhead": 1.2,
+      "source": "Phase 39 measured anchors (results/logs/phase39)",
+      "calibration": {
+        "measured_seconds_per_iteration": 10.51,
+        "measured_n_rays": 10368,
+        "measured_n_primitives": 2000,
+        "measured_source": "results/logs/phase39_full_run.log",
+        "model_seconds_per_iteration": 7.3405,
+        "ratio_measured_over_model": 1.432,
+        "note": "measured anchor was taken on a shared CPU while the Phase 39 full profile was running; it is the pessimistic estimate"
+      }
+    },
+    "cells": 180,
+    "by_view_count": [
+      {
+        "views": 3,
+        "cells": 60,
+        "rays_per_iteration": 5184,
+        "seconds_per_iteration": 3.6703,
+        "train_seconds_per_cell": 367.0,
+        "eval_seconds_per_cell": 8.5,
+        "hours_all_cells": 6.57
+      },
+      {
+        "views": 6,
+        "cells": 60,
+        "rays_per_iteration": 10368,
+        "seconds_per_iteration": 7.3405,
+        "train_seconds_per_cell": 734.1,
+        "eval_seconds_per_cell": 10.5,
+        "hours_all_cells": 13.02
+      },
+      {
+        "views": 12,
+        "cells": 60,
+        "rays_per_iteration": 20736,
+        "seconds_per_iteration": 14.6811,
+        "train_seconds_per_cell": 1468.1,
+        "eval_seconds_per_cell": 14.4,
+        "hours_all_cells": 25.93
+      }
+    ],
+    "total_hours_model": 45.52,
+    "total_hours_calibrated": 65.17,
+    "total_seconds_model": 163868.3,
+    "device_estimates": {
+      "cpu": {
+        "kind": "internal_estimate",
+        "measured": false,
+        "hours_model": 45.52,
+        "hours_calibrated_shared_cpu": 65.17,
+        "basis": "t_iter = (a + b * n_primitives) * n_rays; a=4.94e-4, b=1.07e-7"
+      },
+      "cuda_v100": {
+        "kind": "external_estimate",
+        "measured": false,
+        "hours_range": [
+          1.5,
+          3.0
+        ],
+        "source": "V100 decision report: neutral estimate 1.5-3 h for the 180-cell grid",
+        "caveats": "not measured: assumes the same 100 iterations / 2000 primitives / float64 panel-6 renderer with train_ray_chunk 1024, evaluation left on CPU",
+        "basis": "V100 decision report neutral estimate; NOT a measurement of this grid"
+      },
+      "note": "every number here is an estimate, not a measurement: the CPU projection comes from the Phase 39 iteration anchors and the V100 range is an external estimate from the V100 decision report"
+    }
+  },
+  "paths": {
+    "results_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu",
+    "cache_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\cache",
+    "split_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\splits",
+    "initialization_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\initialization",
+    "runs_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\runs",
+    "manifest_path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\runs_manifest.json",
+    "csv_path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_cell_runs.csv",
+    "summary_path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\logs\\phase40_summary.json",
+    "log_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\logs"
+  },
+  "checks": {
+    "cell count == 180": true,
+    "all cells have an initialisation npz": true,
+    "no plumbing stand-in in the grid": true
+  },
+  "smoke_overrides": {},
+  "device_status": {
+    "requested": "cpu",
+    "available": true,
+    "error": null
+  }
+}

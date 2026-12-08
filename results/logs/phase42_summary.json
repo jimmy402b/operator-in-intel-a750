@@ -1,0 +1,260 @@
+{
+  "experiment": "phase42",
+  "generated_at": "2026-12-08T22:58:58",
+  "status": "insufficient_data",
+  "runs_dir": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\runs",
+  "data_sufficiency": {
+    "status": "insufficient_data",
+    "n_full_cells": 1,
+    "n_smoke_cells": 4,
+    "n_analysed_cells": 1,
+    "min_cells_for_analysis": 6,
+    "reason": "full Phase 40 cells in C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\runs: 1 (min_cells_for_analysis=6); smoke cells excluded: 4; cell dirs seen: 5",
+    "note": "Running the real Phase 42 analysis needs the Phase 40 server products copied into runs_dir (180 cells: 5 scans x 3 view counts x 4 methods x 3 seeds); the local runs directory currently holds only the pilot cells."
+  },
+  "headline": {
+    "n_cells": 1,
+    "per_scan": {
+      "24": {
+        "n_cells": 1,
+        "h_median_mean": 0.0001,
+        "h_cap_fraction_mean": 0.0,
+        "region_labels": {
+          "surface_like": 1
+        }
+      }
+    },
+    "views_method": [
+      {
+        "views": 3,
+        "method": "FixedSurface",
+        "n_cells": 1,
+        "h_median_mean": 0.0001,
+        "h_cap_fraction_mean": 0.0,
+        "region_label": "surface_like",
+        "exchange_flips_sum": 0
+      }
+    ],
+    "exchange_flips_total": 0,
+    "pareto": [
+      {
+        "geometry_metric": "chamfer_mean_mm",
+        "views": 3,
+        "n_points": 1,
+        "n_pareto": 0,
+        "analysis_status": "group_too_small (n=1 < min_group_size=2)",
+        "pareto_cells": []
+      },
+      {
+        "geometry_metric": "depth_mae_mm_test",
+        "views": 3,
+        "n_points": 1,
+        "n_pareto": 0,
+        "analysis_status": "group_too_small (n=1 < min_group_size=2)",
+        "pareto_cells": []
+      }
+    ],
+    "correlations_status": [
+      {
+        "scope": "pooled",
+        "method": "all",
+        "pair": "h_median vs depth_mae_mm_test",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "group",
+        "method": "FixedSurface",
+        "pair": "h_median vs depth_mae_mm_test",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "pooled",
+        "method": "all",
+        "pair": "h_cap_fraction vs depth_mae_mm_test",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "group",
+        "method": "FixedSurface",
+        "pair": "h_cap_fraction vs depth_mae_mm_test",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "pooled",
+        "method": "all",
+        "pair": "h_log_std vs depth_mae_mm_test",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "group",
+        "method": "FixedSurface",
+        "pair": "h_log_std vs depth_mae_mm_test",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "pooled",
+        "method": "all",
+        "pair": "h_median vs psnr_test_masked",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "group",
+        "method": "FixedSurface",
+        "pair": "h_median vs psnr_test_masked",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "pooled",
+        "method": "all",
+        "pair": "h_cap_fraction vs psnr_test_masked",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      },
+      {
+        "scope": "group",
+        "method": "FixedSurface",
+        "pair": "h_cap_fraction vs psnr_test_masked",
+        "n": 1,
+        "status": "insufficient_sample (n=1 < min_n=8)",
+        "pearson_r": NaN,
+        "spearman_r": NaN
+      }
+    ]
+  },
+  "tables": {
+    "dtu_thickness_summary.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\tables\\dtu_thickness_summary.csv",
+    "dtu_thickness_views.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\tables\\dtu_thickness_views.csv",
+    "dtu_pareto.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\tables\\dtu_pareto.csv"
+  },
+  "figures": {
+    "thickness_histograms.png": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\thickness_histograms.png",
+    "thickness_vs_views.png": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\thickness_vs_views.png",
+    "geometry_appearance_pareto.png": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\geometry_appearance_pareto.png"
+  },
+  "table_mirrors": {
+    "dtu_thickness_summary.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_thickness_summary.csv",
+    "dtu_thickness_views.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_thickness_views.csv",
+    "dtu_pareto.csv": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_pareto.csv"
+  },
+  "thickness_full_json": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\logs\\phase42_thickness.json",
+  "thickness_sources": {
+    "aggregate_only": 1
+  },
+  "ply_check_conclusion": "per-primitive thickness is NOT recoverable: the PLY holds x/y/z/nx/ny/nz only, and the surface-proxy extraction voxel-dedupes the lattice offsets so no primitive index survives",
+  "limitations": [
+    "1 analysed cell(s) store only the 5 aggregate thickness scalars: the per-primitive histogram cannot be reconstructed (limitation: the Phase 40 product does not contain the primitive thickness vector; the PLY has no thickness attribute). Distribution statements for those cells rely on h_median / h_log_std / h_floor_fraction / h_cap_fraction.",
+    "the training trajectory of thickness is only available when thickness_trace.npz exists (patched Phase 40); older cells expose loss.curve_every_10 only, which is not a thickness series.",
+    "depth residual is a cell-level mean over the test split; per-view depth errors from eval_per_view are used where present, but only one thickness vector exists per cell, so the view-level correlation reuses the cell-level thickness features.",
+    "cells are read-only inputs: no Phase 40 cell was re-run, re-evaluated or modified by Phase 42."
+  ],
+  "selftest_passed": true,
+  "selftest": {
+    "passed": true,
+    "n_records": 24,
+    "checks": {
+      "fixed_surface_region": {
+        "region_label": "surface_like",
+        "pass": true
+      },
+      "fixed_volume_region": {
+        "region_label": "volume_dominant",
+        "pass": true
+      },
+      "thickness_sources": {
+        "counts": {
+          "primitive_array": 18,
+          "aggregate_only": 6
+        },
+        "pass": true
+      },
+      "array_median_matches_recorded": {
+        "recorded": 0.0001,
+        "from_array": 0.00010000000153278241,
+        "relative_error": 1.532782405232018e-08,
+        "pass": true
+      },
+      "correlation_synthetic": {
+        "n": 6,
+        "pearson_r": -0.8945776281473075,
+        "spearman_r": -0.8285714285714287,
+        "status": "ok",
+        "pass": true
+      },
+      "pareto_front": {
+        "n_pareto": 3,
+        "reference": 3,
+        "pass": true
+      },
+      "exchange_flips": {
+        "total_from_cells": 252,
+        "total_from_table": 252,
+        "non_capable_total": 0,
+        "pass": true
+      },
+      "insufficient_sample_note": {
+        "status": "insufficient_sample (n=4 < min_n=8)",
+        "n": 4,
+        "pass": true
+      }
+    },
+    "region_rule": {
+      "floor_ref": 0.0001,
+      "cap_ref": 0.05,
+      "h_min": 1e-05,
+      "h_max": 0.05,
+      "median_thirds": [
+        0.34,
+        0.66
+      ],
+      "labels": [
+        "surface_like",
+        "shell_like",
+        "volume_like"
+      ],
+      "dominance_threshold": 0.5,
+      "dominant_floor_label": "surface_dominant",
+      "dominant_cap_label": "volume_dominant",
+      "mixed_label": "mixed_shell",
+      "mixed_log_std_threshold": 0.5,
+      "description": "t = (log(h_median) - log(floor_ref)) / (log(cap_ref) - log(floor_ref)), clipped to [0, 1]; h_median below floor_ref clamps to t=0 and h_median above cap_ref clamps to t=1. labels by position: t < thirds[0] -> labels[0], thirds[0] <= t <= thirds[1] -> labels[1], t > thirds[1] -> labels[2]. dominance labels: h_cap_fraction >= dominance_threshold -> dominant_cap_label, h_floor_fraction >= dominance_threshold -> dominant_floor_label. A cell without a dominant fraction but with h_log_std >= mixed_log_std_threshold is labelled mixed_label (its distribution spans the surface and volume levels at once). Otherwise region_label = the position label.",
+      "floor_fraction_definition": "h_floor_fraction = fraction of primitives with h <= 1.5 * h_min, with h_min = 1e-05 (Phase 40 harness: optimizer.h_min, dtu_device.py train_resident)",
+      "cap_fraction_definition": "h_cap_fraction = fraction of primitives with h >= 0.9 * h_max, with h_max = 0.05 (Phase 40 harness: optimizer.h_max, dtu_device.py train_resident)",
+      "reference_levels": {
+        "floor_ref": {
+          "value": 0.0001,
+          "meaning": "FixedSurface harness level H_SURFACE"
+        },
+        "cap_ref": {
+          "value": 0.05,
+          "meaning": "FixedVolume harness level H_VOLUME"
+        }
+      }
+    }
+  }
+}

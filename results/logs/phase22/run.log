@@ -1,0 +1,1 @@
+[20:38:01] training replay schema written: results\replay\replay_training_schema.md / results\replay\replay_training_template.npz ({'n_gaussians': 0, 'n_surfels': 0, 'n_cameras': 1, 'resolution': [2, 2], 'has_target_images': True, 'keys': ['camera_directions', 'camera_far', 'camera_near', 'camera_origins', 'colors', 'covariances', 'means', 'meta', 'opacities', 'target_images']})

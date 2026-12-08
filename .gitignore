@@ -1,0 +1,45 @@
+# --- Python / environment ---------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Local data, archives and caches (never publish) ----------------------
+results/dtu/
+80_数据集/
+*.zip
+*.rar
+*.7z
+*.ply
+*.npy
+*.npz
+*.pfm
+*.pth
+*.ckpt
+
+# --- Regenerable per-cell artefacts / binaries ----------------------------
+results/xpu/dtu/smoke/runs/
+results/xpu/dtu/medium/runs/
+results/xpu/benchmark/quick*/
+results/xpu/smoke_tmp/
+results/xpu/sycl/bin/
+results/xpu/sycl/_tmp/
+*.exe
+*.dll
+*.so
+*.obj
+*.o
+
+# --- Scratch / drafts -----------------------------------------------------
+_*.py
+_*.log
+tmp_*
+*.tmp
+
+# --- OS / editor ----------------------------------------------------------
+Thumbs.db
+desktop.ini
+.vscode/

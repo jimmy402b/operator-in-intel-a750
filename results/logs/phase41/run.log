@@ -1,0 +1,11 @@
+[20:38:39] phase 41 DTU metrics; outputs under results\dtu
+[20:38:39] selftest on scan24: 3 test views, max_points=200000
+[20:38:56] run scan24_views3_seed0_FixedSurface (scan24, FixedSurface, 3 views, seed 0): 10 views evaluated in 1.38 s
+[20:38:57] figures -> results\dtu\figures\phase41_selftest_geometry.png, results\dtu\figures\phase41_selftest_depth.png
+[20:38:57] selftest passed: True
+[20:38:57]   check normal_known_answer_sphere: passed=True
+[20:38:57]   check normal_gate_mechanism: passed=True
+[20:38:57]   check depth_z_buffer: passed=True
+[20:38:57]   check appearance: passed=True
+[20:38:57]   check lpips: passed=True
+[20:38:57] metrics log -> results\dtu\logs\phase41_metrics.json

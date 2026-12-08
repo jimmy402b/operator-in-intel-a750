@@ -1,0 +1,29 @@
+# Phase 7 - factor isolation (overlap / event-in-volume / depth conventions)
+experiment: phase7
+seed_base: 7000
+n_instances: 100
+modes: [1d, 2d]
+resolution: [32, 32]
+fov_deg: 40.0
+camera_distance: 2.0
+classes:
+  - single_volume
+  - separated_volumes
+  - volume_volume_overlap
+  - event_inside_volume
+  - surface_only
+  - full_mixed
+render:
+  gl_nodes: 6
+  panel_sigmas: [1.5, 3.0, 5.0]
+  k_sigma_interval: 3.0
+  k_sigma_support: 5.0
+  risk_lambda: 1.0
+  risk_threshold: 0.02
+  overlap_threshold: 0.15
+  max_cheap_members: 4
+  max_panels_local: 48
+  max_prims_per_ray: 32
+  cull_alpha: 1.0e-7
+  ray_chunk: 64
+  dtype: float64

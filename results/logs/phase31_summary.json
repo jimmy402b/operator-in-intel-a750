@@ -1,0 +1,24 @@
+{
+  "experiment": "phase31",
+  "n_rows": 24,
+  "sizes": [
+    100,
+    500,
+    2000
+  ],
+  "resolution": "32x32",
+  "profiles": [
+    "fast",
+    "fixed4_fixed",
+    "fixed8_fixed",
+    "fixed16_fixed",
+    "fixed8_adaptive",
+    "fixed16_adaptive",
+    "fixed8_quantile",
+    "adaptive8"
+  ],
+  "reference": "exact mode, 32 nodes",
+  "best_grad_cosine": 0.9999999999999996,
+  "fast_grad_cosine": 0.9976894648201267,
+  "full_precision_figure": "results/figures/phase31_gap.png"
+}

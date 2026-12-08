@@ -1,0 +1,26 @@
+[19:15:04] phase39: config=configs/exp39.yaml profile=full overrides={}
+[19:15:04] phase39: scan24 split=6views_seed0 train=[5, 15, 29, 30, 36, 38] validation=[14, 43] test=[17, 19, 22, 28, 33, 46, 47, 48]
+[19:15:05] phase39: init cloud C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\eggs_cpu_proto\results\dtu\initialization\scan24_views6_seed0.npz
+[19:15:05] phase39: scan24 unit frame scale=503.5 mm origin=[443.04, -62.67, 382.83]
+[19:15:05] phase39: scan24 n_primitives=2000 ray_batch=10368 (stride 1) rule='cloud too small (1127 < target 2000): cycle + seeded jitter (sigma = 0.35 * median nn spacing) -> 2000' build=0.9s
+[19:15:20] phase39: scan24 timing probe 10368 rays 2000 prims -> 10.51 s/iteration (warm-up 2.8s)
+[19:15:20] phase39: scan24 FixedSurface n_prims=2000 rays=10368 iterations=100 train_mode=fixed_node
+[19:29:23] phase39: scan24 FixedSurface done: train=832.8s eval=10.5s loss 0.3242->0.0396 psnr train=20.07 test=11.68 diverged=False nan=0
+[19:29:23] phase39: scan24 FixedVolume n_prims=2000 rays=10368 iterations=100 train_mode=fixed_node
+[19:41:15] phase39: scan24 FixedVolume done: train=701.9s eval=10.1s loss 0.3047->0.0435 psnr train=19.31 test=10.84 diverged=False nan=0
+[19:41:15] phase39: scan24 ContinuousThickness n_prims=2000 rays=10368 iterations=100 train_mode=fixed_node
+[19:53:47] phase39: scan24 ContinuousThickness done: train=740.5s eval=11.2s loss 0.3162->0.0331 psnr train=20.73 test=10.46 diverged=False nan=0
+[19:53:50] phase39: wrote figure C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\eggs_cpu_proto\results\dtu\figures\smoke_scan24_views6.png
+[19:53:50] phase39: scan65 split=6views_seed0 train=[5, 15, 29, 30, 36, 38] validation=[14, 43] test=[17, 19, 22, 28, 33, 46, 47, 48]
+[19:53:50] phase39: init cloud C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\eggs_cpu_proto\results\dtu\initialization\scan65_views6_seed0.npz
+[19:53:50] phase39: scan65 unit frame scale=481.5 mm origin=[443.04, -62.67, 382.83]
+[19:53:51] phase39: scan65 n_primitives=2000 ray_batch=10368 (stride 1) rule='cloud too small (1873 < target 2000): cycle + seeded jitter (sigma = 0.35 * median nn spacing) -> 2000' build=0.8s
+[19:53:59] phase39: scan65 timing probe 10368 rays 2000 prims -> 7.85 s/iteration (warm-up 0.2s)
+[19:53:59] phase39: scan65 FixedSurface n_prims=2000 rays=10368 iterations=100 train_mode=fixed_node
+[20:09:21] phase39: scan65 FixedSurface done: train=911.2s eval=10.3s loss 0.2499->0.0449 psnr train=20.42 test=14.56 diverged=False nan=0
+[20:09:21] phase39: scan65 FixedVolume n_prims=2000 rays=10368 iterations=100 train_mode=fixed_node
+[20:21:14] phase39: scan65 FixedVolume done: train=704.7s eval=8.5s loss 0.2339->0.0583 psnr train=18.64 test=14.54 diverged=False nan=0
+[20:21:14] phase39: scan65 ContinuousThickness n_prims=2000 rays=10368 iterations=100 train_mode=fixed_node
+[20:32:22] phase39: scan65 ContinuousThickness done: train=656.1s eval=12.1s loss 0.2413->0.0411 psnr train=21.04 test=14.81 diverged=False nan=0
+[20:32:25] phase39: wrote figure C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\eggs_cpu_proto\results\dtu\figures\smoke_scan65_views6.png
+[20:32:25] phase39: wrote C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\eggs_cpu_proto\results\dtu\logs\phase39_smoke.json

@@ -1,0 +1,7 @@
+[17:12:18] phase 7 start: {'k_sigma_interval': 3.0, 'k_sigma_support': 5.0, 'panel_sigmas': (1.5, 3.0, 5.0), 'gl_nodes': 6, 'max_panels': 4096, 'risk_lambda': 1.0, 'risk_threshold': 0.02, 'overlap_threshold': 0.15, 'max_cheap_members': 4, 'max_panels_local': 48, 'max_prims_per_ray': 32, 'cull_alpha': 1e-07, 'ray_chunk': 64, 'dtype': 'float64', 'device': 'cpu'}
+[17:12:31] single_volume: 100 instances done (12s)
+[17:12:44] separated_volumes: 100 instances done (26s)
+[17:13:01] volume_volume_overlap: 100 instances done (43s)
+[17:13:17] event_inside_volume: 100 instances done (59s)
+[17:13:28] surface_only: 100 instances done (70s)
+[17:13:49] full_mixed: 100 instances done (91s)

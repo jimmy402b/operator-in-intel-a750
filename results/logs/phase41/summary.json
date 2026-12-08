@@ -1,0 +1,11 @@
+{
+  "mode": "runs",
+  "n_runs": 1,
+  "selftest_passed": true,
+  "tables": {
+    "view_metrics": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_view_metrics.csv",
+    "geometry_metrics": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_geometry_metrics.csv",
+    "statistics": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_statistics.csv"
+  },
+  "elapsed_seconds": 18.130563497543335
+}

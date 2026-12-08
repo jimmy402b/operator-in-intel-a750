@@ -1,0 +1,26 @@
+﻿# Phase 22 - replay training (requires a real primitive dump)
+experiment: phase22
+seed_base: 22000
+dump_paths: []
+candidate_dirs: []
+max_primitives: 500
+max_rays: 1024
+methods: [FastFull, TopRisk10, Random10]
+iterations: 20
+seeds: 2
+schema_output: results/replay/replay_training_schema.md
+template_output: results/replay/replay_training_template.npz
+render:
+  gl_nodes: 6
+  panel_sigmas: [1.5, 3.0, 5.0]
+  k_sigma_interval: 3.0
+  k_sigma_support: 5.0
+  risk_lambda: 1.0
+  risk_threshold: 0.02
+  overlap_threshold: 0.15
+  max_cheap_members: 4
+  max_panels_local: 16
+  max_prims_per_ray: 16
+  cull_alpha: 1.0e-3
+  ray_chunk: 64
+  dtype: float64

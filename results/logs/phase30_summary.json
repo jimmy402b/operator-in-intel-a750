@@ -1,0 +1,23 @@
+{
+  "experiment": "phase30",
+  "seeds": 5,
+  "mass_norm_alpha_error_slope_integrated": 2.047971421277826,
+  "param_psnr_final": {
+    "softplus": 43.47959356858284,
+    "identity": 44.108497345456456
+  },
+  "geom_depth_final": {
+    "with_geometry_loss": 0.00603690696186202,
+    "color_only": 0.026748639646803296
+  },
+  "lr_thickness_psnr": {
+    "lr0.02": 43.47959356858284,
+    "lr0.1": 43.63881087227316,
+    "lr0.3": 44.880703590997726
+  },
+  "lr_thickness_h_mean_final": {
+    "lr0.02": 0.022790130339730603,
+    "lr0.1": 0.02814307516535188,
+    "lr0.3": 0.01802645974265423
+  }
+}

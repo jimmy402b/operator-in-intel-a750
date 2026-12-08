@@ -1,0 +1,215 @@
+{
+  "experiment": "phase40",
+  "run_id": "phase40_dtu_main_full",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-08T22:59:24+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+xpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase40",
+    "phase": "40_dtu_main",
+    "seed_base": 40000,
+    "execution": {
+      "device": "cpu",
+      "dtype": "float64",
+      "sync_every": 10,
+      "batch_runs": 1,
+      "deterministic": true,
+      "cudnn_benchmark": false
+    },
+    "rays": {
+      "train_ray_chunk": {
+        "cpu": 64,
+        "cuda": 1024
+      },
+      "eval_ray_chunk": {
+        "cpu": 64,
+        "cuda": 1024
+      },
+      "allowed_max": 4096,
+      "note": "chunk size is numerically neutral; it only changes dispatch overhead"
+    },
+    "grid": {
+      "scans": [
+        24,
+        37,
+        55,
+        65,
+        97
+      ],
+      "view_counts": [
+        3,
+        6,
+        12
+      ],
+      "methods": [
+        "FixedSurface",
+        "FixedVolume",
+        "HardTypeExchange",
+        "ContinuousThickness"
+      ],
+      "split_seeds": [
+        0,
+        1,
+        2
+      ],
+      "iterations": 2,
+      "split_template": "{views}views_seed{seed}",
+      "order": "cost"
+    },
+    "resume": true,
+    "results_dir": "results/dtu_patchtest",
+    "cache_dir": "results/dtu/cache",
+    "split_dir": "results/dtu/splits",
+    "initialization_dir": "results/dtu/initialization",
+    "runs_dir": "results/dtu_patchtest/runs",
+    "manifest_path": "results/dtu_patchtest/runs_manifest.json",
+    "csv_path": "dtu_patchtest/dtu_cell_runs.csv",
+    "summary_path": "results/logs/phase40_patchtest_summary.json",
+    "log_dir": "results/dtu_patchtest/logs",
+    "allow_plumbing_standin": false,
+    "image_size": [
+      48,
+      36
+    ],
+    "eval_splits": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "train_view_ids_from_split": true,
+    "iterations": 300,
+    "methods": [
+      "FixedSurface",
+      "FixedVolume",
+      "HardTypeExchange",
+      "ContinuousThickness"
+    ],
+    "appearance": "constant",
+    "train_renderer": {
+      "mode": "fixed_node",
+      "panel_scheme": "fixed_sigma",
+      "node_count": 6,
+      "tail_correction": "none",
+      "depth_mode": "center",
+      "max_active": 8,
+      "k_sigma_panel": 6.0,
+      "k_sigma_support": 6.0
+    },
+    "eval_renderer": {
+      "mode": "fixed_node",
+      "panel_scheme": "fixed_sigma",
+      "node_count": 12,
+      "max_active": 12,
+      "tail_correction": "none",
+      "depth_mode": "center",
+      "k_sigma_panel": 6.0,
+      "k_sigma_support": 6.0
+    },
+    "loss": {
+      "regime": "photo_only",
+      "w_photometric": 1.0,
+      "w_depth": 0.0,
+      "w_normal": 0.0
+    },
+    "optimizer": {
+      "lr_center": 0.01,
+      "lr_normal": 0.01,
+      "lr_scale": 0.02,
+      "lr_omega": 0.05,
+      "lr_thickness": 0.02,
+      "lr_appearance": 0.05,
+      "h_min": 1e-05,
+      "h_max": 0.05,
+      "grad_clip": 1.0,
+      "depth_field": "center"
+    },
+    "primitives": {
+      "target": 2000,
+      "min": 1000,
+      "max": 5000,
+      "radius_factor": 1.5,
+      "max_radius_mm": 60.0,
+      "init_thickness": 0.02,
+      "init_omega": 1.5,
+      "normal_rule": "point_to_mean_training_camera_centre",
+      "underflow_rule": "cycle_with_seeded_jitter",
+      "underflow_jitter_margin": 0.35,
+      "overflow_rule": "seeded_uniform_subsample"
+    },
+    "unit_frame": {
+      "rule": "median_init_to_mean_training_camera_centre_distance_mm",
+      "min_mm": 100.0,
+      "max_mm": 5000.0
+    },
+    "near_far": {
+      "source": "init_cloud",
+      "margin": 0.15
+    },
+    "train_pixel_stride": 1,
+    "eval_pixel_stride": 1,
+    "figure_pixel_stride": 1,
+    "evaluation": {
+      "eval_placement": "cpu",
+      "render_test_views": true,
+      "render_validation_views": true,
+      "render_train_views": false,
+      "depth_mm": true,
+      "masked_psnr": true,
+      "depth_dir_pattern": "depth_map_{view:04d}.pfm"
+    },
+    "prediction_cloud": {
+      "rule": "surface_proxy_offsets_then_voxel_dedupe",
+      "offsets_sigma": 0.6,
+      "relative_density_threshold": 0.25,
+      "voxel_mm": 1.0,
+      "max_points": 200000
+    },
+    "cost_model": {
+      "a_seconds_per_ray": 0.000494,
+      "b_seconds_per_ray_primitive": 1.07e-07,
+      "eval_seconds_per_ray": 0.00038,
+      "eval_views_fixed": 10,
+      "hard_type_exchange_overhead": 1.2,
+      "calibration": {
+        "measured_seconds_per_iteration": 10.51,
+        "measured_n_rays": 10368,
+        "measured_n_primitives": 2000,
+        "measured_source": "results/logs/phase39_full_run.log"
+      }
+    },
+    "external_estimates": {
+      "v100_full_grid_hours": [
+        1.5,
+        3.0
+      ],
+      "source": "V100 decision report: neutral estimate 1.5-3 h for the 180-cell grid",
+      "measured": false,
+      "caveats": "not measured: assumes the same 100 iterations / 2000 primitives / float64 panel-6 renderer with train_ray_chunk 1024, evaluation left on CPU"
+    },
+    "smoke": {
+      "iterations": 2,
+      "primitives_target": 1000,
+      "train_pixel_stride": 1,
+      "eval_pixel_stride": 1,
+      "render_train_views": false
+    },
+    "artifacts": {
+      "save_thickness_arrays": true,
+      "thickness_trace_every": 1
+    },
+    "_config_path": "configs\\exp40_patchtest.yaml"
+  }
+}

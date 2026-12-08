@@ -1,0 +1,162 @@
+{
+  "phase": 0,
+  "generated": "2026-12-07T16:01:38+0800",
+  "elapsed_seconds": 14.18204402923584,
+  "checks": {
+    "analytic_integral": {
+      "check": "analytic_integral_vs_numerical",
+      "value": 1.3322676295501878e-15,
+      "threshold": 1e-06,
+      "passed": true,
+      "worst_case": {
+        "amp": 3.3554874394253624,
+        "mu": -1.9890459993194076,
+        "beta": 0.4358319244644062,
+        "lo": -4.530849216507721,
+        "hi": 0.036821612212488475
+      }
+    },
+    "depth_moment": {
+      "check": "depth_moment_vs_numerical",
+      "value": 8.881784197001252e-16,
+      "threshold": 1e-06,
+      "passed": true
+    },
+    "overlap_integral": {
+      "check": "overlap_integral_relative_error",
+      "value": 1.197283101888335e-15,
+      "threshold": 1e-06,
+      "passed": true
+    },
+    "ray_projection": {
+      "check": "ray_projection_vs_3d_density",
+      "value": 4.996003610813204e-16,
+      "threshold": 1e-06,
+      "passed": true
+    },
+    "surfel_orthogonal": {
+      "check": "surfel_orthogonal_incidence",
+      "value": 0.0,
+      "threshold": 1e-09,
+      "passed": true,
+      "t": 2.0,
+      "alpha": 0.7
+    },
+    "surfel_oblique": {
+      "check": "surfel_oblique_incidence",
+      "value": 2.220446049250313e-16,
+      "threshold": 1e-09,
+      "passed": true,
+      "t": 1.9999999999999998,
+      "cos": 0.8191520442889919,
+      "alpha": 0.7,
+      "off_centre_footprint": 0.6065306597126334
+    },
+    "surfel_behind_camera": {
+      "check": "surfel_behind_camera_returns_none",
+      "value": 0.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "surfel_parallel": {
+      "check": "surfel_parallel_returns_none",
+      "value": 0.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "zero_opacity": {
+      "check": "zero_opacity_identity",
+      "value": 0.0,
+      "threshold": 1e-12,
+      "passed": true
+    },
+    "full_opacity": {
+      "check": "full_opacity_occludes_background",
+      "value": 1.3245774479475614e-06,
+      "threshold": 0.0001,
+      "passed": true,
+      "transmittance": 1.0000000000575123e-12
+    },
+    "no_overlap": {
+      "check": "no_overlap_fast_vs_oracle",
+      "value": 4.683393228788191e-08,
+      "threshold": 0.0001,
+      "passed": true
+    },
+    "alpha_range": {
+      "check": "alpha_compositing_in_range",
+      "value": 0.0,
+      "threshold": 1e-12,
+      "passed": true
+    },
+    "gradients": {
+      "check": "finite_difference_vs_autograd_cosine",
+      "value": 0.9976206942372022,
+      "threshold": 0.99,
+      "passed": true,
+      "per_renderer": {
+        "fast": {
+          "cosine": 0.9976206942372022,
+          "n_params": 32
+        },
+        "oracle": {
+          "cosine": 0.9978396767791929,
+          "n_params": 32
+        },
+        "adaptive": {
+          "cosine": 0.9978414086564953,
+          "n_params": 32
+        }
+      }
+    },
+    "gradient_consistency": {
+      "check": "renderer_gradient_cosine_vs_oracle",
+      "value": 0.9995841142256686,
+      "threshold": 0.9,
+      "passed": true,
+      "fast_vs_oracle": 0.9995841142256686,
+      "adaptive_vs_oracle": 0.9999901282152737
+    },
+    "oracle_vs_scipy": {
+      "check": "batched_oracle_vs_scipy_reference",
+      "value": 3.344842669505965e-08,
+      "threshold": 1e-05,
+      "passed": true,
+      "color": 2.5524978020108335e-08,
+      "depth": 3.344842669505965e-08,
+      "transmittance": 5.551115123125783e-17
+    },
+    "adaptive_high_risk": {
+      "check": "adaptive_reproduces_oracle_on_high_risk",
+      "value": 4.440892098500626e-16,
+      "threshold": 0.0001,
+      "passed": true
+    }
+  },
+  "all_checks_passed": true,
+  "pytest": {
+    "returncode": 0,
+    "passed": true,
+    "tail": "........................................................................ [ 49%]\n........................................................................ [ 99%]\n.                                                                        [100%]"
+  },
+  "thresholds": {
+    "integral_abs_error": 1e-06,
+    "gradient_cosine": 0.99,
+    "oracle_vs_reference": 1e-05
+  },
+  "environment": {
+    "timestamp": "2026-12-07T16:01:38+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  }
+}

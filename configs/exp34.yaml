@@ -1,0 +1,39 @@
+# Phase 34 - geometry/appearance trade-off (v0.5)
+experiment: phase34
+seed_base: 34000
+n_primitives: 100
+resolution: [16, 16]
+seeds: 10
+levels: [low, medium, high]
+iterations: [20, 100]
+init_thickness: 2.0e-2
+camera_distance: 2.0
+fov_deg: 40.0
+gt_nodes: 32
+train_nodes: 6
+
+method: ContinuousThickness
+appearance: sh1
+train_mode: fast
+
+loss_regimes: [photo_only, photo_depth, photo_depth_normal, photo_depth_normal_freq]
+loss_weights:
+  w_photometric: 1.0
+  w_depth: 0.25
+  w_normal: 0.05
+  w_thickness_smooth: 0.0
+  w_view_consistency: 0.02
+
+jitter:
+  center: 0.04
+  normal: 0.15
+  scale: 0.15
+  omega: 0.15
+  color: 0.12
+
+render:
+  panel_scheme: fixed_sigma
+  tail_correction: none
+  dtype: float64
+  max_active: 32
+  ray_chunk: 64

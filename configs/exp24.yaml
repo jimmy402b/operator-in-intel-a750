@@ -1,0 +1,25 @@
+# Phase 24 - surface limit vs independent oracles (v0.4, Route B)
+experiment: phase24
+seed_base: 24000
+seeds: 10
+
+angles_deg: [0, 15, 30, 60, 75]
+scales:
+  - [0.02, 0.02]
+  - [0.05, 0.05]
+  - [0.10, 0.10]
+  - [0.05, 0.08]
+offset_fractions: [0.0, 0.3]
+thickness_values: [1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3]
+rays_per_case: 8
+omega: 0.8
+
+render:
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  gl_nodes: 24
+  max_active: 8
+  cull_footprint: 1.0e-9
+  ray_chunk: 32
+  dtype: float64
+  mode: exact

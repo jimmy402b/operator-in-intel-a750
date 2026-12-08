@@ -1,0 +1,172 @@
+{
+  "experiment": "phase39",
+  "run_id": "phase39_dtu_smoke_full",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-08T19:15:04+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase39",
+    "phase": "39_dtu_smoke",
+    "seed_base": 39000,
+    "results_dir": "results/dtu",
+    "cache_dir": "results/dtu/cache",
+    "split_dir": "results/dtu/splits",
+    "initialization_dir": "results/dtu/initialization",
+    "scans": [
+      24,
+      65
+    ],
+    "view_split": "6views_seed0",
+    "view_count": 6,
+    "image_size": [
+      48,
+      36
+    ],
+    "eval_splits": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "iterations": 100,
+    "methods": [
+      "FixedSurface",
+      "FixedVolume",
+      "ContinuousThickness"
+    ],
+    "appearance": "constant",
+    "train_renderer": {
+      "mode": "fixed_node",
+      "panel_scheme": "fixed_sigma",
+      "node_count": 6,
+      "tail_correction": "none",
+      "depth_mode": "center",
+      "dtype": "float64",
+      "max_active": 8,
+      "ray_chunk": 64,
+      "k_sigma_panel": 6.0,
+      "k_sigma_support": 6.0
+    },
+    "eval_renderer": {
+      "mode": "fixed_node",
+      "panel_scheme": "fixed_sigma",
+      "node_count": 12,
+      "max_active": 12,
+      "tail_correction": "none",
+      "depth_mode": "center",
+      "dtype": "float64",
+      "ray_chunk": 64,
+      "k_sigma_panel": 6.0,
+      "k_sigma_support": 6.0
+    },
+    "loss": {
+      "regime": "photo_only",
+      "w_photometric": 1.0,
+      "w_depth": 0.0,
+      "w_normal": 0.0
+    },
+    "optimizer": {
+      "lr_center": 0.01,
+      "lr_normal": 0.01,
+      "lr_scale": 0.02,
+      "lr_omega": 0.05,
+      "lr_thickness": 0.02,
+      "lr_appearance": 0.05,
+      "h_min": 1e-05,
+      "h_max": 0.05,
+      "grad_clip": 1.0,
+      "depth_field": "center"
+    },
+    "primitives": {
+      "target": 2000,
+      "min": 1000,
+      "max": 5000,
+      "radius_factor": 1.5,
+      "max_radius_mm": 60.0,
+      "init_thickness": 0.02,
+      "init_omega": 1.5,
+      "normal_rule": "point_to_mean_training_camera_centre",
+      "underflow_rule": "cycle_with_seeded_jitter",
+      "underflow_jitter_margin": 0.35,
+      "overflow_rule": "seeded_uniform_subsample"
+    },
+    "unit_frame": {
+      "rule": "median_init_to_mean_training_camera_centre_distance_mm",
+      "min_mm": 100.0,
+      "max_mm": 5000.0
+    },
+    "near_far": {
+      "source": "init_cloud",
+      "margin": 0.15
+    },
+    "train_pixel_stride": 1,
+    "eval_pixel_stride": 1,
+    "figure_pixel_stride": 1,
+    "run": {
+      "profile": "smoke",
+      "profiles": {
+        "smoke": {
+          "scans": [
+            24,
+            65
+          ],
+          "iterations": 30,
+          "train_pixel_stride": 3,
+          "eval_pixel_stride": 2,
+          "primitives_target": 1000
+        },
+        "full": {}
+      }
+    },
+    "allow_plumbing_standin": true,
+    "plumbing_standin": {
+      "n_points": 1000,
+      "depth_span_mm": 400.0,
+      "lateral_jitter_mm": 65.0,
+      "seed": 39100
+    },
+    "plumbing_reductions": {
+      "train_pixel_stride": 3,
+      "eval_pixel_stride": 2,
+      "figure_pixel_stride": 1
+    },
+    "timing_probe": {
+      "enabled": true,
+      "primitives": 2000,
+      "iterations": 1,
+      "method": "ContinuousThickness"
+    },
+    "phase40_grid": {
+      "scans": 5,
+      "view_counts": [
+        3,
+        6,
+        12
+      ],
+      "methods": [
+        "FixedSurface",
+        "FixedVolume",
+        "ContinuousThickness",
+        "HardTypeExchange"
+      ],
+      "seeds": 3,
+      "iterations": 100,
+      "exchange_overhead": 1.2
+    },
+    "_config_path": "configs\\exp39.yaml",
+    "_profile": "full",
+    "_profile_overrides": {}
+  }
+}

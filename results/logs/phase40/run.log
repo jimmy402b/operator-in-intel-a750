@@ -1,0 +1,8 @@
+[22:59:24] phase40: config=configs\exp40_patchtest.yaml mode=PHASE40_FULL smoke_overrides={}
+[22:59:24] phase40: device=cpu dtype=float64 sync_every=10 batch_runs=1 (implemented=False) resume=True
+[22:59:24] phase40: ray_chunk train=64 (config:rays.train_ray_chunk.cpu) eval=64 (config:rays.eval_ray_chunk.cpu, placement=cpu) [numerically neutral]
+[22:59:24] phase40: init cloud C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\eggs_cpu_proto\results\dtu\initialization\scan65_views6_seed0.npz
+[22:59:24] phase40: scan65 views6 seed0 split=6views_seed0 train=[5, 15, 29, 30, 36, 38] validation=[14, 43] test=[17, 19, 22, 28, 33, 46, 47, 48]
+[22:59:24] phase40: scan65 unit frame scale=481.5 mm n_primitives=2000 rays=10368 (stride 1) rule='cloud too small (1873 < target 2000): cycle + seeded jitter (sigma = 0.35 * median nn spacing) -> 2000'
+[22:59:25] phase40: scan65_views6_seed0_ContinuousThickness n_prims=2000 rays=10368 iterations=2 method=ContinuousThickness device=cpu dtype=float64
+[22:59:45] phase40: scan65_views6_seed0_ContinuousThickness done: train=10.7s eval=10.0s loss 0.2413->0.1960 psnr test(masked)=12.19 test(unmasked)=11.69 depth_mae=68.09mm diverged=False nan=0 points=9955

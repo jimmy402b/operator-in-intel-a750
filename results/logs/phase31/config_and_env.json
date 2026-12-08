@@ -1,0 +1,94 @@
+{
+  "experiment": "phase31",
+  "run_id": "phase31_renderer_consistency",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-07T11:20:25+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase31",
+    "seed_base": 31000,
+    "seed": 31000,
+    "sizes": [
+      100,
+      500,
+      2000
+    ],
+    "level": "high",
+    "resolution": [
+      32,
+      32
+    ],
+    "camera_distance": 2.0,
+    "fov_deg": 40.0,
+    "with_gradients_max_primitives": 500,
+    "profiles": [
+      {
+        "name": "fast",
+        "mode": "fast"
+      },
+      {
+        "name": "fixed4_fixed",
+        "mode": "fixed_node",
+        "panel_scheme": "fixed_sigma",
+        "node_count": 4
+      },
+      {
+        "name": "fixed8_fixed",
+        "mode": "fixed_node",
+        "panel_scheme": "fixed_sigma",
+        "node_count": 8
+      },
+      {
+        "name": "fixed16_fixed",
+        "mode": "fixed_node",
+        "panel_scheme": "fixed_sigma",
+        "node_count": 16
+      },
+      {
+        "name": "fixed8_adaptive",
+        "mode": "fixed_node",
+        "panel_scheme": "adaptive_support",
+        "node_count": 8
+      },
+      {
+        "name": "fixed16_adaptive",
+        "mode": "fixed_node",
+        "panel_scheme": "adaptive_support",
+        "node_count": 16
+      },
+      {
+        "name": "fixed8_quantile",
+        "mode": "fixed_node",
+        "panel_scheme": "quantile_support",
+        "node_count": 8
+      },
+      {
+        "name": "adaptive8",
+        "mode": "adaptive_node",
+        "node_count": 8
+      }
+    ],
+    "render": {
+      "k_sigma_panel": 6.0,
+      "k_sigma_support": 6.0,
+      "tail_correction": "analytic",
+      "dtype": "float64",
+      "max_active": 32,
+      "ray_chunk": 32
+    },
+    "_config_path": "configs\\exp31.yaml"
+  }
+}

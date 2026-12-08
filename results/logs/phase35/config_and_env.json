@@ -1,0 +1,146 @@
+{
+  "experiment": "phase35",
+  "run_id": "phase35_long_scale_validation",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-07T13:58:53+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase35",
+    "seed_base": 35000,
+    "n_primitives": 100,
+    "appearance": "sh1",
+    "train_mode": "fast",
+    "init_thickness": 0.02,
+    "camera_distance": 2.0,
+    "fov_deg": 40.0,
+    "gt_nodes": 32,
+    "train_nodes": 6,
+    "methods": [
+      "ContinuousThickness",
+      "FixedSurface",
+      "FixedVolume",
+      "HardTypeExchange"
+    ],
+    "jitter": {
+      "center": 0.04,
+      "normal": 0.15,
+      "scale": 0.15,
+      "omega": 0.15,
+      "color": 0.12
+    },
+    "loss": {
+      "name": "photo_depth_normal",
+      "w_photometric": 1.0,
+      "w_depth": 0.25,
+      "w_normal": 0.05
+    },
+    "cells": [
+      {
+        "n_primitives": 100,
+        "resolution": [
+          16,
+          16
+        ],
+        "iterations": [
+          20,
+          100,
+          500
+        ],
+        "seeds": 10
+      },
+      {
+        "n_primitives": 100,
+        "resolution": [
+          32,
+          32
+        ],
+        "iterations": [
+          20,
+          100
+        ],
+        "seeds": 10
+      },
+      {
+        "n_primitives": 100,
+        "resolution": [
+          64,
+          64
+        ],
+        "iterations": [
+          20
+        ],
+        "seeds": 10,
+        "methods": [
+          "ContinuousThickness",
+          "FixedSurface"
+        ]
+      },
+      {
+        "n_primitives": 500,
+        "resolution": [
+          16,
+          16
+        ],
+        "iterations": [
+          20,
+          100
+        ],
+        "seeds": 5
+      },
+      {
+        "n_primitives": 500,
+        "resolution": [
+          32,
+          32
+        ],
+        "iterations": [
+          20,
+          100
+        ],
+        "seeds": 5
+      },
+      {
+        "n_primitives": 500,
+        "resolution": [
+          64,
+          64
+        ],
+        "iterations": [
+          20
+        ],
+        "seeds": 5,
+        "methods": [
+          "ContinuousThickness",
+          "FixedSurface"
+        ]
+      }
+    ],
+    "reductions": [
+      "64x64 runs only 20 iterations: one 100-iteration run costs ~40 s (100p) to ~3 min (500p) on this CPU.",
+      "64x64 compares only the decisive pair (ContinuousThickness, FixedSurface); the other two methods are measured at 16x16/32x32.",
+      "500 iterations are evaluated only for 100p/16x16 (all four methods); 500p/16x16 runs 20 and 100 iterations.",
+      "500p/64x64 is 20 iterations of the decisive pair only."
+    ],
+    "render": {
+      "panel_scheme": "fixed_sigma",
+      "tail_correction": "none",
+      "dtype": "float64",
+      "max_active": 32,
+      "ray_chunk": 64
+    },
+    "_config_path": "configs\\exp35.yaml"
+  }
+}

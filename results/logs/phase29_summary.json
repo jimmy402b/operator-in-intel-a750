@@ -1,0 +1,11 @@
+{
+  "experiment": "phase29",
+  "status": "not_completed",
+  "schema_version": "0.4.0",
+  "schema_path": "results\\replay\\continuous_replay_schema.md",
+  "template_path": "results\\replay\\continuous_replay_template.npz",
+  "template_validation_errors": [],
+  "candidates": [],
+  "n_records": 1,
+  "note": "no real primitive dump -> not_completed; schema, loader and validation tests delivered; no toy scene was used as a substitute"
+}

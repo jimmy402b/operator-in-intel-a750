@@ -1,0 +1,41 @@
+﻿# Phase 37 - DTU data discovery, subset extraction, camera validation, view splits.
+# Data: MVSNet-preprocessed dtu_training archive (images + shared cameras + 160x128 GT depth)
+#       plus the official Points / SampleSet releases (STL clouds, ObsMask).
+experiment: phase37
+seed_base: 37000
+
+dtu_mvsnet_root: "C:/Users/JimmyLin/Documents/JimmyLin_Workspace_2026/MVSnet/mvsnet"
+dtu_official_root: "C:/Users/JimmyLin/Documents/JimmyLin_Workspace_2026/80_数据集/dtu_mvs_official"
+
+cache_dir: results/dtu/cache
+results_dir: results/dtu
+
+# 5 scans chosen from the manual's recommended list (24/37/40/55/63/65/69/83/97).
+scans: [24, 37, 55, 65, 97]
+scans_recommended_by_manual: [24, 37, 40, 55, 63, 65, 69, 83, 97]
+
+lighting: 3
+source_image_size: [640, 512]
+gt_depth_size: [160, 128]
+train_size: [48, 36]
+
+# round 1 (approved): 3/6/12 views, 3 seeds; 24/49 views are kept for round 2.
+view_counts: [3, 6, 12]
+view_counts_round2: [24, 49]
+n_validation: 2
+n_test: 8
+split_seeds: [0, 1, 2]
+seed_rotation: 3
+
+# full-resolution (1600x1200) GT depth is optional and only used as a cross-check;
+# the view correspondence to the 49-view rig is not verified, so extract none.
+extract_full_depth_views: []
+geometry_check_max_points: 150000
+
+note: |
+  Verified by measurement before this config was written (INDEX E-09/E-10):
+  * camera extrinsics and GT depth are both in millimetres (no unit scaling);
+  * view v (0-based) -> camera v, image rect_{v+1}_3_r5000.png, depth_map_{v:04d}.pfm;
+  * lighting 3 is the lighting that carries GT depth;
+  * one shared 49-camera rig serves every scan (rectified/canonical frame);
+  * unprojected GT depth reproduces the official STL to a sub-millimetre median.

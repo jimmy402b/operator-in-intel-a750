@@ -1,0 +1,70 @@
+# Phase 9 - scale sweep (renderer replay + reduced optimisation grid)
+experiment: phase9
+seed_base: 9000
+renderer:
+  primitives: [100, 500, 2000]
+  resolutions: [[32, 32], [64, 64], [128, 128]]
+  resolutions_by_primitives:
+    # 2000 primitives at 128x128 would need ~16x the 32x32 cost per cell; the
+    # CPU budget forces a documented reduction to 32x32 and 64x64
+    2000: [[32, 32], [64, 64]]
+  overlap_levels: [low, medium, high]
+  instances:
+    100: 5
+    500: 5
+    2000: 2
+  eval_rays:
+    100: 1024
+    500: 1024
+    2000: 256
+  budgets: [0.05, 0.1, 0.2, 1.0]
+  reduction_reason: "CPU budget: 2000-primitive cells run 2 instances with a 256-ray oracle evaluation subset, and skip 128x128; 100/500-primitive cells keep 5 instances and 1024 eval rays"
+optimization:
+  primitives: [100, 500]
+  resolutions: [[16, 16], [32, 32], [64, 64]]
+  iterations: [20, 100, 500]
+  levels: [medium, high]
+  # Cell keys: primitives/resolution/iterations.  Measured on this CPU: a
+  # 20-iteration 16x16 cell costs ~16 s per seed per level for all three
+  # renderers; 32x32 is ~4x and 100 iterations is 5x that, so the originally
+  # planned 100/500-iteration cells would each need 20-50 min.  The grid below
+  # therefore keeps the 20-iteration cells (which already separate the
+  # renderers) and drops the 100/500-iteration / 64x64 combinations; the
+  # iteration trend is covered by Phase 10, which runs up to 217 iterations
+  # under three different budget definitions.
+  seed_counts:
+    "100/16x16/20": 10
+    "100/32x32/20": 3
+    "500/32x32/20": 3
+    "500/64x64/20": 1
+  renderers: [fast, oracle, GlobalTopRisk@10]
+  reason: "CPU budget (measured): 20-iteration cells only; 100/500-iteration and the 500/64x64 multi-seed cells dropped, iteration trend covered by Phase 10"
+fov_deg: 40.0
+camera_distance: 2.0
+optim:
+  iterations: 20
+  lr_center: 0.01
+  lr_scale: 0.02
+  lr_opacity: 0.05
+  lr_color: 0.05
+  lr_normal: 0.02
+  w_color: 1.0
+  w_depth: 0.25
+  w_normal: 0.05
+  reg_scale: 0.001
+  reg_opacity: 0.001
+  dtype: float64
+render:
+  gl_nodes: 6
+  panel_sigmas: [1.5, 3.0, 5.0]
+  k_sigma_interval: 3.0
+  k_sigma_support: 5.0
+  risk_lambda: 1.0
+  risk_threshold: 0.02
+  overlap_threshold: 0.15
+  max_cheap_members: 4
+  max_panels_local: 32
+  max_prims_per_ray: 24
+  cull_alpha: 1.0e-3
+  ray_chunk: 256
+  dtype: float64

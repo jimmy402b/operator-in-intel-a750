@@ -1,0 +1,284 @@
+{
+  "experiment": "phase39",
+  "mode": "PHASE39_FULL",
+  "mode_tag": "PHASE39_FULL",
+  "profile": "full",
+  "profile_overrides": {},
+  "plumbing_only": false,
+  "n_cells": 6,
+  "scans": [
+    24,
+    65
+  ],
+  "methods": [
+    "FixedSurface",
+    "FixedVolume",
+    "ContinuousThickness"
+  ],
+  "headline": {
+    "scan24|FixedSurface": {
+      "loss_first": 0.3242,
+      "loss_last": 0.0396,
+      "loss_decrease_ratio": 0.8778,
+      "psnr_train": 20.07,
+      "psnr_test": 11.68,
+      "depth_mae_mm_test": 80.915,
+      "train_seconds": 832.8,
+      "seconds_per_iteration": 8.328,
+      "n_primitives": 2000,
+      "diverged": false
+    },
+    "scan24|FixedVolume": {
+      "loss_first": 0.3047,
+      "loss_last": 0.0435,
+      "loss_decrease_ratio": 0.8573,
+      "psnr_train": 19.31,
+      "psnr_test": 10.84,
+      "depth_mae_mm_test": 82.044,
+      "train_seconds": 701.9,
+      "seconds_per_iteration": 7.019,
+      "n_primitives": 2000,
+      "diverged": false
+    },
+    "scan24|ContinuousThickness": {
+      "loss_first": 0.3162,
+      "loss_last": 0.0331,
+      "loss_decrease_ratio": 0.8953,
+      "psnr_train": 20.73,
+      "psnr_test": 10.46,
+      "depth_mae_mm_test": 84.272,
+      "train_seconds": 740.5,
+      "seconds_per_iteration": 7.405,
+      "n_primitives": 2000,
+      "diverged": false
+    },
+    "scan65|FixedSurface": {
+      "loss_first": 0.2499,
+      "loss_last": 0.0449,
+      "loss_decrease_ratio": 0.8205,
+      "psnr_train": 20.42,
+      "psnr_test": 14.56,
+      "depth_mae_mm_test": 73.048,
+      "train_seconds": 911.2,
+      "seconds_per_iteration": 9.112,
+      "n_primitives": 2000,
+      "diverged": false
+    },
+    "scan65|FixedVolume": {
+      "loss_first": 0.2339,
+      "loss_last": 0.0583,
+      "loss_decrease_ratio": 0.7506,
+      "psnr_train": 18.64,
+      "psnr_test": 14.54,
+      "depth_mae_mm_test": 77.976,
+      "train_seconds": 704.7,
+      "seconds_per_iteration": 7.047,
+      "n_primitives": 2000,
+      "diverged": false
+    },
+    "scan65|ContinuousThickness": {
+      "loss_first": 0.2413,
+      "loss_last": 0.0411,
+      "loss_decrease_ratio": 0.8297,
+      "psnr_train": 21.04,
+      "psnr_test": 14.81,
+      "depth_mae_mm_test": 68.51,
+      "train_seconds": 656.1,
+      "seconds_per_iteration": 6.561,
+      "n_primitives": 2000,
+      "diverged": false
+    }
+  },
+  "checks_summary": {
+    "all_pass": true,
+    "failed": {},
+    "loss_decreased": true,
+    "no_nan": true,
+    "test_view_rendered": true,
+    "camera_pipeline": true,
+    "diverged_cells": 0
+  },
+  "timing": {
+    "wall_seconds_total": 4640.165922600019,
+    "train_seconds_total": 4547.1858437999035,
+    "eval_seconds_total": 62.757802800042555,
+    "figure_seconds_total": 4.78751439996995,
+    "build_seconds_total": 1.7228059999179095,
+    "train_seconds_mean_per_cell": 757.8643072999839,
+    "eval_seconds_mean_per_cell": 10.459633800007092,
+    "seconds_per_iteration_mean": 7.578643072999839,
+    "timing_probes": [
+      {
+        "enabled": true,
+        "scan": 24,
+        "method": "ContinuousThickness",
+        "iterations": 1,
+        "n_rays": 10368,
+        "n_primitives": 2000,
+        "train_mode": "fixed_node",
+        "warmup_seconds": 2.8250710999709554,
+        "build_seconds": 1.052049599995371,
+        "train_seconds": 10.514628799981438,
+        "seconds_per_iteration": 10.514628799981438,
+        "plumbing_only": false
+      },
+      {
+        "enabled": true,
+        "scan": 65,
+        "method": "ContinuousThickness",
+        "iterations": 1,
+        "n_rays": 10368,
+        "n_primitives": 2000,
+        "train_mode": "fixed_node",
+        "warmup_seconds": 0.18623769999248907,
+        "build_seconds": 0.7500005000038072,
+        "train_seconds": 7.853487899992615,
+        "seconds_per_iteration": 7.853487899992615,
+        "plumbing_only": false
+      }
+    ],
+    "eval_seconds_per_ray": 0.0003783143012155343
+  },
+  "phase40_projection": {
+    "available": true,
+    "cost_model": {
+      "available": true,
+      "form": "t_iteration = (a + b * n_primitives) * n_rays",
+      "a_seconds_per_ray": 1.9241885844058428e-10,
+      "b_seconds_per_ray_primitive": 3.8483771688116856e-07,
+      "per_1k_primitives_seconds_per_ray": 0.00038483771688116854,
+      "anchors": [
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 10.515,
+          "predicted": 7.98
+        },
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 7.853,
+          "predicted": 7.98
+        },
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 8.328,
+          "predicted": 7.98
+        },
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 7.019,
+          "predicted": 7.98
+        },
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 7.405,
+          "predicted": 7.98
+        },
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 9.112,
+          "predicted": 7.98
+        },
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 7.047,
+          "predicted": 7.98
+        },
+        {
+          "n_rays": 10368,
+          "n_primitives": 2000,
+          "seconds_per_iteration": 6.561,
+          "predicted": 7.98
+        }
+      ],
+      "residual_rms_seconds": 1.2236959072817912,
+      "eval_seconds_per_ray": 0.0003783143012155343,
+      "eval_views_per_cell": 10,
+      "iterations_per_cell": 100,
+      "primitives_per_cell": 2000,
+      "hard_type_exchange_overhead": 1.2
+    },
+    "grid": {
+      "scans": 5,
+      "view_counts": [
+        3,
+        6,
+        12
+      ],
+      "methods": [
+        "FixedSurface",
+        "FixedVolume",
+        "ContinuousThickness",
+        "HardTypeExchange"
+      ],
+      "seeds": 3,
+      "cells": 60
+    },
+    "projections": [
+      {
+        "n_views": 3,
+        "n_rays_per_iteration": 5184,
+        "seconds_per_iteration": 3.99,
+        "eval_seconds_per_cell": 8.5,
+        "seconds_per_cell": {
+          "FixedSurface": 407.5,
+          "FixedVolume": 407.5,
+          "ContinuousThickness": 407.5,
+          "HardTypeExchange": 487.3
+        },
+        "cells": 60,
+        "hours": 7.12
+      },
+      {
+        "n_views": 6,
+        "n_rays_per_iteration": 10368,
+        "seconds_per_iteration": 7.98,
+        "eval_seconds_per_cell": 10.46,
+        "seconds_per_cell": {
+          "FixedSurface": 808.5,
+          "FixedVolume": 808.5,
+          "ContinuousThickness": 808.5,
+          "HardTypeExchange": 968.1
+        },
+        "cells": 60,
+        "hours": 14.14
+      },
+      {
+        "n_views": 12,
+        "n_rays_per_iteration": 20736,
+        "seconds_per_iteration": 15.96,
+        "eval_seconds_per_cell": 14.38,
+        "seconds_per_cell": {
+          "FixedSurface": 1610.4,
+          "FixedVolume": 1610.4,
+          "ContinuousThickness": 1610.4,
+          "HardTypeExchange": 1929.6
+        },
+        "cells": 60,
+        "hours": 28.17
+      }
+    ],
+    "total_hours_full_resolution": 49.43,
+    "scenarios_hours": {
+      "train_stride_2_primitives_2000": 24.99,
+      "train_stride_3_primitives_2000": 16.85,
+      "train_stride_1_primitives_1000": 24.99,
+      "train_stride_2_primitives_1000": 12.78
+    }
+  },
+  "artifacts": {
+    "smoke_json": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\logs\\phase39_smoke.json",
+    "table": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\tables\\dtu\\dtu_smoke_summary.csv",
+    "figures": [
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\smoke_scan24_views6.png",
+      "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\dtu\\figures\\smoke_scan65_views6.png"
+    ],
+    "summary_json": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\logs\\phase39_summary.json"
+  }
+}

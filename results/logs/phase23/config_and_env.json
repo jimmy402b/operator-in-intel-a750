@@ -1,0 +1,65 @@
+{
+  "experiment": "phase23",
+  "run_id": "phase23_continuity_sweep",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-07T00:30:41+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase23",
+    "seed_base": 23000,
+    "seeds": 20,
+    "scenes": [
+      "single_surface",
+      "thin_shell",
+      "finite_volume",
+      "surface_volume_overlap",
+      "near_depth_multiple"
+    ],
+    "thickness_values": [
+      0.1,
+      0.03,
+      0.01,
+      0.003,
+      0.001,
+      0.0003,
+      0.0001
+    ],
+    "n_rays": 36,
+    "resolution": [
+      6,
+      6
+    ],
+    "fov_deg": 40.0,
+    "limits": {
+      "surface_scenes": [
+        "single_surface",
+        "thin_shell"
+      ],
+      "expected_order": 2.0
+    },
+    "render": {
+      "k_sigma_support": 6.0,
+      "k_sigma_panel": 6.0,
+      "gl_nodes": 24,
+      "max_active": 16,
+      "cull_footprint": 1e-09,
+      "ray_chunk": 64,
+      "dtype": "float64",
+      "mode": "exact"
+    },
+    "_config_path": "configs\\exp23.yaml"
+  }
+}

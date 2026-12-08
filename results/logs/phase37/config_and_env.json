@@ -1,0 +1,80 @@
+{
+  "experiment": "phase37",
+  "run_id": "phase37_dtu_manifest",
+  "seed": 0,
+  "environment": {
+    "timestamp": "2026-12-08T19:27:13+0800",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_count": 12,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "git_commit": null,
+    "config": null,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "matplotlib": "3.11.2"
+  },
+  "config": {
+    "experiment": "phase37",
+    "seed_base": 37000,
+    "dtu_mvsnet_root": "C:/Users/JimmyLin/Documents/JimmyLin_Workspace_2026/MVSnet/mvsnet",
+    "dtu_official_root": "C:/Users/JimmyLin/Documents/JimmyLin_Workspace_2026/80_\u6570\u636e\u96c6/dtu_mvs_official",
+    "cache_dir": "results/dtu/cache",
+    "results_dir": "results/dtu",
+    "scans": [
+      24,
+      37,
+      55,
+      65,
+      97
+    ],
+    "scans_recommended_by_manual": [
+      24,
+      37,
+      40,
+      55,
+      63,
+      65,
+      69,
+      83,
+      97
+    ],
+    "lighting": 3,
+    "source_image_size": [
+      640,
+      512
+    ],
+    "gt_depth_size": [
+      160,
+      128
+    ],
+    "train_size": [
+      48,
+      36
+    ],
+    "view_counts": [
+      3,
+      6,
+      12
+    ],
+    "view_counts_round2": [
+      24,
+      49
+    ],
+    "n_validation": 2,
+    "n_test": 8,
+    "split_seeds": [
+      0,
+      1,
+      2
+    ],
+    "seed_rotation": 3,
+    "extract_full_depth_views": [],
+    "geometry_check_max_points": 150000,
+    "note": "Verified by measurement before this config was written (INDEX E-09/E-10):\n* camera extrinsics and GT depth are both in millimetres (no unit scaling);\n* view v (0-based) -> camera v, image rect_{v+1}_3_r5000.png, depth_map_{v:04d}.pfm;\n* lighting 3 is the lighting that carries GT depth;\n* one shared 49-camera rig serves every scan (rectified/canonical frame);\n* unprojected GT depth reproduces the official STL to a sub-millimetre median.\n",
+    "_config_path": "configs\\exp37.yaml"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "experiment": "phase38",
+  "config": "configs/exp38.yaml",
+  "tag": null,
+  "scans": [
+    24,
+    37,
+    55,
+    65,
+    97
+  ],
+  "view_counts": [
+    3,
+    6,
+    12
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_initializations": 45,
+  "total_runtime_s": 184.11820602416992,
+  "matches_only_runtime_s": 176.8654818534851,
+  "fixed_thresholds": {
+    "lighting": 3,
+    "match_size": [
+      640,
+      512
+    ],
+    "depth_min_mm": 400.0,
+    "depth_max_mm": 1100.0,
+    "n_depth_coarse": 20,
+    "n_depth_mid": 10,
+    "n_depth_fine": 8,
+    "n_depth_front": 8,
+    "patch_radius": 2,
+    "min_patch_std": 0.02,
+    "patch_residual_max": 0.55,
+    "support_residual_max": 0.55,
+    "front_most_ratio": 1.15,
+    "front_most_margin": 0.02,
+    "max_keypoints": 2400,
+    "harris_k": 0.04,
+    "harris_block": 5,
+    "nms_radius": 2,
+    "min_response_ratio": 1e-05,
+    "grid_cell_px": 24,
+    "max_per_cell": 12,
+    "max_partners": 4,
+    "partner_max_angle_deg": 55.0,
+    "max_candidates_per_pair": 300,
+    "min_support_ratio": 0.25,
+    "min_support_abs": 2,
+    "consensus_radius_mm": 6.0,
+    "consensus_min_distinct_views": 2,
+    "lr_check_px": 5.0,
+    "voxel_size_mm": 4.0,
+    "max_points": 4000,
+    "min_points_target": 600,
+    "max_attempts": 3,
+    "relaxation_factor": 1.35,
+    "reproject_search_px": 2,
+    "max_reproject_views": 3
+  },
+  "view_profiles": {
+    "3": {
+      "max_keypoints": 3000,
+      "max_candidates_per_pair": 900,
+      "max_partners": 2,
+      "consensus_min_distinct_views": 1,
+      "max_points": 2000,
+      "min_points_target": 300
+    },
+    "6": {
+      "max_keypoints": 2600,
+      "max_candidates_per_pair": 500,
+      "max_partners": 3,
+      "consensus_radius_mm": 8.0
+    },
+    "12": {
+      "max_keypoints": 2400,
+      "max_candidates_per_pair": 300,
+      "max_partners": 4,
+      "consensus_radius_mm": 6.0
+    }
+  },
+  "per_view_count": {
+    "3views": {
+      "n_runs": 15,
+      "n_points_median": 880.0,
+      "n_points_min": 305,
+      "n_points_max": 1603,
+      "median_visibility_median": 2.0,
+      "median_patch_residual_median": 0.4460054749894198,
+      "median_reprojection_px_median": 0.5820316427114711,
+      "runtime_s_mean": 1.0543268998463948,
+      "runtime_s_total": 15.814903497695923,
+      "eval_only_median_nn_mm_median": 9.26129893653243,
+      "eval_only_median_nn_mm_worst": 25.646214189816412,
+      "eval_only_frac_init_near_gt_mean": 0.670191029249509,
+      "eval_only_frac_gt_near_init_mean": 0.654815801205332
+    },
+    "6views": {
+      "n_runs": 15,
+      "n_points_median": 1035.0,
+      "n_points_min": 623,
+      "n_points_max": 2288,
+      "median_visibility_median": 2.0,
+      "median_patch_residual_median": 0.41409053682175573,
+      "median_reprojection_px_median": 0.49906900466944487,
+      "runtime_s_mean": 3.175736141204834,
+      "runtime_s_total": 47.63604211807251,
+      "eval_only_median_nn_mm_median": 2.4634765071574076,
+      "eval_only_median_nn_mm_worst": 5.379988772536252,
+      "eval_only_frac_init_near_gt_mean": 0.8496303958195903,
+      "eval_only_frac_gt_near_init_mean": 0.6782173944992013
+    },
+    "12views": {
+      "n_runs": 15,
+      "n_points_median": 1370.0,
+      "n_points_min": 701,
+      "n_points_max": 2040,
+      "median_visibility_median": 4.0,
+      "median_patch_residual_median": 0.3360074440728043,
+      "median_reprojection_px_median": 0.770368897272294,
+      "runtime_s_mean": 7.560969082514445,
+      "runtime_s_total": 113.41453623771667,
+      "eval_only_median_nn_mm_median": 1.3628601934123352,
+      "eval_only_median_nn_mm_worst": 1.8180412397647299,
+      "eval_only_frac_init_near_gt_mean": 0.9828948987698785,
+      "eval_only_frac_gt_near_init_mean": 0.67598689979128
+    }
+  },
+  "checks": {
+    "expected_initializations": 45,
+    "npz_present": 45,
+    "npz_missing": [],
+    "min_points": 305,
+    "max_points": 2288,
+    "n_below_200": 0,
+    "n_within_800_4000": 35,
+    "all_present": true,
+    "all_above_200": true,
+    "figure_written": true,
+    "keys_ok": true,
+    "npz_keys_present": [
+      "colors",
+      "consensus_view_count",
+      "depth_mm",
+      "meta",
+      "meta_json",
+      "patch_residual",
+      "points",
+      "reprojection_error",
+      "source_view_ids",
+      "visibility_count"
+    ]
+  },
+  "failures": [],
+  "table": "results\\dtu\\tables\\dtu_initialization.csv",
+  "figure": "results\\dtu\\figures\\initialization_scan24_views12_seed0.png",
+  "eval_only_policy": "GT depth / GT cloud are read only in the evaluate_initialization() report, which runs after each .npz is written; they never influence initialization",
+  "array_contract": [
+    "points",
+    "colors",
+    "source_view_ids",
+    "reprojection_error",
+    "visibility_count",
+    "meta_json"
+  ],
+  "extra_arrays": [
+    "patch_residual",
+    "depth_mm",
+    "consensus_view_count"
+  ]
+}

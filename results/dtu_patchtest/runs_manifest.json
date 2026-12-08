@@ -1,0 +1,97 @@
+{
+  "experiment": "phase40",
+  "phase": "40_dtu_main",
+  "mode_tag": "PHASE40_FULL",
+  "generated": "2026-12-08T22:59:45",
+  "config_path": "configs\\exp40_patchtest.yaml",
+  "n_runs": 1,
+  "runs": [
+    {
+      "run_id": "scan65_views6_seed0_ContinuousThickness",
+      "cell_id": "scan65_views6_seed0_ContinuousThickness",
+      "scan": 65,
+      "views": 6,
+      "seed": 0,
+      "method": "ContinuousThickness",
+      "split": "6views_seed0",
+      "stream": "phase40",
+      "train_views": [
+        5,
+        15,
+        29,
+        30,
+        36,
+        38
+      ],
+      "validation_views": [
+        14,
+        43
+      ],
+      "test_views": [
+        17,
+        19,
+        22,
+        28,
+        33,
+        46,
+        47,
+        48
+      ],
+      "pred_cloud": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/prediction.ply",
+      "pred_images_dir": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness",
+      "pred_images_pattern": "render_test_{view:04d}.png",
+      "pred_depth_dir": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness",
+      "pred_depth_pattern": "depth_test_{view:04d}.npy",
+      "outputs": {
+        "17": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0017.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0017.npy"
+        },
+        "19": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0019.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0019.npy"
+        },
+        "22": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0022.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0022.npy"
+        },
+        "28": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0028.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0028.npy"
+        },
+        "33": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0033.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0033.npy"
+        },
+        "46": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0046.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0046.npy"
+        },
+        "47": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0047.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0047.npy"
+        },
+        "48": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_test_0048.png",
+          "depth": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/depth_test_0048.npy"
+        },
+        "14": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_val_0014.png"
+        },
+        "43": {
+          "image": "results/dtu_patchtest/runs/scan65_views6_seed0_ContinuousThickness/render_val_0043.png"
+        }
+      },
+      "iterations": 2,
+      "dtype": "float64",
+      "device": "cpu",
+      "mode_tag": "PHASE40_FULL",
+      "smoke_reduced": false,
+      "diverged": false,
+      "status": "ok"
+    }
+  ],
+  "note": "Phase 40 prediction artefacts. geometry GT (STL cloud, obs mask, GT depth) is evaluation-only; masked appearance metrics use the evaluation mask built by Phase 41.",
+  "mode_filter": "only checkpoints whose mode_tag equals this manifest mode_tag are listed (a --smoke cell never appears in the full-grid manifest)",
+  "last_cell": "scan65_views6_seed0_ContinuousThickness"
+}

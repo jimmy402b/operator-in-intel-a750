@@ -1,0 +1,11 @@
+[03:26:23] camera-path popping start: {'k_sigma_interval': 3.0, 'k_sigma_support': 5.0, 'panel_sigmas': (1.0, 2.0, 3.0, 4.0, 5.0), 'gl_nodes': 6, 'max_panels': 4096, 'risk_lambda': 1.0, 'risk_threshold': 0.02, 'overlap_threshold': 0.15, 'max_cheap_members': 4, 'max_panels_local': 48, 'max_prims_per_ray': 64, 'cull_alpha': 1e-07, 'ray_chunk': 128, 'dtype': 'float64', 'device': 'cpu'}
+[03:26:26] two_parallel_surfaces instance 1/10 (3s)
+[03:26:41] two_parallel_surfaces instance 6/10 (18s)
+[03:26:58] crossed_sheets instance 1/10 (35s)
+[03:27:13] crossed_sheets instance 6/10 (50s)
+[03:27:36] surfel_over_volume instance 1/10 (73s)
+[03:28:19] surfel_over_volume instance 6/10 (116s)
+[03:29:03] volume_over_surfel instance 1/10 (160s)
+[03:29:44] volume_over_surfel instance 6/10 (201s)
+[03:30:35] near_depth_cluster instance 1/10 (252s)
+[03:31:40] near_depth_cluster instance 6/10 (317s)

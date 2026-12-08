@@ -1,0 +1,21 @@
+# Phase 29 - real primitive replay (v0.4, Route B)
+experiment: phase29
+seed_base: 29000
+
+replay_dir: results/replay
+base_dir: eggs_cpu_proto
+dump_globs:
+  - "results/replay/*.npz"
+  - "results/replay/dumps/*.npz"
+  - "../data/*.npz"
+  - "data/*.npz"
+
+render:
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  gl_nodes: 24
+  max_active: 32
+  cull_footprint: 1.0e-9
+  ray_chunk: 64
+  dtype: float64
+  mode: exact

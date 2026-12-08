@@ -1,0 +1,20 @@
+{
+  "experiment": "phase33b",
+  "n_rows": 45,
+  "combos": [
+    "ContinuousThickness+constant/fast",
+    "ContinuousThickness+constant/fixed_node",
+    "FixedSurface+constant/fixed_node"
+  ],
+  "psnr": {
+    "ContinuousThickness+constant/fast": 47.36,
+    "ContinuousThickness+constant/fixed_node": 51.89,
+    "FixedSurface+constant/fixed_node": 49.14
+  },
+  "wall": {
+    "ContinuousThickness+constant/fast": 2.98,
+    "ContinuousThickness+constant/fixed_node": 35.36,
+    "FixedSurface+constant/fixed_node": 38.23
+  },
+  "diverged": 0
+}

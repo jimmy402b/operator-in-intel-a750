@@ -1,0 +1,5 @@
+[17:23:29] phase 11 start: {'k_sigma_interval': 3.0, 'k_sigma_support': 5.0, 'panel_sigmas': (1.5, 3.0, 5.0), 'gl_nodes': 6, 'max_panels': 4096, 'risk_lambda': 1.0, 'risk_threshold': 0.02, 'overlap_threshold': 0.15, 'max_cheap_members': 4, 'max_panels_local': 48, 'max_prims_per_ray': 32, 'cull_alpha': 1e-07, 'ray_chunk': 128, 'dtype': 'float64', 'device': 'cpu'}
+[17:23:36] factor_full_mixed: 6 renderers timed (7s)
+[17:23:40] factor_volume_volume_overlap: 6 renderers timed (12s)
+[17:23:51] near_depth_cluster: 6 renderers timed (23s)
+[17:24:02] surfel_over_volume: 6 renderers timed (33s)

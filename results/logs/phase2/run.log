@@ -1,0 +1,11 @@
+[03:24:34] phase 2 start: {'k_sigma_interval': 3.0, 'k_sigma_support': 5.0, 'panel_sigmas': (1.0, 2.0, 3.0, 4.0, 5.0), 'gl_nodes': 6, 'max_panels': 4096, 'risk_lambda': 1.0, 'risk_threshold': 0.02, 'overlap_threshold': 0.15, 'max_cheap_members': 4, 'max_panels_local': 48, 'max_prims_per_ray': 64, 'cull_alpha': 1e-07, 'ray_chunk': 128, 'dtype': 'float64', 'device': 'cpu'}
+[03:24:40] two_parallel_surfaces @ 32x32: 50 instances done (6s)
+[03:25:06] two_parallel_surfaces @ 64x64: 50 instances done (32s)
+[03:25:13] crossed_sheets @ 32x32: 50 instances done (39s)
+[03:25:42] crossed_sheets @ 64x64: 50 instances done (68s)
+[03:26:01] surfel_over_volume @ 32x32: 50 instances done (87s)
+[03:27:41] surfel_over_volume @ 64x64: 50 instances done (187s)
+[03:28:03] volume_over_surfel @ 32x32: 50 instances done (209s)
+[03:29:39] volume_over_surfel @ 64x64: 50 instances done (305s)
+[03:30:22] near_depth_cluster @ 32x32: 50 instances done (348s)
+[03:32:17] near_depth_cluster @ 64x64: 50 instances done (463s)

@@ -1,0 +1,20 @@
+# Phase 26 - transition stability (v0.4, Route B)
+experiment: phase26
+seed_base: 26000
+seeds: 10
+steps: 40
+random_walk_sigma: 0.35
+hard_exchange_every: 4
+learnable_iterations: 40
+n_rays: 16
+resolution: [4, 4]
+
+render:
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  gl_nodes: 16
+  max_active: 8
+  cull_footprint: 1.0e-9
+  ray_chunk: 16
+  dtype: float64
+  mode: exact

@@ -1,0 +1,47 @@
+{
+  "n_records": 1200,
+  "n_instances": 100,
+  "classes": [
+    "single_volume",
+    "separated_volumes",
+    "volume_volume_overlap",
+    "event_inside_volume",
+    "surface_only",
+    "full_mixed"
+  ],
+  "questions": {
+    "overlap_error_1d": 0.09491669414064542,
+    "non_overlap_error_1d": 0.009288341149604923,
+    "separated_volumes_error_1d": 5.701401040494403e-06,
+    "single_volume_color_error_1d": 4.136698334948099e-06,
+    "event_inside_volume_error_1d": 0.037143526499044247,
+    "surface_only_error_1d": 0.0,
+    "adaptive_gain_overlap_1d": 0.9953192501365472,
+    "single_volume_depth_center_floor_1d": 2.886579864025407e-17,
+    "single_volume_convention_gap_1d": 0.028763378501412154,
+    "adaptive_gain_under_center_convention_1d": 7.91090309816711e-05,
+    "fast_depth_center_error_overlap_1d": 0.006326496385334891
+  },
+  "render_config": {
+    "k_sigma_interval": 3.0,
+    "k_sigma_support": 5.0,
+    "panel_sigmas": [
+      1.5,
+      3.0,
+      5.0
+    ],
+    "gl_nodes": 6,
+    "max_panels": 4096,
+    "risk_lambda": 1.0,
+    "risk_threshold": 0.02,
+    "overlap_threshold": 0.15,
+    "max_cheap_members": 4,
+    "max_panels_local": 48,
+    "max_prims_per_ray": 32,
+    "cull_alpha": 1e-07,
+    "ray_chunk": 64,
+    "dtype": "float64",
+    "device": "cpu"
+  },
+  "elapsed_seconds": 91.50474548339844
+}
