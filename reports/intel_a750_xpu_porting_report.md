@@ -250,6 +250,54 @@ iteration-1 gradient relative L2 is 3.4e-2–5.7e-2 for `FixedSurface` versus 4.
 ill-conditioned: this is a numeric limit of the surface parameterisation in float32 on XPU, not a
 device or plumbing defect (loss decreases, no NaN, parameters update, moments and memory are correct).
 
+### HardTypeExchange (discrete type flip) - follow-up on XPU
+
+`results/xpu/smoke/{hard_type_exchange.md, hard_type_exchange.csv, hard_type_exchange_summary.json,
+hard_type_exchange.json.gz}`, `experiments/exp46b_xpu_hard_type_exchange.py`, `configs/exp46b.yaml`.
+
+Phase 46/47/48 exercised only the three fixed/continuous thickness modes, so the **discrete** channel
+(`HardTypeExchange`, h in {1e-4, 5e-2}, flips driven by `sign(dL/dh)` with `patience`) was untested on
+XPU. This follow-up closes that gap: 100 primitives, 16x16, 40 iterations, `exchange_every=5`
+(8 exchange events/cell), patience 2, overlap levels low/medium/high x scene seeds 46/47 x **three
+device members** (cpu_f64 reference / cpu_f32 precision control / xpu_f32), targets from a CPU float64
+exact render, and a spy on `dtu_device.exchange_types_device` that records every event (iteration,
+flipped ids, direction, flip count) plus the final type-bit pattern.
+
+**The channel does fire on XPU (4 495 flips across 24 cells), but the decisions are not stable:**
+
+| comparison | Jaccard of final VOLUME-bit sets | mean bits differing (of 100) | event agreement |
+|---|---|---|---|
+| XPU f32 vs CPU f64 | 0.3614 | 47.8 | 126 of 144 aligned events differ |
+| CPU f32 vs CPU f64 (control) | 0.3618 | 47.7 | same |
+| XPU f32 vs CPU f32 (same dtype) | 0.3574 | 49.5 | same |
+
+Two measurements locate the cause, and neither is the XPU:
+
+1. **A perturbation probe**: a random relative parameter perturbation of 1e-7 - the size of the
+   float32-vs-float64 difference itself - leaves the exchange-gradient signs on CPU float64
+   **unchanged** (agreement 1.0000) but flips ~20% of them on CPU float32 (0.8033) and on XPU float32
+   (0.8133). With **no perturbation at all**, the probe-gradient sign agrees with the CPU float64
+   reference on only 0.65-0.79 of the primitives (SURFACE subset 0.50-0.70, VOLUME subset 0.97-1.00);
+   the median \|gradient\| of the SURFACE primitives (h = 1e-4) is **1.1e-5 / 7.6e-5 / 2.8e-4 on
+   f64** versus **1.45e-3 / 1.98e-3 / 1.14e-3 on CPU f32** and **1.63e-3 / 1.71e-3 / 1.50e-3 on XPU f32**
+   (low/medium/high overlap), i.e. 10-130x too large on either float32 backend while the VOLUME subset
+   agrees - the surface-limit derivative is round-off dominated in float32.
+2. **The near-tie hypothesis is rejected**: 6 608 of 6 898 sign disagreements sit at or above the
+   declared 1e-2 noise band (largest ratio 181x), so the disagreement is not a small-gradient tail.
+
+**The rule itself is exact.** The pure-rule A/B (`exchange_rule_equivalence` variants: crafted mirror
+gradients, forced-gradient device A/B on `xpu:0/f32` and CPU f32, same-input replay of the real probe
+gradients, and a 2 000-primitive DTU-scale fixed-parameter case) returns **identical flip sequences and
+identical type bits**, max \|d h\| = 7.45e-10 (the float32 spelling of h = 5e-2), sign preserved 1.0.
+Loss curves stay in shape (cosine 0.99399-0.99979), no NaN, no divergence; the frozen
+`final_loss_rel_error <= 0.05` line is missed by 16/24 pairs, but the absolute gaps are
+1.7e-7 .. 1.25e-3 on a ~4.05e-3 loss (partly because flips land on different iterations).
+
+**Verdict: FAIL against the frozen criteria (Jaccard = 1.0)** - and the failure is *device-agnostic*:
+the CPU-f32-vs-f64 pair fails identically. Practically: **do not rely on spontaneous type flips in any
+float32 run** (A750 or CPU); fix the type bits, or use a float64 probe / magnitude-threshold guard, or
+run the discrete channel on float64 (V100 or CPU).
+
 ## DTU Smoke Test
 
 `results/xpu/dtu/{dtu_smoke.json, dtu_smoke.csv, dtu_smoke.md, oom_retry_log.json, fallback_log.json}`,
@@ -477,7 +525,14 @@ bin/panel6_quadrature.exe, logs/}` (`python -m experiments.exp50_sycl_candidate 
 6. **No OOM occurred in any of the delivered runs** (`n_oom_events: 0` in exp49); the
    `MemoryBudget`/OOM-retry path is implemented and logged (`results/xpu/dtu/oom_retry_log.json`), and
    every retry is recorded with the chunk size before/after.
-7. **No silent CPU fallback anywhere**: every XPU render asserts the output tensor lives on `xpu:0`
+7. **The discrete thickness-type channel is not stable in float32** (any device). `HardTypeExchange`
+   flips fire on XPU (4 495 flips / 24 cells) but differ from the CPU-float64 reference on ~48 of 100
+   primitives (Jaccard 0.36), and the CPU-f32 control differs from CPU-f64 by exactly the same amount;
+   the pure rule is bit-exact on identical input, so the divergence comes from the exchange gradient
+   being round-off dominated at the surface limit (SURFACE-subset median \|g\| 1.1e-5-2.8e-4 on f64 vs
+   1.1e-3-2.0e-3 on f32, both CPU and XPU).
+   Consequence: discrete-channel results must not be read off a float32 run (`exp46b`).
+8. **No silent CPU fallback anywhere**: every XPU render asserts the output tensor lives on `xpu:0`
    (`XpuRendererAdapter._assert_device`) and every fallback that does occur is written to a
    `fallback_log.json` (`n_fallbacks` per experiment; 0 in exp43/exp46).
 
@@ -501,7 +556,12 @@ bin/panel6_quadrature.exe, logs/}` (`python -m experiments.exp50_sycl_candidate 
    edit is needed because the renderer never hard-codes a device.
 5. **The advanced-indexing crash is XPU-only.** It must not be worked around on the CUDA path: the
    CPU/CUDA code keeps `index_put`, and only the XPU branch substitutes `scatter`.
-6. **What is still CUDA-only / not migrated**: CUDA rasteriser, CUDA sorting kernels, nvdiffrast,
+6. **Run the discrete type-exchange channel in float64** (or with a magnitude/threshold guard). On
+   float32 the `sign(dL/dh)` input is not representable at `h=1e-4`, so flips - and therefore the model
+   structure - differ from the float64 reference even on CPU (exp46b: Jaccard 0.36 for both XPU-f32-vs-
+   f64 and CPU-f32-vs-f64). A V100 float64 run removes this by construction; a threshold guard
+   (`|g| > eps`) makes it a deliberate, reproducible decision instead of a rounding artefact.
+7. **What is still CUDA-only / not migrated**: CUDA rasteriser, CUDA sorting kernels, nvdiffrast,
    tiny-cuda-nn, cupy, CUDA graphs/streams, multi-GPU. None of them is needed for the reference path,
    and none was replaced by a SYCL kernel in this round.
 
@@ -517,6 +577,7 @@ bin/panel6_quadrature.exe, logs/}` (`python -m experiments.exp50_sycl_candidate 
 | renderer pass: panel-6 colour/alpha/depth aligned with the CPU reference | **GO (with one documented row)** | exp45: alpha ≤1.5e-6, depth ≤8.2e-7 at 100/500/2000 prims; colour ≤7.8e-5 on the manual's CPU-f64→XPU-f32 pair (54/54 rows); the single 4.73e-3 colour outlier is on the device-only control pair and reproduces identically without XPU (float32 depth-order tie, <1 ulp) |
 | renderer pass: DTU smoke loss decreases | **GO** | exp47: 5/5 cells, loss down 88-92%, no NaN, no divergence |
 | renderer pass: ContinuousThickness does not collapse | **GO (synthetic)** | exp46: floor=cap=0, interior 1.0, median h ≈0.021 |
+| discrete type channel (`HardTypeExchange`) stable | **NO-GO in float32 (device-agnostic)** | exp46b: flips fire but Jaccard 0.36 vs CPU-f64; CPU-f32 control identical; rule A/B exact |
 | renderer pass: FixedSurface and FixedVolume also run | **GO (synthetic)** | exp46: 6 fixed-thickness cells, all converged |
 | renderer pass: memory / OOM / fallback logs complete | **GO** | exp43/46/49/50 logs; `n_oom_events=0`; 0 silent fallbacks |
 | GPU-prototype pass: ≥3 DTU scans completed | **GO** | exp48: scans 24/55/65 all completed (18/18 cells); exp47 adds 2 more scans |
@@ -532,6 +593,9 @@ XPU-vs-CPU PSNR gaps of 0.014-0.024 dB on the paired DTU run are smaller than th
 gap. The caveats are the seed count (3 on `6views ContinuousThickness`, 2 on `12views
 ContinuousThickness`, 1 elsewhere; the manual asks for 3 per core config), the primitive count (5 000 =
 the manual's lower bound at stride-2 tiling) and 23/54 cells — all recorded as deviations, not hidden.
+One gate is outright NO-GO and must be carried into any decision: the **discrete `HardTypeExchange`
+channel is not reproducible in float32 on any device** (exp46b), so it may not be used to support
+conclusions from A750 runs; the three fixed/continuous modes are unaffected.
 
 **Verdict for the operator/migration stage: GO with a documented float32 caveat.** The XPU path is
 numerically faithful to the CPU float32 path (only 2 of 235 device-relevant comparison rows differ

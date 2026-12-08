@@ -25,6 +25,8 @@ results/xpu/dtu/smoke/runs/
 results/xpu/dtu/medium/runs/
 results/xpu/benchmark/quick*/
 results/xpu/smoke_tmp/
+# raw exp46b record is ~17 MB; the compact summary + CSV + MD + .json.gz are committed
+results/xpu/smoke/hard_type_exchange.json
 results/xpu/sycl/bin/
 results/xpu/sycl/_tmp/
 *.exe

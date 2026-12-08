@@ -1,0 +1,259 @@
+# Phase 46b - HardTypeExchange (discrete thickness-type flip) on the Intel Arc A750 XPU.
+#
+# The question
+# ------------
+# Phases 43-50 ported the renderer and the training loop to the XPU, but the *discrete*
+# method was never run there: exp46/47/48 only exercised FixedSurface / FixedVolume /
+# ContinuousThickness.  `HardTypeExchange` changes the model discretely (each primitive's
+# thickness is a two-valued type bit, h in {H_SURFACE=1e-4, H_VOLUME=5e-2}), driven by the
+# *sign* of the raw-thickness gradient of a probe loss:
+#
+#     sign(dL/dh) equal for `exchange_patience` consecutive exchange events
+#     -> flip the primitive's type bit (SURFACE->VOLUME when the loss wants it thicker)
+#
+# A sign that is decided by float32 rounding noise would therefore change the model
+# discretely, not just numerically.  This config asks three things:
+#   (a) do the flips happen at all on XPU, and do they match CPU float64 / CPU float32?
+#   (b) why: is any disagreement confined to the float32 near-tie population (|grad| tiny
+#       relative to the median |grad|), or is it a real rule mismatch?
+#   (c) the pure-rule A/B: `dtu_device.exchange_rule_equivalence` on the XPU, several
+#       patience values, plus a forced-gradient device A/B and a DTU-scale (2000
+#       primitive) fixed-parameter scene with no training.
+#
+# FROZEN BEFORE THE FIRST RUN
+# ---------------------------
+# Every tolerance, ladder and verdict rule below was written before exp46b was executed.
+# A measured number that misses a line is reported as measured; nothing here is edited
+# afterwards.  If the XPU flips disagree with the CPU, that is the result.
+experiment: phase46b
+phase: 46b_xpu_hard_type_exchange
+device: xpu
+results_dir: results/xpu/smoke
+require_xpu: true
+
+# This round must not overwrite Phase 45/46 artifacts (results/xpu/smoke/fallback_log.json
+# belongs to exp45/46); exp46b writes its own log file name.
+fallback_log: results/xpu/smoke/hard_type_exchange_fallback_log.json
+
+# --------------------------------------------------------------------------- #
+# devices - three members, one of them a precision control
+#   cpu_f64 : reference (float64 native)
+#   cpu_f32 : precision control - is any disagreement a float32 effect rather than an
+#             XPU effect?  Same code path, same arithmetic class as the XPU member.
+#   xpu_f32 : experiment (Alchemist has has_fp64=0, float64 raises)
+# --------------------------------------------------------------------------- #
+devices:
+  - key: cpu_f64
+    device: cpu
+    dtype: float64
+    role: reference
+  - key: cpu_f32
+    device: cpu
+    dtype: float32
+    role: precision_control
+  - key: xpu_f32
+    device: xpu
+    dtype: float32
+    role: experiment
+
+# Every pair below is compared bit-for-bit at the decision level.  The first key is the
+# reference of the pair (the CPU float64 cell for both float32 members; the CPU float32
+# cell for the equal-dtype XPU-vs-CPU comparison, so device is isolated from dtype).
+pairs:
+  - [cpu_f64, xpu_f32]
+  - [cpu_f64, cpu_f32]
+  - [cpu_f32, xpu_f32]
+
+# Host bookkeeping sync window of the resident loop (per-iteration loss curve stays honest).
+sync_every: 1
+
+# Scene seeds.  Two seeds = two independent scenes per overlap level, so a "no flips"
+# answer cannot come from one lucky scene.  `--scene-seeds` on the command line can
+# shrink this (recorded as a deviation in the artifacts, never done silently).
+scene_seeds: [46, 47]
+# torch/numpy seed set before every cell (scene generation is seeded separately below).
+seeds:
+  global: 46
+
+# --------------------------------------------------------------------------- #
+# scene: Phase 27 generator, 100 primitives, 16x16 = 256 rays (one per pixel)
+# --------------------------------------------------------------------------- #
+scene:
+  n_primitives: 100
+  resolution: [16, 16]
+  camera:
+    distance: 2.0
+    fov_deg: 40.0
+  size_range: [0.03, 0.07]
+  overlap_levels: [low, medium, high]
+  # Phase 27 perturbation used for the *geometry* of the initialisation (mirrors
+  # scene.hard_type_init.jitter; declared so the construction record is explicit).
+  init_thickness: 2.0e-2
+  jitter:
+    center: 0.04
+    normal: 0.15
+    scale: 0.15
+    omega: 0.15
+    color: 0.12
+  # HardTypeExchange initialisation (declared before the run):
+  #   geometry  : phase27_init_scene jitter of the target scene (Phase 27 values)
+  #   type bit  : continuous_types.hard_type_partition rule -> VOLUME when the TARGET
+  #               primitive's thickness > 2e-2, SURFACE otherwise (~70/30 split).
+  #               This is the repo's own HardTypeExchange initialisation semantics.
+  #   h values  : H_SURFACE / H_VOLUME from continuous_types (no third value exists)
+  hard_type_init:
+    bit_rule: "target_thickness > 2e-2 -> VOLUME (h=5e-2), else SURFACE (h=1e-4)"
+    jitter:
+      center: 0.04
+      normal: 0.15
+      scale: 0.15
+      omega: 0.15
+      color: 0.12
+
+# --------------------------------------------------------------------------- #
+# training: 40 iterations, exchange every 5 -> 8 exchange events per cell
+# --------------------------------------------------------------------------- #
+train:
+  iterations: 40
+  methods: [HardTypeExchange]
+  appearance: constant
+  train_mode: fixed_node      # panel-6 consistent renderer, exact path
+  depth_field: center
+  exchange_every: 5           # 40 / 5 = 8 exchange events per cell
+  exchange_patience: 2        # the Phase 27/39/40 value; flips need 2 agreeing signs
+
+# A patience=1 control pair on one overlap level: patience=1 fires on a single sign,
+# so this is the cell family that most likely produces actual in-training flips.  It
+# exists so question (a) can be answered "flips happen / do not happen" on evidence,
+# not on a patience threshold that never fires.
+diagnostic:
+  enabled: true
+  level: medium
+  exchange_patience: 1
+  device_keys: [cpu_f64, cpu_f32, xpu_f32]
+
+renderer:
+  train:
+    mode: fixed_node
+    panel_scheme: fixed_sigma
+    node_count: 6
+    tail_correction: none
+    max_active: 32
+    k_sigma_support: 6.0
+    k_sigma_panel: 6.0
+    ray_chunk: 64
+    surface_safe: false
+    h_safe: 2.0e-5
+    depth_mode: emission
+  # GT / targets: one CPU float64 exact render of the target scene per (level, seed).
+  # It is the only source of targets for all three members of a scene.
+  oracle:
+    mode: exact
+    dtype: float64
+    device: cpu
+    gl_nodes: 32
+    max_active: 32
+    k_sigma_support: 6.0
+    k_sigma_panel: 6.0
+    panel_scheme: fixed_sigma
+    tail_correction: none
+    ray_chunk: 64
+    surface_safe: false
+    h_safe: 2.0e-5
+    depth_mode: emission
+
+loss:
+  regime: photo_depth_normal
+  w_photometric: 1.0
+  w_depth: 0.25
+  w_normal: 0.05
+  w_thickness_smooth: 0.0
+  w_view_consistency: 0.0
+
+optimizer:
+  lr_center: 0.01
+  lr_normal: 0.01
+  lr_scale: 0.02
+  lr_omega: 0.05
+  lr_thickness: 0.02
+  lr_appearance: 0.05
+  grad_clip: 1.0
+  h_min: 1.0e-5
+  h_max: 0.25
+
+# --------------------------------------------------------------------------- #
+# (b) the near-tie ladder - declared before the run
+#
+# Every exchange event captures the probe gradient |g_i| = |dL/dh_i| per primitive on
+# the device that produced it.  A primitive is a *near tie* at level k when
+#     |g_i| < eps_k        with  eps_k = ratio_k * median(|g|)      (relative ladder)
+# or                        eps_k = 10^decade                    (absolute ladder)
+# Both ladders are reported; the absolute decades are the ones the brief names
+# (1e-8 .. 1e-5), the relative ladder extends to 1e-1 so the shape of the near-tie
+# population is visible.  Nothing is gated on the ladder; it explains, it does not pass.
+# --------------------------------------------------------------------------- #
+near_tie:
+  eps_absolute: [1.0e-8, 1.0e-7, 1.0e-6, 1.0e-5]
+  eps_relative_to_median: [1.0e-8, 1.0e-7, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+  statistic: "median(|probe grad|) over the 100 primitives, per exchange event, per device"
+
+# --------------------------------------------------------------------------- #
+# (b) second explanation axis - how much parameter noise does the sign field need?
+#
+# The near-tie ladder answers "are the disagreeing primitives the small-|g| ones?".
+# This probe answers the prior question: "is the sign field stable at all?".  At the
+# untouched initialisation the probe gradient is taken once, then every non-type
+# parameter (geometry / scales / omega / appearance - never the discrete h) is perturbed
+# by a random relative amount `delta`, and the probe gradient is taken again.  Two
+# float32 runs differ from each other by a perturbation of about 1e-7 relative, which is
+# exactly what `delta` sweeps; the type bits are untouched, so no flip is involved.
+# Diagnostic only - nothing is gated on it.
+# --------------------------------------------------------------------------- #
+conditioning_probe:
+  enabled: true
+  deltas: [1.0e-9, 1.0e-8, 1.0e-7, 1.0e-6]
+  device_keys: [cpu_f64, cpu_f32, xpu_f32]
+
+# --------------------------------------------------------------------------- #
+# (a)+(c) the frozen verdict rules
+#
+# decision_agreement  (GATING).  For every aligned exchange event the two members must
+#   return the same flip count, the same flipped primitive ids and the same direction,
+#   and the final VOLUME-bit sets must be identical (Jaccard = 1.0 exactly).  A single
+#   differing primitive out of 100 already drops the Jaccard to ~0.94 because the
+#   VOLUME set is ~30 ids, so "exactly 1.0" is the only honest pass line for "the
+#   discrete decisions match".
+# sign_field_agreement (GATING, via the near-tie band).  The sign vector is the rule's
+#   only input.  Sign differences are acceptable ONLY as float32 near-tie noise: every
+#   disagreeing primitive-event must have
+#       min(|g_x|, |g_ref|) / median(|g_ref|) < near_tie_explains_ratio_max
+#   otherwise the verdict is NOT-CONCLUSIVE (sign field unstable outside the noise band,
+#   decisions agreeing by luck is not evidence of stability).
+# loss_parity, no_nan, params_finite, not_diverged: as in Phase 46.
+# flips_exercised: at least one real flip somewhere in the grid, else NOT-CONCLUSIVE.
+# rule_ab: the crafted-gradient mirror, the forced-gradient device A/B and the
+#   DTU-scale fixed-parameter A/B must all match exactly.
+# --------------------------------------------------------------------------- #
+criteria:
+  decision_jaccard_min: 1.0        # exact VOLUME-bit identity
+  event_flip_agreement_required: exact
+  near_tie_explains_ratio_max: 1.0e-2
+  sign_agreement_reported: true
+  loss_curve_cosine_min: 0.99
+  final_loss_rel_error_max: 0.05
+  nan_count_max: 0
+  flip_count_min_total: 1          # < 1 flip anywhere -> NOT-CONCLUSIVE
+  rule_ab_required: true
+
+# Wall-clock ceiling for the whole run.  If exceeded mid-run, the runner finishes the
+# scene grids already started, reduces *iterations* (never the scene grid / seeds) for
+# the remaining cells and records the deviation.  This host shares the A750 with the
+# desktop, so every timing number below is indicative wall-clock, not a benchmark.
+wall_clock_budget_seconds: 900
+
+notes:
+  - "The A750 may be shared with other agents; seconds/iteration are wall-clock and can be perturbed. Not a benchmark, and no V100/CUDA claim is made."
+  - "float64 never enters the XPU path (has_fp64=0); the CPU float64 cell is the reference, the two float32 cells are the experiment / precision control."
+  - "The exchange rule consumes only sign(dL/dh); its magnitude matters only through the near-tie analysis."
+  - "Targets and GT are one CPU float64 exact render of the target scene per (level, seed), shared by all three device members of that scene."
+  - "The probe render that produces the exchange gradient is inside the iteration wall time; per-event `rule_seconds` only times the Python sign/count rule, not the render."

@@ -1,0 +1,12 @@
+{
+  "experiment": "phase46b_xpu_hard_type_exchange",
+  "requested_device": "xpu",
+  "device_name": "Intel(R) Arc(TM) A750 Graphics",
+  "torch_version": "2.15.0+xpu",
+  "status": "completed",
+  "ownership_note": "exp46b writes its own fallback log; results/xpu/smoke/fallback_log.json belongs to exp45/exp46 and is not touched",
+  "n_fallbacks": 0,
+  "fallbacks": [],
+  "explicit_cpu_fallbacks": 0,
+  "written_at": "2026-12-09T00:18:24"
+}
