@@ -1,0 +1,182 @@
+# Phase 46 - XPU training smoke test (manual section 6 / execution prompt section 6).
+#
+# The question this config answers is narrow and numeric: does the *canonical*
+# training loop (eggs_proto.dtu_device.train_resident, the faithful mirror of
+# training_regimes.train_followup) produce the same small-run behaviour on the
+# Intel Arc A750 (float32) as on the CPU float64 reference, for the three methods
+# the manual names (FixedSurface / FixedVolume / ContinuousThickness), at three
+# overlap levels, with the panel-6 renderer?
+#
+# Everything that differs between the CPU and XPU member of a pair is device and
+# dtype.  Scene, targets, seed and renderer spec are shared, so the parity claim
+# is a claim about the device, not about a different experiment.
+#
+# FROZEN BEFORE THE FIRST RUN: all tolerances and construction parameters below
+# were written before exp46 was executed.  A row that misses a tolerance is
+# reported as FAIL with the measured number, never by editing the tolerance.
+experiment: phase46
+phase: 46_xpu_training_smoke
+device: xpu
+results_dir: results/xpu/smoke
+# The Phase 50 gate (exp50) reads this exact file; keep the name stable.
+gate_record: results/xpu/smoke/xpu_training_smoke.json
+
+# The XPU member of each pair must actually run; a missing device is recorded in
+# fallback_log.json and the run reports PARTIAL instead of fabricating numbers.
+require_xpu: true
+
+# --------------------------------------------------------------------------- #
+# the two members of every pair (manual section 6: "run the same configuration
+# twice, CPU float64 reference and XPU float32")
+# --------------------------------------------------------------------------- #
+devices:
+  - key: cpu_f64
+    device: cpu
+    dtype: float64
+    role: reference
+  - key: xpu_f32
+    device: xpu
+    dtype: float32
+    role: experiment
+
+# Host-side bookkeeping sync window of the resident loop.  20 iterations total,
+# so sync_every=1 keeps the per-iteration loss curve honest at no measurable cost.
+sync_every: 1
+
+seeds:
+  scene: 46           # phase27_target_scene seed (per overlap level)
+  init: 46            # phase27_init_scene seed (perturbation of the target)
+  global: 46          # torch/numpy/random seed set before every cell
+
+# --------------------------------------------------------------------------- #
+# synthetic scene (Phase 27 generator: continuous thickness mixture, three
+# overlap classes; `scene_gen._DEPTH_SPREAD_FACTOR` low=4.0 medium=1.4 high=0.35)
+# --------------------------------------------------------------------------- #
+scene:
+  n_primitives: 100
+  resolution: [16, 16]        # forward camera -> 256 rays, exactly one per pixel
+  camera:
+    distance: 2.0
+    fov_deg: 40.0
+  size_range: [0.03, 0.07]
+  overlap_levels: [low, medium, high]
+  init_thickness: 2.0e-2
+  jitter:                     # phase27_init_scene perturbation (Phase 27 values)
+    center: 0.04
+    normal: 0.15
+    scale: 0.15
+    omega: 0.15
+    color: 0.12
+
+# --------------------------------------------------------------------------- #
+# training (manual section 6: 100 primitives, 16x16, 20 iterations, 3 methods)
+# --------------------------------------------------------------------------- #
+train:
+  iterations: 20
+  methods: [FixedSurface, FixedVolume, ContinuousThickness]
+  appearance: constant
+  train_mode: fixed_node      # panel-6 consistent renderer, exact path
+  depth_field: center         # the field the depth loss reads
+  exchange_every: 5           # unused by these three methods; recorded for schema
+  exchange_patience: 2
+
+# Renderer spec shared by both members.  Manual section 6 / lead instruction:
+# node_count 6, tail_correction none, max_active in 8..32.  The *training*
+# renderer is fixed_node (exact path, 6 Gauss-Legendre nodes per panel).
+renderer:
+  train:
+    mode: fixed_node
+    panel_scheme: fixed_sigma
+    node_count: 6
+    tail_correction: none
+    max_active: 32
+    k_sigma_support: 6.0
+    k_sigma_panel: 6.0
+    ray_chunk: 64
+    surface_safe: false
+    h_safe: 2.0e-5
+    depth_mode: emission
+  # Oracle re-render: CPU float64, exact path, 32 nodes.  It never sees the
+  # training renderer's output, and it is the same object for CPU and XPU cells.
+  oracle:
+    mode: exact
+    dtype: float64
+    device: cpu
+    gl_nodes: 32
+    max_active: 32
+    k_sigma_support: 6.0
+    k_sigma_panel: 6.0
+    panel_scheme: fixed_sigma
+    tail_correction: none
+    ray_chunk: 64
+    surface_safe: false
+    h_safe: 2.0e-5
+    depth_mode: emission
+
+# --------------------------------------------------------------------------- #
+# loss regime: Phase 27's `photo_depth_normal` (NOT photo_only).  The synthetic
+# scene has GT depth and normals from the same float64 exact render that produces
+# the colour targets, so the geometry terms are legitimate here (unlike DTU,
+# where Phase 39 must use photo_only because DTU ships no training GT depth).
+# Weights are the Phase 27 values; no weight search is performed.
+# --------------------------------------------------------------------------- #
+loss:
+  regime: photo_depth_normal
+  w_photometric: 1.0
+  w_depth: 0.25
+  w_normal: 0.05
+  w_thickness_smooth: 0.0
+  w_view_consistency: 0.0
+
+optimizer:
+  lr_center: 0.01
+  lr_normal: 0.01
+  lr_scale: 0.02
+  lr_omega: 0.05
+  lr_thickness: 0.02
+  lr_appearance: 0.05
+  grad_clip: 1.0
+  h_min: 1.0e-5              # = continuous_types.H_MIN (never go below)
+  h_max: 0.25                # Phase 27 ceiling (thickness_schedules.H_MAX)
+
+# --------------------------------------------------------------------------- #
+# acceptance tolerances (manual section 8 + execution prompt section 11).
+#   * loss must decrease in EVERY cell on BOTH devices (last < first);
+#   * no NaN in the loss, gradient, parameters or oracle render;
+#   * parameters must actually move (max |final - init| > 0);
+#   * XPU / CPU final oracle PSNR must be close -> |dB gap| <= psnr_gap_db_max;
+#   * ContinuousThickness must not collapse: at least
+#     thickness_interior_fraction_min of the primitives must sit strictly
+#     between 1.5*h_min and 0.9*h_max at the end of training (the manual's
+#     "no thickness collapse"; floor+cap fraction < 0.9);
+#   * XPU peak memory must be recorded (finite, > 0);
+#   * Adam exp_avg / exp_avg_sq must live on the device (step counter may be a
+#     CPU scalar; that is torch's normal non-capturable behaviour, not a failure).
+# --------------------------------------------------------------------------- #
+tolerances:
+  loss_decrease_required: true
+  loss_decrease_ratio_min: 1.0e-4       # any strictly positive decrease counts
+  nan_count_max: 0
+  params_update_required: true
+  psnr_gap_db_max: 1.0
+  psnr_gap_db_max_surface_only: 1.5     # FixedSurface/FixedVolume: h is frozen, so
+                                        # the CPU/XPU gap can only come from
+                                        # float32 arithmetic; keep a wider bound
+                                        # and report the measured value anyway
+  loss_curve_cosine_min: 0.99
+  final_loss_rel_error_max: 0.05
+  depth_mae_abs_diff_max: 0.01
+  chamfer_abs_diff_max: 0.01
+  gradient_cosine_it1_min: 0.99
+  parameter_delta_cosine_min: 0.95
+  thickness_interior_fraction_min: 0.10
+  peak_memory_required: true
+  optimizer_moments_on_device: true
+
+# Runtime notes written verbatim into every record, so a reader cannot mistake a
+# perturbed timing number for a clean measurement.
+notes:
+  - "The A750 may be shared with other agents on this host; per-iteration times are wall-clock and can be perturbed. Re-run for a clean timing estimate."
+  - "CPU peak memory is the process working-set high-water mark (monotone, so it includes interpreter/import overhead); XPU peak memory is torch.xpu.max_memory_allocated(). The measurement method is recorded per cell."
+  - "float64 never enters the XPU path (has_fp64=0). The CPU float64 run is the oracle; the XPU run is float32 by design."
+  - "Oracle evaluation re-renders the trained model with a CPU float64 exact-path renderer and compares it with the same float64 GT that the CPU reference cell is graded against; the training renderer's own output is never used as a score."

@@ -1,0 +1,118 @@
+# Phase 50 - optional SYCL candidate gate (manual section 6 / execution prompt section 10).
+#
+# The gate only opens when the profiler/benchmark shows the PyTorch XPU reference is the
+# main bottleneck.  The measurable stand-in is the panel-6 (forward + backward) share of
+# the full training step, taken from results/xpu/benchmark/benchmark_summary.json
+# (Phase 49 / exp49_xpu_benchmark).  If that file is absent the gate is `not_completed`;
+# no number is ever estimated.
+experiment: phase50
+
+output_dir: results/xpu/sycl
+
+gate:
+  metric: panel6_fwd_bwd_share_of_training_step
+  # share = panel6_ms(forward + backward) / full_training_step_ms
+  min_panel6_share: 0.15          # minimum panel-6 share before a custom kernel is worth it
+  benchmark_summary: results/xpu/benchmark/benchmark_summary.json
+  require_benchmark_summary: true
+
+  # Which Phase 49 cell the metric refers to: the XPU float32 reference (the A750 stage).
+  # If the summary has no such cell (e.g. a --device cpu run) the gate is not_completed.
+  cell_backend: xpu
+  cell_dtype: float32
+  # cell_size:                 # optional; unset -> the largest ray batch of that backend/dtype
+
+  # Stage names of the Phase 49 summary schema (exp49 STAGES tuple).
+  panel6_fwd_bwd_stages: ["renderer_fwd_bwd"]   # panel-6 forward + MSE backward, grads live
+  panel6_forward_stages: ["renderer_forward"]   # forward only (never added to fwd+bwd)
+  full_step_stages: ["full_training_step"]      # used when Phase 49 measures the whole step
+  # generic name patterns, used when the configured stage names are absent
+  panel6_patterns: ["panel[_-]?6"]
+  full_step_patterns: ["full[_-]?training[_-]?step", "full[_-]?step", "training[_-]?step"]
+  fwd_patterns: ["fwd", "forward"]
+  bwd_patterns: ["bwd", "backward"]
+
+  # exp49 currently records per-stage timings (density_eval, renderer_forward,
+  # renderer_fwd_bwd, optimizer_step, host_to_device) but no "full training step" row.
+  # When the measured step is absent, the denominator may be derived as the sum of the
+  # measured stages (labelled `derived_sum_of_measured_stages`, never called "measured");
+  # the forward-only stage is excluded because renderer_fwd_bwd already contains it.
+  allow_derived_full_step: true
+  derived_full_step_exclude_stages: ["sync_overhead"]
+  # --- /derived denominator -------------------------------------------------
+
+  # Phase 44-49 artefacts that must exist before a SYCL stage may start (manual 1.2)
+  require_parity_artifacts: true
+  parity_artifacts:
+    - results/xpu/parity/parity_report.md
+    - results/xpu/parity/op_forward.csv
+    - results/xpu/parity/op_backward.csv
+    - results/xpu/smoke/xpu_training_smoke.json
+
+candidates:
+  - priority: 1
+    operator: panel6_quadrature
+    label: panel-6 quadrature
+    source: src/eggs_proto/continuous_renderer.py::_render_exact
+    needs_backward: true
+  - priority: 2
+    operator: density_evaluation
+    label: density evaluation
+    source: src/eggs_proto/continuous_renderer.py::_ray_parameters
+    needs_backward: true
+  - priority: 3
+    operator: ray_wise_accumulation
+    label: ray-wise accumulation
+    source: src/eggs_proto/continuous_renderer.py::_render_fast / _render_exact
+    needs_backward: true
+  - priority: 4
+    operator: sorting_gather
+    label: sorting or gather
+    source: torch.sort/argsort/topk/gather on XPU
+    needs_backward: true
+
+# OneAPI/DPC++ probe.  icpx is normally installed off-PATH under one of these roots.
+toolchain:
+  install_roots:
+    - C:\Program Files (x86)\Intel\oneAPI
+    - C:\Program Files\Intel\oneAPI
+  compile_flags: ["-fsycl", "-O2"]
+  # setvars.bat cannot find the "BuildTools" editions on this machine unless this is set;
+  # left empty -> auto-detected with vswhere (prefers the VS 2022 toolset).
+  vs_install_dir:
+
+kernel_check:
+  enabled: true
+  # This check is a compilation + numerical-feasibility check of the panel-6 candidate,
+  # NOT a performance port.  It may run without profiler evidence so a later SYCL stage
+  # starts from a known-good recipe; set false to require the profiler gate first.
+  run_without_profiler_gate: true
+  source_dir: results/xpu/sycl/src
+  binary_dir: results/xpu/sycl/bin
+  log_dir: results/xpu/sycl/logs
+  gl_nodes: 8
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  cpu_oracle_dtype: float64
+  xpu_dtype: float32
+  # DtypePolicy.tolerance keys (src/eggs_proto/dtype_policy.py INITIAL_TOLERANCES)
+  tolerance_names:
+    color: color
+    transmittance: transmittance
+  compile_timeout: 600
+  run_timeout: 300
+
+dtype_policy:
+  reference_dtype: float64        # CPU float64 oracle (manual 1.1)
+  xpu_dtype: float32              # A750 has no FP64 (has_fp64=0)
+  allow_float64_xpu: false
+  tolerances:
+    color: {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    transmittance: {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+
+note: |
+  Phase 50 does not port the renderer to SYCL.  It records (a) the oneAPI/DPC++ toolchain
+  probe, (b) the gate decision with the exact numbers it used, and (c) - only if icpx
+  exists - a kernel-equivalent check of the panel-6 quadrature against the PyTorch XPU
+  float32 reference.  The PyTorch path stays the reference and the fallback; a SYCL
+  operator is never described as a CUDA kernel and no speedup is claimed.

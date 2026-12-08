@@ -1,0 +1,187 @@
+# Phase 47 - DTU smoke test on the Intel Arc A750 (XPU float32).
+#
+# One cell = (scan, views, method, seed): 100 iterations on XPU float32, 6 (or 3)
+# rectified DTU views at 48x36, 1000 primitives, panel-6 consistent trainer
+# (node_count 6 / tail_correction none / max_active 8), photo_only loss.  Evaluation
+# runs afterwards on the CPU float64 reference renderer (node_count 12 /
+# max_active 12) against the held-out test split.
+#
+# Initialisation: ONLY the Phase 38 sparse-init npz under
+# results/dtu/initialization (no GT depth, no GT point cloud, no stand-in).
+# GT depth / official STL cloud / ObsMask are read after training, for
+# evaluation only.
+experiment: phase47
+phase: 47_xpu_dtu_smoke
+seed_base: 47000
+
+# ---- data ------------------------------------------------------------------
+results_dir: results/xpu/dtu
+dtu_results_dir: results/dtu
+cache_dir: results/dtu/cache
+split_dir: results/dtu/splits
+initialization_dir: results/dtu/initialization
+image_size: [48, 36]          # DTU loader frame (48x36 == 160x128 rescaled)
+train_pixel_stride: 1         # full 48x36 of every training view -> 10368 rays at 6 views
+
+# ---- device ----------------------------------------------------------------
+# float64 is not supported by this device (has_fp64=0): XPU always float32,
+# the CPU float64 path stays the numerical oracle (parity block, evaluation).
+device_block:
+  device: xpu
+  dtype: float32
+  sync_every: 10              # one host transfer per 10 iterations (sync-free loss)
+  deterministic: true
+memory:
+  max_attempts: 6             # manual 4.4 OOM ladder: ray_chunk x0.5, then primitives x0.5
+
+# ---- grid ------------------------------------------------------------------
+# 2 scans x 6 views x ContinuousThickness (the Phase 39 reference method) plus
+# one 3-view cell and one FixedSurface / FixedVolume cell so every method of
+# the round is shown to run on XPU.
+grid:
+  scans: [24, 65]
+  view_counts: [6]
+  methods: [ContinuousThickness]
+  seeds: [0]
+  split_template: "{views}views_seed{seed}"
+  extra_cells:
+    - {scan: 24, views: 3, method: ContinuousThickness, seed: 0}
+    - {scan: 24, views: 6, method: FixedSurface, seed: 0}
+    - {scan: 24, views: 6, method: FixedVolume, seed: 0}
+iterations: 100
+
+# ---- training --------------------------------------------------------------
+appearance: constant
+# panel-6 consistent renderer: mode "fixed_node" = exact compositing path with
+# 6 nodes (the Phase 39 reference trainer).
+train_renderer:
+  mode: fixed_node
+  panel_scheme: fixed_sigma
+  node_count: 6
+  tail_correction: none
+  max_active: 8
+  # ray_chunk is THE dominant XPU lever (dispatch-overhead bound).  Measured on
+  # this A750 for the 6-view DTU cell (10368 rays x 1000 primitives):
+  #   chunk  64 -> ~22 s/iteration, 512 -> ~2.4 s, 1024 -> ~2.4-3.7 s,
+  #   2048 -> ~3.4-6.3 s, 4096 -> ~2.1 s (noisy: the GPU is shared with other
+  #   agents of this round; see the concurrency_note in dtu_smoke.json).
+  # 1024 is the compromise used here.  Chunking is numerically neutral.
+  ray_chunk: 1024
+
+# evaluation renderer: the CPU float64 reference profile of Phase 39/40.  It is
+# deliberately different from the trainer (12 nodes, 12 active) so a renderer
+# never grades itself.
+eval_renderer:
+  mode: fixed_node
+  panel_scheme: fixed_sigma
+  node_count: 12
+  tail_correction: none
+  depth_mode: center
+  dtype: float64
+  max_active: 12
+  ray_chunk: 64
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+
+# photo_only: DTU ships GT depth / point cloud / mask for evaluation only, so
+# no geometry term may enter the training loss.
+loss:
+  regime: photo_only
+  w_photometric: 1.0
+  w_depth: 0.0
+  w_normal: 0.0
+
+optimizer:
+  lr_center: 1.0e-2
+  lr_normal: 1.0e-2
+  lr_scale: 2.0e-2
+  lr_omega: 5.0e-2
+  lr_thickness: 2.0e-2
+  lr_appearance: 5.0e-2
+  h_min: 1.0e-5
+  h_max: 5.0e-2
+  grad_clip: 1.0
+  depth_field: center
+
+# ---- initialisation -> primitives (rules only, no GT) ----------------------
+primitives:
+  target: 1000
+  min: 1000
+  max: 5000
+  radius_factor: 1.5
+  max_radius_mm: 60.0
+  init_thickness: 0.02
+  init_omega: 1.5
+  normal_rule: point_to_mean_training_camera_centre
+
+unit_frame:
+  min_mm: 100.0
+  max_mm: 5000.0
+
+near_far:
+  margin: 0.15
+
+# ---- evaluation ------------------------------------------------------------
+evaluation:
+  render_test_views: true
+  render_train_views: false
+  # GT-cloud z-buffer for the appearance mask: the full 5.17 M point STL cloud
+  # projected per view is overkill at 48x36, so it is subsampled (seeded) before
+  # the projection; 1M points already give ~580 points per 48x36 pixel.
+  gt_zbuffer_max_points: 1000000
+
+prediction_cloud:
+  rule: surface_proxy_offsets_then_voxel_dedupe
+  offsets_sigma: 0.6
+  relative_density_threshold: 0.25
+  voxel_mm: 1.0
+  max_points: 200000
+
+geometry:
+  max_points: 200000          # shared subsample budget for both clouds
+  thresholds_mm: [1.0, 2.0, 5.0]
+  coverage_radius_mm: 1.0
+  obs_mask_margin_mm: 10.0
+  normal_max_match_distance_mm: 1.0
+  seed: 47000
+
+# ---- XPU vs CPU parity (first N iterations of the same cell) ---------------
+# Three runs of the SAME cell (identical initialisation, ray batch, targets,
+# optimiser, loss) differing only in device/dtype/ray_chunk:
+#   xpu float32 (chunk 1024) vs cpu float32 (chunk 64) vs cpu float64 (chunk 64).
+# Two thresholds are reported:
+#   * one_step_rel_tolerance: the FIRST loss of each run (same forward+backward,
+#     before any Adam step) - this is the pure device/dtype rounding check.
+#   * loss_rel_tolerance: the 10-step Adam trajectory.  Training is chaotic, so a
+#     1e-7 one-step difference is amplified ~1e4-1e5 times by iteration 10; the
+#     measured amplification is reported next to the check.  Note that
+#     cpu_f32 vs cpu_f64 (3.2e-3) is LARGER than xpu_f32 vs cpu_f64 (7.2e-4), i.e.
+#     the spread is a float32-vs-float64 effect, not an XPU effect.
+#   * psnr_gap_tolerance_db: the oracle-evaluated PSNR gap at iteration 10.
+parity:
+  enabled: true
+  iterations: 10
+  xpu_ray_chunk: 1024
+  cpu_ray_chunk: 64           # Phase 39/40 reference default
+  one_step_rel_tolerance: 1.0e-5
+  loss_rel_tolerance: 5.0e-3
+  psnr_gap_tolerance_db: 0.10
+  cell: {scan: 24, views: 6, seed: 0, method: ContinuousThickness}
+
+# ---- quick wiring check (`--quick`) ---------------------------------------
+quick:
+  iterations: 5
+  primitives_target: 1000
+
+# ---- run -------------------------------------------------------------------
+resume: true
+context_cache_size: 4
+
+notes: |
+  Layout of the outputs: results/xpu/dtu/{dtu_smoke.csv,dtu_smoke.json,dtu_smoke.md,
+  oom_retry_log.json,fallback_log.json}, per-cell artefacts under
+  results/xpu/dtu/smoke/runs/<cell_id>/, console log under results/xpu/dtu/logs/.
+  The masked PSNR/SSIM mask is (GT depth valid) AND (GT STL cloud z-buffer coverage
+  at 48x36, cloud restricted to the official ObsMask volume) - the Phase 41
+  convention (dtu_metrics.evaluation_mask), identical for every cell.
+  A750 timings are measured on this one device; they are NOT V100/CUDA estimates.

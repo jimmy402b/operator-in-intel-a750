@@ -1,0 +1,60 @@
+# Phase 43 - Intel Arc A750 XPU platform audit (no migration code runs before this).
+#
+# The audit answers, in order: is torch.xpu available at all (and with which
+# driver / device / memory), which dtypes does the device support (Alchemist has
+# no native FP64 -> has_fp64=0 and a float64 tensor raises), does autograd /
+# Adam / torch.compile work, and is every operator the continuous
+# surface-volume renderer calls executable on the XPU path.  A missing operator
+# is recorded as a fallback, never silently replaced.
+experiment: phase43
+phase: 43_device_audit
+device: xpu
+results_dir: results/xpu/audit
+
+# Probe the operator matrix at the experiment precision (float32).  float64 is
+# probed separately and is expected to fail on this device.
+operator_probe_dtype: float32
+
+# torch.compile on XPU needs a C++ toolchain for the Inductor CPU/C++ path.
+# Leave the *full* compile probe off by default (it can take minutes and fails
+# fast when no MSVC is present); the API/import availability is always recorded.
+full_compile_probe: false
+
+# Small renderer sanity check: CPU float64 oracle vs CPU float32 vs XPU float32
+# on two overlap classes and both compositing modes.  This is a smoke signal for
+# the later exp44/exp45 parity work, not a performance measurement.
+renderer_smoke: true
+smoke_scenes: [single_surface, surface_volume_overlap, thin_shell]
+smoke_modes: [fast, exact]
+smoke_rays: 64
+smoke_gl_nodes: 6
+
+# Operators that must be present on the device for the renderer to run at all.
+# Everything else in the matrix is informational.
+required_operators:
+  - sort
+  - argsort
+  - topk
+  - gather
+  - scatter
+  - cumprod
+  - cumsum
+  - exp
+  - expm1
+  - erf
+  - clamp
+  - where
+  - maximum
+  - minimum
+  - sum
+  - stack
+  - cat
+  - zeros_like
+  - ones_like
+  - full_like
+  - sqrt
+  - abs
+  - isfinite
+  - isnan
+  - einsum
+  - norm

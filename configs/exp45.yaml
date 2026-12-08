@@ -1,0 +1,204 @@
+# Phase 45 - XPU renderer smoke test (Intel Arc A750 / torch 2.15.0+xpu).
+#
+# Manual section 6 (Phase 45) and execution prompt section 5:
+#
+#   compare  CPU continuous renderer (float64)   <- numerical oracle
+#            XPU continuous renderer  (float32)  <- the porting target
+#            CPU exact reference                 <- independent oracle
+#
+# at 100 / 500 / 2000 primitives, first with a small ray batch and then grown,
+# with an overlap-heavy and a thin-thickness scene variant.  Alchemist has
+# has_fp64=0, so float64 never enters the XPU path; every XPU tensor is float32
+# (a float64 XPU tensor raises "Required aspect fp64 is not supported on the
+# device").  Nothing here is a performance measurement: the A750 may be shared
+# with other jobs, so the per-call seconds are wall-clock with explicit
+# synchronization and are recorded as such, never as V100/CUDA performance.
+experiment: phase45
+phase: 45_xpu_renderer_smoke
+device: xpu
+results_dir: results/xpu/smoke
+
+# The XPU stage must abort with a diagnostic instead of faking CPU numbers
+# (manual section 9: "XPU 不可用：只记录安装诊断，不能伪造 GPU 结果").
+require_xpu: true
+
+seeds:
+  scene: 0
+  thin_scene: 0
+
+# --------------------------------------------------------------------------- #
+# dtype policy (manual 2.2 / 4.3).  Tolerances are the manual's initial targets,
+# copied here BEFORE the first run and never edited afterwards; rows that miss
+# them are reported as FAIL with the measured number (see renderer_parity_report.md).
+#   * color / alpha / transmittance / depth / normal : atol 1e-4 (manual 4.3)
+#   * loss          : DtypePolicy's provisional target (atol 1e-5)
+#   * gradient      : DtypePolicy (atol 1e-3, rel L2 1e-2, cos 0.999)
+#   * invariance    : chunk / batch splits must not change the result; the
+#                     same renderer-target tolerances apply to the comparison.
+# --------------------------------------------------------------------------- #
+dtype_policy:
+  reference_dtype: float64
+  xpu_dtype: float32
+  allow_float64_xpu: false      # verified by a real device probe at runtime
+  tolerances:
+    default:        {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    color:          {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    transmittance:  {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    alpha:          {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    depth:          {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    normal:         {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    loss:           {atol: 1e-5, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+    gradient:       {atol: 1e-3, rtol: 1e-3, cos_min: 0.999, rel_l2_max: 1e-2}
+    invariance:     {atol: 1e-4, rtol: 1e-4, cos_min: 0.999, rel_l2_max: 1e-3}
+
+# Which tolerance class each compared quantity is judged against (fixed before
+# the run; anything unlisted uses "default").
+metric_tolerances:
+  color: color
+  alpha_coverage: alpha
+  transmittance: transmittance
+  depth: depth
+  normal: normal
+  loss: loss
+  gradient: gradient
+  gradient_vector: gradient
+  chunk_invariance: invariance
+  batch_invariance: invariance
+  dense_oracle: default
+
+# --------------------------------------------------------------------------- #
+# renderer knobs shared by every backend (only dtype/device differ per backend)
+# --------------------------------------------------------------------------- #
+render:
+  mode: fast                 # the training renderer; the panel scheme is the reference
+  gl_nodes: 6                # panel-6 default (only used by the exact reference)
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  max_active: 32
+  panel_scheme: fixed_sigma
+  tail_correction: none
+  surface_safe: false
+  h_safe: 2.0e-05
+  depth_mode: emission
+
+ray_chunk: 128               # default chunk; the sweep below overrides it
+# Manual acceptance: "chunking 是否改变结果" / "chunk size 改变不影响结果".
+ray_chunk_sweep: [32, 128, 512]
+# Manual acceptance: "不同 batch size 是否结果一致" -> split then concatenate.
+batch_splits: [2, 4]
+
+# Manual 5.3: every timing needs a warm-up and torch.xpu.synchronize() before
+# and after (the XpuRendererAdapter does the synchronization; this is its warm-up
+# repetition count).  Each timed number is the median of `repeat_repeats` calls.
+warmup_repeats:
+  cpu: 2
+  xpu: 3
+repeat_repeats: 3
+
+# --------------------------------------------------------------------------- #
+# scenes: 3 variants x 3 scales x 2 ray batches.
+# "phase27" reuses continuous_types.phase27_target_scene (same seed for every
+# scale / camera, so the primitives are identical across the two ray batches);
+# "thin" builds every primitive with make_continuous and h in [1e-4, 3e-3].
+# Construction parameters are recorded verbatim in renderer_smoke.json["scenes"].
+# --------------------------------------------------------------------------- #
+scenes:
+  variants:
+    medium:
+      generator: phase27
+      overlap_level: medium
+      seed: 0
+    overlap_heavy:
+      generator: phase27
+      overlap_level: high       # small depth spread -> many primitives per ray
+      seed: 0
+    thin_thickness:
+      generator: thin
+      seed: 0
+      thickness_range: [1.0e-04, 3.0e-03]
+      centre_box: [0.12, 0.12, 0.02]   # x/y half-width, z sigma around 2.0
+      normal_tilt_sigma: 0.10
+      scale_range: [0.03, 0.07]
+      omega_range: [0.55, 0.95]
+  scales: [100, 500, 2000]
+  ray_batches:
+    small: {width: 16, height: 18}    # 288 rays - the manual's "small ray batch"
+    grown: {width: 32, height: 32}    # 1024 rays - grow after the small batch
+  camera:
+    distance: 2.0
+    fov_deg: 40.0
+
+# --------------------------------------------------------------------------- #
+# compared pairs (reference -> candidate).
+#   target      : CPU float64 oracle -> XPU float32  (the porting target)
+#   device_only : CPU float32        -> XPU float32  (device change only)
+#   dtype_only  : CPU float64        -> CPU float32  (dtype rounding only, informational)
+# Only the two acceptance pairs decide PASS/FAIL; dtype_only is reported because
+# it tells a reader how much of the target error is float32, not device.
+# --------------------------------------------------------------------------- #
+pairs:
+  dtype_only:  {reference: cpu_f64, candidate: cpu_f32,  acceptance: false}
+  target:      {reference: cpu_f64, candidate: xpu_f32,  acceptance: true}
+  device_only: {reference: cpu_f32, candidate: xpu_f32,  acceptance: true}
+
+# --------------------------------------------------------------------------- #
+# gradient parity: autograd of one photometric loss w.r.t. all nine continuous
+# parameters.  The targets are fixed numbers (identical on every backend) so the
+# gradient is a genuine function of the parameters and not a residual of the
+# renderer against itself.  The small alpha/depth/normal weights exist so every
+# parameter receives a non-zero gradient; the colour term is the photometric one.
+# --------------------------------------------------------------------------- #
+loss:
+  weights: {color: 1.0, alpha: 1.0, depth: 0.01, normal: 0.001}
+  targets:
+    color: [0.25, 0.35, 0.55]
+    alpha: 0.5
+    depth: 2.0
+    normal: [0.0, 0.0, 1.0]
+
+# --------------------------------------------------------------------------- #
+# CPU exact reference ("not the same panel scheme" as the fast path):
+#   mode=exact (analytic per-panel optical depth + Gauss-Legendre colour
+#   quadrature), float64 on the CPU, gl_nodes=12 (twice the panel-6 default),
+#   max_active = min(512, n_primitives) -> no truncation at 100/500 primitives,
+#   truncation-limited at 2000 (the residual is measured, not assumed).
+# It is evaluated on a deterministic 16-ray subset (coverage-ranked, evenly
+# spaced over the hitting rays) so 18 cases stay affordable; the same rays are
+# used for every renderer in a case.
+# --------------------------------------------------------------------------- #
+reference:
+  enabled: true
+  mode: exact
+  dtype: float64
+  device: cpu
+  gl_nodes: 12
+  gl_nodes_check: 24           # quadrature-convergence check (100 primitives only)
+  max_active: 512
+  truncation_check_max_active: 256
+  ray_chunk: 2                 # bounds the (R, P, G, K) intermediates' memory
+  n_rays: 16
+  selection: coverage_ranked
+
+# Independent ODE oracle (continuous_renderer.reference_render_ray): uniform-grid
+# trapezoid integration of dT = -sigma T dt, no panels, no closed form.  Only run
+# at the smallest scale: with h=1e-4 primitives a uniform grid that resolves the
+# peaks needs ~1e5+ samples per ray, which is not affordable at 500/2000
+# primitives.  Its agreement with the panel reference validates the reference.
+dense_oracle:
+  enabled: true
+  max_primitives: 100
+  n_rays_per_scene: 2
+  n_samples: 65536
+  k_sigma: 8.0
+
+plots:
+  enabled: true
+  name: renderer_smoke_errors.png
+
+# Localisation of a float32 colour outlier (manual section 9: "输出 parity 失败：先定位
+# dtype、device、累计顺序和 reduction 差异").  When the CPU float32 render differs
+# from the CPU float64 render by more than the colour atol on some ray, re-derive the
+# per-primitive ray parameters on that ray and count how many front-to-back depth
+# positions the float64 / CPU-float32 / XPU-float32 argsort orders disagree on.  It is
+# a diagnostic only (no gate) and costs a few seconds.
+order_tie_probe: true

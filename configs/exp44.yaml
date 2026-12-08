@@ -1,0 +1,176 @@
+# Phase 44 - CPU/XPU operator parity for the continuous surface-volume renderer.
+#
+# Runs the SAME operator quantity three times (CPU float64, CPU float32, XPU
+# float32) on the same deterministic scenes, one operator group at a time,
+# instead of only comparing end-to-end renders.  The CPU float64 pass is the
+# numerical oracle; float64 never enters the XPU path (Alchemist A750 has
+# has_fp64=0 and a float64 tensor on the device raises
+# "Required aspect fp64 is not supported on the device").
+experiment: phase44
+phase: 44_xpu_op_parity
+device: xpu
+results_dir: results/xpu/parity
+
+# The XPU stage must abort with a diagnostic instead of faking CPU numbers.
+require_xpu: true
+
+seeds:
+  scene: 0
+  rays: 0
+  oracle: 0
+
+# --------------------------------------------------------------------------- #
+# dtype policy (manual 2.2 / 4.3): float64 CPU oracle, float32 XPU experiment.
+# allow_float64_xpu is *verified* by a real device probe in exp44; the value
+# below is the expectation from the Phase 43 audit, not an assumption.
+# --------------------------------------------------------------------------- #
+dtype_policy:
+  reference_dtype: float64
+  xpu_dtype: float32
+  allow_float64_xpu: false
+  # ------------------------------------------------------------------ #
+  # Tolerances: declared BEFORE the first run, never edited to fit a
+  # measurement.  Two criterion modes are used (DtypePolicy.within supports
+  # "mode": "abs" | "rel" and a ref_max-aware bound atol + rtol*|ref_max|):
+  #
+  #   * mode "abs"  - the manual's initial targets (section 4.3): RGB / alpha /
+  #                   depth / normal absolute error < 1e-4, gradient cosine
+  #                   >= 0.999.  rtol=0 keeps the bound *exactly* 1e-4 for these
+  #                   O(1) outputs, so the manual target is not inflated.
+  #   * mode "rel"  - for the large-magnitude intermediates (sigma and the 3-D
+  #                   density reach ~3.7e3, sigma_sum / node emission reach ~8,
+  #                   amplitudes ~3.7e3).  A fixed 1e-4 absolute bound on a
+  #                   O(1e3..1e7) field measures the scale, not the accuracy, so
+  #                   these are judged by relative L2 <= 1e-3 plus cosine >= 0.999
+  #                   (the manual's own renderer targets).  atol stays visible in
+  #                   every CSV row (tolerance_atol) even though it is not the
+  #                   binding check in rel mode.
+  #
+  # NOTE: exp44 applies these dicts itself because DtypePolicy.from_config only
+  # coerces numeric values (float("abs") would raise); the dicts below are the
+  # single source of truth.  See the final report for the one-line fix.
+  # ------------------------------------------------------------------ #
+  tolerances:
+    default:               {mode: abs, atol: 1e-4, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+    color:                 {mode: abs, atol: 1e-4, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+    transmittance:         {mode: abs, atol: 1e-4, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+    alpha:                 {mode: abs, atol: 1e-4, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+    depth:                 {mode: abs, atol: 1e-4, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+    normal:                {mode: abs, atol: 1e-4, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+    loss:                  {mode: abs, atol: 1e-5, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+    gradient:              {mode: abs, atol: 1e-3, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-2}
+    relative_intermediate: {mode: rel, atol: 1e-4, rtol: 0.0, cos_min: 0.999, rel_l2_max: 1e-3}
+
+# Which criterion each operator group is judged against (fixed before the run).
+# optical_depth keeps the strict absolute class because its measured error is
+# ~4e-6, i.e. the absolute target is met and no relative relaxation is needed.
+operator_tolerances:
+  local_coordinates: default
+  continuous_density: relative_intermediate
+  ray_parameters: relative_intermediate
+  optical_depth: default
+  panel6_quadrature: relative_intermediate
+  alpha: alpha
+  color: color
+  depth_moment: depth
+  normal: normal
+  loss: loss
+  backward_gradients: gradient
+  optical_depth_oracle: default
+  continuous_density_oracle: relative_intermediate
+  chunk_invariance: default
+  repeatability: default
+
+# --------------------------------------------------------------------------- #
+# renderer knobs shared by every backend (only dtype/device differ per backend)
+# --------------------------------------------------------------------------- #
+render:
+  mode: exact              # panel-6 path: alpha from panels, colour from GL nodes
+  gl_nodes: 6              # the manual's "panel-6 quadrature"
+  k_sigma_support: 6.0
+  k_sigma_panel: 6.0
+  panel_scheme: fixed_sigma
+  max_active: 32           # top-k primitives per ray (keeps (R,P,G,K) tractable)
+  tail_correction: none
+  surface_safe: false
+  depth_mode: emission
+
+ray_chunk: 128             # default chunk; the sweep below overrides it
+# Manual acceptance: "chunk size 改变不影响结果".  512 is only distinguishable
+# from 128 when the view has more than 128 rays.
+ray_chunk_sweep: [32, 128, 512]
+
+# Repeat the identical XPU call to check run-to-run repeatability.
+repeatability_repeats: 2
+
+# --------------------------------------------------------------------------- #
+# views (manual 4 / execution prompt 4): sizes + the two characteristic scenes.
+# "generator: phase27" reuses continuous_types.phase27_target_scene (deterministic
+# seed); "generator: single" and "generator: thin" build primitives with
+# continuous_types.make_continuous.  Construction parameters are recorded in
+# parity_summary.json["views"].
+# --------------------------------------------------------------------------- #
+include_large_view: true   # set false to skip the 1024 rays / 500 primitives view
+
+views:
+  single:
+    label: 1ray_1prim
+    generator: single
+    n_prims: 1
+    n_rays: 1
+    seed: 0
+  medium:
+    label: 256rays_100prims
+    generator: phase27
+    n_prims: 100
+    rays: [16, 16]         # 16x16 forward camera -> 256 rays
+    overlap_level: medium
+    seed: 3
+  large:
+    label: 1024rays_500prims
+    generator: phase27
+    n_prims: 500
+    rays: [32, 32]         # 32x32 forward camera -> 1024 rays
+    overlap_level: medium
+    seed: 4
+  overlap_heavy:
+    label: overlap_heavy
+    generator: phase27
+    n_prims: 96
+    rays: [16, 16]
+    overlap_level: high    # small depth spread -> many primitives per ray
+    seed: 5
+  thin_thickness:
+    label: thin_thickness
+    generator: thin
+    n_prims: 24
+    rays: [16, 16]
+    thickness_range: [1e-4, 3e-3]   # h_min .. thin shell
+    seed: 6
+
+# --------------------------------------------------------------------------- #
+# gradients: the loss functional whose d/d(param) is compared for all 9 params
+# (center, tangent_u, tangent_v, normal, scale_u, scale_v, thickness,
+# integrated_density, color).  Targets are fixed numbers, identical on every
+# backend, so the gradient is a genuine function of the parameters.
+# --------------------------------------------------------------------------- #
+loss_targets:
+  color: [0.25, 0.25, 0.25]
+  alpha: 0.5
+  depth: 2.0
+  normal: [0.0, 0.0, 1.0]
+  weights: [1.0, 1.0, 0.01, 0.001]
+
+# Independent float64 oracle rows (continuous_math.density_reference /
+# optical_depth_reference): adaptive quadrature, no closed form, sampled pairs.
+oracle:
+  enabled: true
+  samples_per_view: 8
+  density_nodes_per_pair: 3
+
+# The panel-quadrature internals (dtau_panel, node weights, node emission) are
+# not returned by the renderer, so exp44 rebuilds them from the public helpers
+# (gauss_legendre_torch / interval_optical_depth) plus the private
+# _scheme_breakpoints; the rebuild is validated against the renderer's own
+# per-primitive weights before being compared across backends.
+panel_rebuild: true

@@ -1,0 +1,153 @@
+# Phase 49 - XPU benchmark (intel_a750_xpu_operator_porting_experiment_manual.md
+# section 6 / deepseek_intel_a750_xpu_porting_execution_prompt.md section 9).
+#
+# Run (real pass):
+#   .venv/Scripts/python.exe -m experiments.exp49_xpu_benchmark --config configs/exp49.yaml
+# Run (harness validation only, tiny sizes, writes to results/xpu/benchmark/quick/):
+#   .venv/Scripts/python.exe -m experiments.exp49_xpu_benchmark --config configs/exp49.yaml --quick
+#
+# The dtu_like row of `sizes` is the Phase 39 shape: 6 DTU views x 48x36 pixels
+# (10368 rays) x 2000 primitives.  One panel-6 forward there measured 8.1 s on
+# CPU float64 while other jobs shared the machine, so that size uses warm-up 3 /
+# repeats 5 instead of the manual's 5-10; the actual counts are recorded per row
+# and are a documented deviation, not a hidden one.
+
+experiment: phase49
+phase: 49_xpu_benchmark
+output_dir: results/xpu/benchmark
+quick_output_dir: results/xpu/benchmark/quick
+
+# ---- scene (synthetic continuous surface/volume mixture, no DTU GT) ---------
+camera:
+  distance: 2.0
+  fov_deg: 40.0
+scene:
+  overlap_level: high
+  seed: 49
+targets:
+  seed: 49100          # fixed target colours for the fwd+bwd MSE loss
+
+# panel-6 consistent renderer: mode "fixed_node" = exact path with 6 nodes
+# (the exp39 convention; 10368-rays training anchor 6.97-7.36 s/iteration)
+renderer:
+  mode: fixed_node
+  panel_scheme: fixed_sigma
+  node_count: 6
+  tail_correction: none
+  depth_mode: center
+  surface_safe: false
+  h_safe: 2.0e-5
+  k_sigma_panel: 6.0
+  k_sigma_support: 6.0
+  max_active: 8          # exp39 train_renderer value; keeps the top-k panel cost small
+  ray_chunk: 64          # overridden by each size entry below
+
+# ContinuousThickness: 13 learnable values per primitive (used for the Adam stage)
+followup:
+  method: ContinuousThickness
+  appearance: constant
+  h_min: 1.0e-5
+  h_max: 5.0e-2
+  depth_field: center
+optimizer:
+  lr: 1.0e-2
+
+# ---- compared configurations ----------------------------------------------
+# XPU float64 is never attempted: the A750 has has_fp64=0 and allocating a
+# float64 XPU tensor raises "Required aspect fp64 is not supported on the device".
+dtypes:
+  cpu: [float32, float64]
+  xpu: [float32]
+optional_dtypes: [bfloat16, float16]   # attempted only on sizes with optional_dtypes: true
+optional_backends: [xpu]               # manual lists low precision as an XPU-only option
+optional_dtype_note: |
+  The v0.5 ConsistentContinuousRenderer validates dtype in {float32, float64}, so
+  bf16/f16 cell timings feed low-precision scene/ray tensors through the raw
+  render_rays_continuous entry point.  Allocation and density math work; the
+  panel-6 renderer is known to produce a non-finite colour for bf16 (measured in
+  the quick run), which the CSV records as status=failed_nonfinite.  Those dtypes
+  are optional and their failures are never silent.
+
+# ---- timing budget ---------------------------------------------------------
+defaults:
+  warmup: 5
+  repeats: 10
+sizes:
+  - name: tiny
+    image_shape: [1, 1]          # 1 ray (manual minimum)
+    primitives: 1
+    ray_chunk: 1
+    warmup: 10
+    repeats: 20
+    optional_dtypes: true
+  - name: small
+    image_shape: [16, 16]        # 256 rays / 100 primitives (manual)
+    primitives: 100
+    ray_chunk: 256
+    warmup: 8
+    repeats: 12
+    optional_dtypes: true
+  - name: medium
+    image_shape: [32, 32]        # 1024 rays / 500 primitives (manual)
+    primitives: 500
+    ray_chunk: 512
+    warmup: 5
+    repeats: 8
+  - name: dtu_like
+    image_shape: [96, 108]       # 6 DTU views (48x36) = 10368 rays
+    primitives: 2000             # Phase 39 primitives target
+    ray_chunk: 512
+    warmup: 3
+    repeats: 5
+    note: >
+      Phase 39 shape; warm-up 3 / repeats 5 because one panel-6 call measured
+      8.1 s (CPU float64) on a shared machine.  Recorded per row.
+
+# ---- OOM policy (manual 4.4) ----------------------------------------------
+memory:
+  usable_ratio: 0.6      # preflight compares the estimate with 60% of free XPU memory
+  max_attempts: 12       # OOM retry ladder cap; every attempt is logged
+  shrink_factor: 0.5     # ray_chunk halved first, then primitive_chunk, then batch_size
+sync_overhead_n: 100
+launch_overhead_n: 100   # repeats of the queued minimal-op launch-tax measurement
+
+# ---- launch-overhead / ray_chunk crossover sweep ---------------------------
+# The A750 is launch-bound at small batches: a cell timed only at 64 rays makes
+# XPU look ~20x slower than CPU.  The renderer stages are therefore re-measured
+# at several ray chunks (sweep warm-up/repeat budget is deliberately small: the
+# sweep is exploratory, the main cells keep their 5-10 warm-up).
+ray_chunk_sweep:
+  enabled: true
+  sizes: [medium, dtu_like]
+  dtypes: [float32]               # one dtype per backend; float64 sweeps are cost-prohibitive
+  stages: [renderer_forward, renderer_fwd_bwd]
+  warmup: 1
+  repeats: 2
+  chunks:
+    cpu: [64, 256, 512]
+    xpu: [64, 256, 1024, 2048, 4096]
+  note: >
+    XPU chunks 64/256/1024/2048/4096 and CPU chunks 64/256/512, requested by the
+    lead to locate the launch-overhead crossover; rows carry warmup=1/repeats=2
+    and the real torch_op_calls so the launch floor can be quoted per chunk.
+
+# ---- quick validation profile (never the real benchmark) -------------------
+quick:
+  dtypes:
+    cpu: [float32, float64]
+    xpu: [float32]
+  sizes:
+    - name: quick_tiny
+      image_shape: [1, 1]
+      primitives: 1
+      ray_chunk: 1
+      warmup: 2
+      repeats: 3
+      optional_dtypes: true
+    - name: quick_small
+      image_shape: [8, 8]        # 64 rays
+      primitives: 32
+      ray_chunk: 64
+      warmup: 2
+      repeats: 3
+      optional_dtypes: true
