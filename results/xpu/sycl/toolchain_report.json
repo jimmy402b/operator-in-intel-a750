@@ -1,0 +1,188 @@
+{
+  "probe": "oneapi_dpcpp",
+  "generated_at": "2026-12-08T21:53:05",
+  "torch_version": "2.15.0+xpu",
+  "device_name": "Intel(R) Arc(TM) A750 Graphics",
+  "available": true,
+  "available_meaning": "an icpx/icx/dpcpp front end was found AND `--version` succeeded",
+  "path_lookup": {
+    "icpx": null,
+    "icx": null,
+    "dpcpp": null,
+    "sycl-ls": null,
+    "setvars.bat": null
+  },
+  "env": {
+    "ONEAPI_ROOT": null,
+    "ONEAPI_ROOT_alt": null,
+    "INTEL_ONEAPI_ROOT": null,
+    "ONEAPI_TARGETS": null,
+    "PATH_has_oneapi": false
+  },
+  "install_roots": [
+    {
+      "root": "C:\\Program Files (x86)\\Intel\\oneAPI",
+      "exists": true,
+      "top_level_entries": [
+        ".toolkit_linking_tool",
+        "2025.3",
+        "2026.0",
+        "Installer",
+        "advisor",
+        "common",
+        "compiler",
+        "compiler_ide",
+        "dal",
+        "dev-utilities",
+        "dnnl",
+        "dpcpp-ct",
+        "dpl",
+        "ipp",
+        "ippcp",
+        "licensing",
+        "logs",
+        "mkl",
+        "mpi",
+        "ocloc",
+        "oneapi-base-toolkit",
+        "oneapi-toolkit",
+        "tbb",
+        "tcm",
+        "toolkit_linking_tool",
+        "umf",
+        "vtune"
+      ],
+      "files": [
+        "setvars-vcvarsall.bat",
+        "setvars.bat",
+        "support.txt"
+      ],
+      "icpx_hits": [
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\icpx.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2026.0\\bin\\icpx.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\2025.3\\bin\\icpx.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\2026.0\\bin\\icpx.exe"
+      ],
+      "sycl_ls_hits": [
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\sycl-ls.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2026.0\\bin\\sycl-ls.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\sycl-ls.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\2025.3\\bin\\sycl-ls.exe",
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\2026.0\\bin\\sycl-ls.exe"
+      ],
+      "setvars": [
+        "C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat"
+      ],
+      "compiler_versions": [
+        "2025.3",
+        "2026.0",
+        "latest"
+      ]
+    },
+    {
+      "root": "C:\\Program Files\\Intel\\oneAPI",
+      "exists": false
+    }
+  ],
+  "compiler": {
+    "path": "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe",
+    "selected_from": "install_root (not on PATH)",
+    "version": "Intel(R) oneAPI DPC++/C++ Compiler 2025.3.3 (2025.3.3.20260319)\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\compiler\nConfiguration file: C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\compiler\\..\\icpx.cfg",
+    "version_ok": true,
+    "version_command": [
+      "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe",
+      "--version"
+    ],
+    "version_returncode": 0
+  },
+  "sycl_ls": {
+    "path": "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\sycl-ls.exe",
+    "output": "[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero, Intel(R) Arc(TM) A750 Graphics 12.55.8 [1.15.37858]\n[opencl:gpu][opencl:0] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) A750 Graphics OpenCL 3.0 NEO  [32.0.101.8826]\n[opencl:cpu][opencl:1] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.0 (Build 0) [2026.21.3.0.31_160000]\n[opencl:cpu][opencl:2] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.0 (Build 0) [2026.20.3.0.19_160000.xmain-hotfix]",
+    "returncode": 0,
+    "devices": [
+      "[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero, Intel(R) Arc(TM) A750 Graphics 12.55.8 [1.15.37858]",
+      "[opencl:gpu][opencl:0] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) A750 Graphics OpenCL 3.0 NEO  [32.0.101.8826]",
+      "[opencl:cpu][opencl:1] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.0 (Build 0) [2026.21.3.0.31_160000]",
+      "[opencl:cpu][opencl:2] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.0 (Build 0) [2026.20.3.0.19_160000.xmain-hotfix]"
+    ],
+    "ok": true
+  },
+  "setvars": "C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat",
+  "visual_studio": {
+    "candidates": [
+      {
+        "product": "Microsoft.VisualStudio.Product.BuildTools",
+        "display_name": "Visual Studio \u751f\u6210\u5de5\u5177 2022",
+        "installation_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+        "installation_version": "17.14.37502.11",
+        "vcvarsall": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+        "vcvarsall_exists": true,
+        "msvc_toolsets": [
+          "14.44.35207"
+        ],
+        "linker": {
+          "toolset": "14.44.35207",
+          "host": "Hostx64",
+          "link": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\link.exe"
+        },
+        "linker_available": true
+      },
+      {
+        "product": "Microsoft.VisualStudio.Product.BuildTools",
+        "display_name": "Visual Studio \u751f\u6210\u5de5\u5177 2026",
+        "installation_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools",
+        "installation_version": "18.5.11723.231",
+        "vcvarsall": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+        "vcvarsall_exists": true,
+        "msvc_toolsets": [
+          "14.16.27023",
+          "14.44.35207",
+          "14.50.35717"
+        ],
+        "linker": {
+          "toolset": "14.16.27023",
+          "host": "Hostx64",
+          "link": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.16.27023\\bin\\Hostx64\\x64\\link.exe"
+        },
+        "linker_available": true
+      }
+    ],
+    "selected": {
+      "product": "Microsoft.VisualStudio.Product.BuildTools",
+      "display_name": "Visual Studio \u751f\u6210\u5de5\u5177 2022",
+      "installation_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+      "installation_version": "17.14.37502.11",
+      "vcvarsall": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+      "vcvarsall_exists": true,
+      "msvc_toolsets": [
+        "14.44.35207"
+      ],
+      "linker": {
+        "toolset": "14.44.35207",
+        "host": "Hostx64",
+        "link": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\link.exe"
+      },
+      "linker_available": true,
+      "selection_reason": "VS 2022 BuildTools preferred: oneAPI 2025.3 pairs with the VS 2022 toolset (verified by a working icpx -fsycl link in this probe)"
+    }
+  },
+  "recipe": {
+    "shell": "cmd.exe /c <script>.bat",
+    "environment": {
+      "VS2022INSTALLDIR": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools"
+    },
+    "setup_command": "call \"C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat\" > nul 2>&1",
+    "compile_command": "\"C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe\" -fsycl -O2 -o \"<bin>\" \"<src>\"",
+    "run_command": "\"<bin>\"",
+    "why_vs_install_dir": "oneAPI setvars.bat cannot locate the BuildTools editions on this machine ('Visual Studio was not found in a standard install location'); setting VS2022INSTALLDIR makes it configure the MSVC environment",
+    "runnable": true
+  },
+  "diagnosis": [
+    "DPC++ compiler present: C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe (selected from install_root (not on PATH)); version probe returncode=0",
+    "icpx is NOT on PATH; the compiler was found under an install root, so the XPU wheel's oneAPI *runtime* DLLs are not what makes this work -- the DPC++ front end is installed system-wide",
+    "MSVC linker available: {'toolset': '14.44.35207', 'host': 'Hostx64', 'link': 'C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\2022\\\\BuildTools\\\\VC\\\\Tools\\\\MSVC\\\\14.44.35207\\\\bin\\\\Hostx64\\\\x64\\\\link.exe'}",
+    "sycl-ls sees 4 device row(s): [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero, Intel(R) Arc(TM) A750 Graphics 12.55.8 [1.15.37858], [opencl:gpu][opencl:0] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) A750 Graphics OpenCL 3.0 NEO  [32.0.101.8826]",
+    "the XPU wheel ships the oneAPI runtime (Level-Zero) but not the DPC++ front end; runtime presence is therefore recorded separately from compiler presence"
+  ]
+}

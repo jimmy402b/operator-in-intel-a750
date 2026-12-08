@@ -1,0 +1,107 @@
+{
+  "experiment": "phase44",
+  "device": "Intel(R) Arc(TM) A750 Graphics",
+  "torch": "2.15.0+xpu",
+  "xpu_available": true,
+  "note": "every CPU substitution is listed here; the parity rows never silently used the CPU oracle in place of an XPU operator",
+  "harness_summary": {
+    "n_rows": 705,
+    "n_forward": 570,
+    "n_backward": 135,
+    "n_failed": 74,
+    "n_shape_mismatch": 0,
+    "n_non_finite": 0,
+    "worst_by_operator": {
+      "forward:local_coordinates": {
+        "max_abs": 9.049445665876288e-07,
+        "rel_l2": 9.996177378354286e-07,
+        "cosine": 0.9999999999995012,
+        "view": "256rays_100prims",
+        "pair": "cpu_f64->cpu_f32"
+      },
+      "forward:continuous_density": {
+        "max_abs": 7.036076323437328,
+        "rel_l2": 0.0022917346647117285,
+        "cosine": 0.9999973793169165,
+        "view": "256rays_100prims",
+        "pair": "cpu_f64->xpu_f32"
+      },
+      "forward:ray_parameters": {
+        "max_abs": 0.018972159393342736,
+        "rel_l2": 1.527089332425849e-06,
+        "cosine": 0.9999999999991297,
+        "view": "1024rays_500prims",
+        "pair": "cpu_f64->cpu_f32"
+      },
+      "forward:optical_depth": {
+        "max_abs": 5.6140790793968165e-06,
+        "rel_l2": 9.129926999798872e-07,
+        "cosine": 0.9999999999996021,
+        "view": "1024rays_500prims",
+        "pair": "cpu_f64->xpu_f32"
+      },
+      "forward:panel6_quadrature": {
+        "max_abs": 8.106841835237674,
+        "rel_l2": 0.0008805248884575341,
+        "cosine": 0.9999996125608925,
+        "view": "overlap_heavy",
+        "pair": "cpu_f64->cpu_f32"
+      },
+      "forward:alpha": {
+        "max_abs": 0.0009844364042659662,
+        "rel_l2": 0.00021365508997270448,
+        "cosine": 0.9999999771766354,
+        "view": "1024rays_500prims",
+        "pair": "cpu_f64->xpu_f32"
+      },
+      "forward:color": {
+        "max_abs": 0.0002587501843528406,
+        "rel_l2": 0.00011044577019044536,
+        "cosine": 0.9999999939451261,
+        "view": "256rays_100prims",
+        "pair": "cpu_f64->xpu_f32"
+      },
+      "forward:depth_moment": {
+        "max_abs": 6.439332556462674e-05,
+        "rel_l2": 4.283842970200904e-06,
+        "cosine": 0.9999999999908298,
+        "view": "1024rays_500prims",
+        "pair": "cpu_f64->cpu_f32"
+      },
+      "forward:normal": {
+        "max_abs": 0.00012045244510261455,
+        "rel_l2": 2.852757261509201e-05,
+        "cosine": 0.9999999995930888,
+        "view": "overlap_heavy",
+        "pair": "cpu_f64->cpu_f32"
+      },
+      "forward:loss": {
+        "max_abs": 2.384185791015625e-06,
+        "rel_l2": 8.62576379790655e-06,
+        "cosine": 1.0,
+        "view": "256rays_100prims",
+        "pair": "cpu_f32->xpu_f32"
+      },
+      "backward:backward_gradients": {
+        "max_abs": 0.014362812042236328,
+        "rel_l2": 0.3586733164754013,
+        "cosine": 0.9336355669821043,
+        "view": "overlap_heavy",
+        "pair": "cpu_f32->xpu_f32"
+      }
+    },
+    "metadata": {}
+  },
+  "n_fallbacks": 1,
+  "fallbacks": [
+    {
+      "when": "exp44:dtype_policy",
+      "requested": "xpu:float64",
+      "taken": "xpu:float32",
+      "reason": "Alchemist (Arc A750) reports has_fp64=0; float64 tensors on XPU raise 'Required aspect fp64 is not supported on the device'. The CPU float64 oracle is used for reference values instead.",
+      "ok": false
+    }
+  ],
+  "explicit_cpu_fallbacks": 1,
+  "written_at": "2026-12-08T21:52:16"
+}

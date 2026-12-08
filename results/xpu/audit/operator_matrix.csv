@@ -1,0 +1,40 @@
+operator,backend,dtype,supported,error,fallback,description
+sub,xpu,float32,True,,none,broadcast subtraction (ray origin - centre)
+mul,xpu,float32,True,,none,elementwise multiply
+pow,xpu,float32,True,,none,elementwise square
+sqrt,xpu,float32,True,,none,sqrt (beta = 1/sqrt(q2))
+rsqrt,xpu,float32,True,,none,reciprocal sqrt
+exp,xpu,float32,True,,none,exp (footprint / density)
+expm1,xpu,float32,True,,none,expm1 (alpha = -expm1(-tau))
+log,xpu,float32,True,,none,log (logarithmic parameterisations)
+erf,xpu,float32,True,,none,erf (analytic panel optical depth)
+clamp,xpu,float32,True,,none,clamp min/max (stability clamps)
+where,xpu,float32,True,,none,where (masked panel / validity terms)
+maximum,xpu,float32,True,,none,maximum (interval clipping)
+minimum,xpu,float32,True,,none,minimum (interval clipping)
+abs,xpu,float32,True,,none,abs (|b_n| cos angle)
+isfinite,xpu,float32,True,,none,isfinite (NaN/Inf accounting)
+isnan,xpu,float32,True,,none,isnan (NaN counting)
+sum,xpu,float32,True,,none,sum reduction over dim
+cumsum,xpu,float32,True,,none,cumsum over panels (transmittance prefix)
+cumprod,xpu,float32,True,,none,cumprod over sorted primitives (fast path T)
+mean,xpu,float32,True,,none,mean
+sort,xpu,float32,True,,none,sort along a dim (panel breakpoints)
+argsort,xpu,float32,True,,none,argsort (depth order in fast path)
+topk,xpu,float32,True,,none,topk (max_active primitive selection)
+gather,xpu,float32,True,,none,gather (sort/gather compositing)
+scatter,xpu,float32,True,,none,scatter (per-primitive weight accumulation)
+index_select,xpu,float32,True,,none,index_select
+cat,xpu,float32,True,,none,cat (chunk concatenation)
+stack,xpu,float32,True,,none,stack (panel breakpoints)
+repeat_interleave,xpu,float32,True,,none,repeat_interleave (ray/prim tiling)
+matmul,xpu,float32,True,,none,matmul (2-D)
+einsum,xpu,float32,True,,none,einsum (rn/rni->ri contractions)
+norm,xpu,float32,True,,none,linalg.norm (normal renormalisation)
+empty_like,xpu,float32,True,,none,empty_like
+zeros_like,xpu,float32,True,,none,zeros_like
+full_like,xpu,float32,True,,none,full_like (BIG sentinel)
+ones_like,xpu,float32,True,,none,ones_like
+detach,xpu,float32,True,,none,detach (no_grad paths)
+to_dtype,xpu,float32,True,,none,dtype conversion float32<->float64
+to_device,xpu,float32,True,,none,host->device copy (round trip)

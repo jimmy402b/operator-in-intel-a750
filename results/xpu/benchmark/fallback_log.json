@@ -1,0 +1,8 @@
+{
+  "phase": "49_xpu_benchmark",
+  "torch": "2.15.0+xpu",
+  "n_fallbacks": 0,
+  "fallbacks": [],
+  "explicit_cpu_fallbacks": 0,
+  "written_at": "2026-12-08T22:03:48"
+}

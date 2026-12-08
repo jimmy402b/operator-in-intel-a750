@@ -1,0 +1,1344 @@
+{
+  "experiment": "phase48_xpu_dtu_medium",
+  "mode_tag": "PHASE48_XPU_MEDIUM",
+  "generated": "2026-12-08T22:55:46",
+  "rule": "manual 4.4: an OOM halves ray_chunk, then the primitive count; every attempt (chunk before/after, peak memory, error) is recorded",
+  "records": [
+    {
+      "cell": "scan24_views12_seed0_ContinuousThickness_100it",
+      "cell_id": "scan24_views12_seed0_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 75.477979,
+              "peak_memory_mb": 4249.755,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4570.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4249.75537109375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 75.478784,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views12_seed0_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views12_seed0_FixedSurface_100it",
+      "cell_id": "scan24_views12_seed0_FixedSurface_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 74.486102,
+              "peak_memory_mb": 4048.437,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4390.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4048.43701171875,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 74.487032,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views12_seed0_FixedSurface_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views12_seed0_FixedVolume_100it",
+      "cell_id": "scan24_views12_seed0_FixedVolume_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 68.088763,
+              "peak_memory_mb": 4048.437,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4390.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4048.43701171875,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 68.089578,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views12_seed0_FixedVolume_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views12_seed1_ContinuousThickness_100it",
+      "cell_id": "scan24_views12_seed1_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 72.122696,
+              "peak_memory_mb": 4249.755,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4570.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4249.75537109375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 72.123616,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views12_seed1_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views6_seed0_ContinuousThickness_100it",
+      "cell_id": "scan24_views6_seed0_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 29.142931,
+              "peak_memory_mb": 2150.905,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2618.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2150.9052734375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 29.143775,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views6_seed0_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views6_seed0_FixedSurface_100it",
+      "cell_id": "scan24_views6_seed0_FixedSurface_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 29.911605,
+              "peak_memory_mb": 2050.771,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2526.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2050.77099609375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 29.912414,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views6_seed0_FixedSurface_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views6_seed0_FixedVolume_100it",
+      "cell_id": "scan24_views6_seed0_FixedVolume_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 30.821877,
+              "peak_memory_mb": 2050.771,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2526.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2050.77099609375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 30.822871,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views6_seed0_FixedVolume_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views6_seed1_ContinuousThickness_100it",
+      "cell_id": "scan24_views6_seed1_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 22.039864,
+              "peak_memory_mb": 2150.905,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2618.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2150.9052734375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 22.040667,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views6_seed1_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan24_views6_seed2_ContinuousThickness_100it",
+      "cell_id": "scan24_views6_seed2_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "24v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "24v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 22.186245,
+              "peak_memory_mb": 2150.905,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2618.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2150.9052734375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 22.187174,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan24_views6_seed2_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan55_views12_seed0_ContinuousThickness_100it",
+      "cell_id": "scan55_views12_seed0_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "55v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "55v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 77.873658,
+              "peak_memory_mb": 4249.755,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4570.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4249.75537109375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 77.874518,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan55_views12_seed0_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan55_views12_seed0_FixedSurface_100it",
+      "cell_id": "scan55_views12_seed0_FixedSurface_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "55v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "55v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 68.863005,
+              "peak_memory_mb": 4048.437,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4390.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4048.43701171875,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 68.863894,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan55_views12_seed0_FixedSurface_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan55_views12_seed0_FixedVolume_100it",
+      "cell_id": "scan55_views12_seed0_FixedVolume_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "55v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "55v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 69.200998,
+              "peak_memory_mb": 4048.437,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4390.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4048.43701171875,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 69.201819,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan55_views12_seed0_FixedVolume_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan55_views6_seed0_ContinuousThickness_100it",
+      "cell_id": "scan55_views6_seed0_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "55v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "55v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 27.984405,
+              "peak_memory_mb": 2150.905,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2618.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2150.9052734375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 27.985202,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan55_views6_seed0_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan55_views6_seed0_FixedSurface_100it",
+      "cell_id": "scan55_views6_seed0_FixedSurface_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "55v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "55v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 29.132834,
+              "peak_memory_mb": 2050.403,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2526.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2050.4033203125,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 29.133631,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan55_views6_seed0_FixedSurface_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan55_views6_seed0_FixedVolume_100it",
+      "cell_id": "scan55_views6_seed0_FixedVolume_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "55v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "55v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 29.408992,
+              "peak_memory_mb": 2050.771,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2526.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2050.77099609375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 29.410527,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan55_views6_seed0_FixedVolume_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views12_seed0_ContinuousThickness_100it",
+      "cell_id": "scan65_views12_seed0_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 90.206321,
+              "peak_memory_mb": 4249.755,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4570.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4249.75537109375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 90.20749,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views12_seed0_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views12_seed0_FixedSurface_100it",
+      "cell_id": "scan65_views12_seed0_FixedSurface_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 77.880376,
+              "peak_memory_mb": 4048.437,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4390.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4048.43701171875,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 77.881195,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views12_seed0_FixedSurface_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views12_seed0_FixedVolume_100it",
+      "cell_id": "scan65_views12_seed0_FixedVolume_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 66.797943,
+              "peak_memory_mb": 4048.437,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4390.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4048.43701171875,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 66.79875,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views12_seed0_FixedVolume_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views12_seed1_ContinuousThickness_100it",
+      "cell_id": "scan65_views12_seed1_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v12_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v12_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 71.536404,
+              "peak_memory_mb": 4249.755,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 4572.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 4249.75537109375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 71.53721,
+          "error": "",
+          "estimate": {
+            "rays": 5184,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 651776,
+            "forward_working_bytes": 2597971968,
+            "output_bytes": 104011776,
+            "backward_saved_bytes": 2597971968,
+            "total_bytes": 5300607488,
+            "total_mb": 5055.05322265625,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views12_seed1_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views6_seed0_ContinuousThickness_100it",
+      "cell_id": "scan65_views6_seed0_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 28.849895,
+              "peak_memory_mb": 2150.905,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2618.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2150.9052734375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 28.850783,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views6_seed0_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views6_seed0_FixedSurface_100it",
+      "cell_id": "scan65_views6_seed0_FixedSurface_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 30.426873,
+              "peak_memory_mb": 2050.771,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2526.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2050.77099609375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 30.427704,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views6_seed0_FixedSurface_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views6_seed0_FixedVolume_100it",
+      "cell_id": "scan65_views6_seed0_FixedVolume_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 29.130303,
+              "peak_memory_mb": 2050.771,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2526.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2050.77099609375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 29.131463,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views6_seed0_FixedVolume_100it",
+          "experiment": "phase47"
+        }
+      ]
+    },
+    {
+      "cell": "scan65_views6_seed1_ContinuousThickness_100it",
+      "cell_id": "scan65_views6_seed1_ContinuousThickness_100it",
+      "mode_tag": "PHASE48_XPU_MEDIUM",
+      "records": [
+        {
+          "label": "65v6_train",
+          "ok": true,
+          "attempts": [
+            {
+              "attempt": 1,
+              "label": "65v6_train",
+              "ray_chunk": 1024,
+              "primitive_chunk": 5000,
+              "batch_size": 1,
+              "ok": true,
+              "oom": false,
+              "error": "",
+              "elapsed_s": 22.23642,
+              "peak_memory_mb": 2150.905,
+              "peak_memory_source": "xpu_max_memory_allocated",
+              "allocated_mb": 0.56,
+              "reserved_mb": 2618.0
+            }
+          ],
+          "final_config": {
+            "ray_chunk": 1024,
+            "primitive_chunk": 5000,
+            "batch_size": 1
+          },
+          "peak_memory_mb": 2150.9052734375,
+          "peak_memory_source": "xpu_max_memory_allocated",
+          "elapsed_s": 22.237372,
+          "error": "",
+          "estimate": {
+            "rays": 2592,
+            "prims": 5000,
+            "gl_nodes": 6,
+            "mode": "exact",
+            "panels": 2,
+            "active": 8,
+            "batch_size": 1,
+            "dtype_bytes": 4,
+            "include_backward": true,
+            "inputs_bytes": 485888,
+            "forward_working_bytes": 1298985984,
+            "output_bytes": 52005888,
+            "backward_saved_bytes": 1298985984,
+            "total_bytes": 2650463744,
+            "total_mb": 2527.67919921875,
+            "formula": "inputs + rays*(RN_WORDS*prims + panels*nodes*active*PANEL_WORDS) + outputs + BACKWARD_FACTOR*forward_working (when include_backward)",
+            "note": "planning estimate; the measured peak is the allocator's own number"
+          },
+          "cell_id": "scan65_views6_seed1_ContinuousThickness_100it",
+          "experiment": "phase47"
+        }
+      ]
+    }
+  ],
+  "n_attempts": 23,
+  "crashed_cells": []
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Lead chunk-sweep probe: panel-6 fast fwd+bwd cost vs ray_chunk at DTU-like scale",
+  "why": "Independent measurement used to choose the XPU ray_chunk for Phase 47/48 and to justify the launch-overhead statement in the porting report. Not an experiment module; synthetic scene, one timed call after 2 warm-ups, torch.xpu.synchronize() before and after.",
+  "when": "2026-12-08 21:37-21:45 local",
+  "environment": {
+    "torch": "2.15.0+xpu",
+    "device": "Intel(R) Arc(TM) A750 Graphics",
+    "driver": "1.15.37858"
+  },
+  "scene": {
+    "primitives": 2000,
+    "rays": 10368,
+    "mode": "fast",
+    "gl_nodes": 6,
+    "max_active": 8,
+    "k_sigma_panel": 6.0,
+    "k_sigma_support": 6.0,
+    "geometry": "random surfel/volume primitives in a 0.7x0.7 slab, parallel rays z=1.0 -> -z, near/far 0.5/2.0"
+  },
+  "command": "python -u _chunk1.py <device> <dtype> <ray_chunk> 2000 10368  (script preserved as lead_chunk_sweep.py)",
+  "rows": [
+    {
+      "backend": "xpu",
+      "dtype": "float32",
+      "ray_chunk": 64,
+      "seconds": 12.996,
+      "peak_mb": null,
+      "note": "first probe process; peak not read"
+    },
+    {
+      "backend": "xpu",
+      "dtype": "float32",
+      "ray_chunk": 1024,
+      "seconds": 4.489,
+      "peak_mb": 4812
+    },
+    {
+      "backend": "xpu",
+      "dtype": "float32",
+      "ray_chunk": 2048,
+      "seconds": 3.427,
+      "peak_mb": 4942
+    },
+    {
+      "backend": "xpu",
+      "dtype": "float32",
+      "ray_chunk": 4096,
+      "seconds": 3.74,
+      "peak_mb": 4986
+    },
+    {
+      "backend": "cpu",
+      "dtype": "float32",
+      "ray_chunk": 256,
+      "seconds": 25.888,
+      "peak_mb": 0
+    },
+    {
+      "backend": "cpu",
+      "dtype": "float32",
+      "ray_chunk": 512,
+      "seconds": 13.504,
+      "peak_mb": 0
+    }
+  ],
+  "parity_signal": {
+    "value": "loss = 1.520621 on cpu/float32/chunk512 and on xpu/float32 at chunk 1024, 2048 and 4096 (identical to 6 decimals)"
+  },
+  "caveats": [
+    "single timed call after two warm-ups; shared host, so treat as indicative",
+    "peak memory is torch.xpu.max_memory_allocated() for XPU and not reported for CPU",
+    "A750 numbers are not V100/CUDA estimates"
+  ]
+}

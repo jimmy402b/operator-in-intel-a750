@@ -1,0 +1,9 @@
+{
+  "experiment": "phase45",
+  "requested_device": "xpu",
+  "note": "The Arc A750 may be shared with other jobs, so the per-call seconds are perturbed wall-clock numbers with explicit torch.xpu.synchronize() before/after and a warm-up; they record that the work ran on the device and are NOT performance results. No V100/CUDA performance is claimed or extrapolated.",
+  "n_fallbacks": 0,
+  "fallbacks": [],
+  "explicit_cpu_fallbacks": 0,
+  "written_at": "2026-12-08T22:17:48"
+}

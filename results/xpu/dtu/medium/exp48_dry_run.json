@@ -1,0 +1,126 @@
+{
+  "experiment": "phase48",
+  "mode_tag": "PHASE48_XPU_MEDIUM",
+  "cells": 54,
+  "grid": {
+    "scans": [
+      24,
+      55,
+      65
+    ],
+    "view_counts": [
+      6,
+      12
+    ],
+    "methods": [
+      "ContinuousThickness",
+      "FixedSurface",
+      "FixedVolume"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "iterations": 100
+  },
+  "primitives": 5000,
+  "train_pixel_stride": 2,
+  "device": "xpu",
+  "dtype": "float32",
+  "ray_chunk": 1024,
+  "cell_ids": [
+    "scan24_views6_seed0_ContinuousThickness_100it",
+    "scan55_views6_seed0_ContinuousThickness_100it",
+    "scan65_views6_seed0_ContinuousThickness_100it",
+    "scan24_views6_seed0_FixedSurface_100it",
+    "scan55_views6_seed0_FixedSurface_100it",
+    "scan65_views6_seed0_FixedSurface_100it",
+    "scan24_views6_seed0_FixedVolume_100it",
+    "scan55_views6_seed0_FixedVolume_100it",
+    "scan65_views6_seed0_FixedVolume_100it",
+    "scan24_views12_seed0_ContinuousThickness_100it",
+    "scan55_views12_seed0_ContinuousThickness_100it",
+    "scan65_views12_seed0_ContinuousThickness_100it",
+    "scan24_views12_seed0_FixedSurface_100it",
+    "scan55_views12_seed0_FixedSurface_100it",
+    "scan65_views12_seed0_FixedSurface_100it",
+    "scan24_views12_seed0_FixedVolume_100it",
+    "scan55_views12_seed0_FixedVolume_100it",
+    "scan65_views12_seed0_FixedVolume_100it",
+    "scan24_views6_seed1_ContinuousThickness_100it",
+    "scan55_views6_seed1_ContinuousThickness_100it",
+    "scan65_views6_seed1_ContinuousThickness_100it",
+    "scan24_views6_seed1_FixedSurface_100it",
+    "scan55_views6_seed1_FixedSurface_100it",
+    "scan65_views6_seed1_FixedSurface_100it",
+    "scan24_views6_seed1_FixedVolume_100it",
+    "scan55_views6_seed1_FixedVolume_100it",
+    "scan65_views6_seed1_FixedVolume_100it",
+    "scan24_views12_seed1_ContinuousThickness_100it",
+    "scan55_views12_seed1_ContinuousThickness_100it",
+    "scan65_views12_seed1_ContinuousThickness_100it",
+    "scan24_views12_seed1_FixedSurface_100it",
+    "scan55_views12_seed1_FixedSurface_100it",
+    "scan65_views12_seed1_FixedSurface_100it",
+    "scan24_views12_seed1_FixedVolume_100it",
+    "scan55_views12_seed1_FixedVolume_100it",
+    "scan65_views12_seed1_FixedVolume_100it",
+    "scan24_views6_seed2_ContinuousThickness_100it",
+    "scan55_views6_seed2_ContinuousThickness_100it",
+    "scan65_views6_seed2_ContinuousThickness_100it",
+    "scan24_views6_seed2_FixedSurface_100it",
+    "scan55_views6_seed2_FixedSurface_100it",
+    "scan65_views6_seed2_FixedSurface_100it",
+    "scan24_views6_seed2_FixedVolume_100it",
+    "scan55_views6_seed2_FixedVolume_100it",
+    "scan65_views6_seed2_FixedVolume_100it",
+    "scan24_views12_seed2_ContinuousThickness_100it",
+    "scan55_views12_seed2_ContinuousThickness_100it",
+    "scan65_views12_seed2_ContinuousThickness_100it",
+    "scan24_views12_seed2_FixedSurface_100it",
+    "scan55_views12_seed2_FixedSurface_100it",
+    "scan65_views12_seed2_FixedSurface_100it",
+    "scan24_views12_seed2_FixedVolume_100it",
+    "scan55_views12_seed2_FixedVolume_100it",
+    "scan65_views12_seed2_FixedVolume_100it"
+  ],
+  "cost_model": {
+    "form": "per_cell = iterations * measured_s_per_iter(views) + fixed overhead + eval",
+    "measured_seconds_per_iteration": {
+      "6views": 0.6,
+      "12views": 1.2
+    },
+    "a_seconds_per_ray": 0.0,
+    "b_seconds_per_ray_primitive": 0.0,
+    "per_cell_overhead_seconds": 45.0,
+    "eval_seconds_per_cell": 25.0,
+    "primitives": 5000,
+    "train_pixel_stride": 2,
+    "rows": [
+      {
+        "views": 6,
+        "rays_per_iteration": 2592,
+        "seconds_per_iteration": 0.6,
+        "per_cell_seconds": 130.0,
+        "cells": 27,
+        "hours": 0.975
+      },
+      {
+        "views": 12,
+        "rays_per_iteration": 5184,
+        "seconds_per_iteration": 1.2,
+        "per_cell_seconds": 190.0,
+        "cells": 27,
+        "hours": 1.425
+      }
+    ],
+    "total_cells": 54,
+    "projected_hours": 2.4,
+    "note": "projection only; the GPU is shared with the other agents of this round, so measured per-cell wall-clock can exceed the projection"
+  },
+  "device_status": {
+    "xpu_available": true,
+    "reason": ""
+  }
+}

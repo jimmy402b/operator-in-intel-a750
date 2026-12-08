@@ -1,0 +1,18 @@
+[22:00:44] phase47: config=configs/exp47.yaml mode=PHASE47_QUICK_REDUCED device=xpu/float32 ray_chunk=1024
+[22:00:44] phase47: xpu available=True device=Intel(R) Arc(TM) A750 Graphics driver=1.15.37858 total_memory=7.75 GiB has_fp64=False
+[22:00:44] phase47: 2 cell(s): ['scan24_views3_seed0_ContinuousThickness_5it', 'scan24_views6_seed0_ContinuousThickness_5it']
+[22:00:44] phase47: init cloud results/dtu/initialization/scan24_views3_seed0.npz (1002 points, plumbing_standin=False)
+[22:00:45] phase47: scan24 views3 seed0 split=3views_seed0 train=[5, 20, 38] validation=[14, 43] test=[17, 19, 22, 28, 33, 46, 47, 48]
+[22:00:45] phase47: scan24 frame=607.8 mm prims=1000 rays=5184 (stride 1) rule='seeded uniform subsample 1002 -> 1000 (no GT, fixed seed)'
+[22:00:46] phase47: GT cloud results/dtu/cache/scan24/gt_cloud/stl024_total.ply 5169152 pts (z-buffer support 940563 pts inside ObsMask), obs mask (386, 492, 399) (1.2s) [evaluation only]
+[22:00:46] phase47: scan24_views3_seed0_ContinuousThickness_5it prims=1000 rays=5184 iters=5 device=xpu/float32 chunk=1024
+[22:01:09] [memory] 24v3_train attempt 1 OK (ray_chunk=1024, primitive_chunk=1000, batch=1, peak=1080.4 MB [xpu_max_memory_allocated])
+[22:01:38] phase47: chamfer(unmasked) mean=32.240 mm median=17.142 mm F@5=0.114 [3.5s]
+[22:01:38] phase47: scan24_views3_seed0_ContinuousThickness_5it done: train=15.5s (3.107 s/it) loss 0.3749->0.2500 psnr test masked=9.89 unmasked=8.90 chamfer=32.24mm peak=1080.4MB diverged=False nan=0 pts=4999
+[22:01:38] phase47: init cloud results/dtu/initialization/scan24_views6_seed0.npz (1127 points, plumbing_standin=False)
+[22:01:39] phase47: scan24 views6 seed0 split=6views_seed0 train=[5, 15, 29, 30, 36, 38] validation=[14, 43] test=[17, 19, 22, 28, 33, 46, 47, 48]
+[22:01:39] phase47: scan24 frame=503.5 mm prims=1000 rays=10368 (stride 1) rule='seeded uniform subsample 1127 -> 1000 (no GT, fixed seed)'
+[22:01:39] phase47: scan24_views6_seed0_ContinuousThickness_5it prims=1000 rays=10368 iters=5 device=xpu/float32 chunk=1024
+[22:01:57] [memory] 24v6_train attempt 1 OK (ray_chunk=1024, primitive_chunk=1000, batch=1, peak=2110.6 MB [xpu_max_memory_allocated])
+[22:02:21] phase47: chamfer(unmasked) mean=29.247 mm median=17.688 mm F@5=0.142 [1.8s]
+[22:02:21] phase47: scan24_views6_seed0_ContinuousThickness_5it done: train=17.3s (3.468 s/it) loss 0.3113->0.2297 psnr test masked=12.45 unmasked=10.07 chamfer=29.25mm peak=2110.6MB diverged=False nan=0 pts=4995

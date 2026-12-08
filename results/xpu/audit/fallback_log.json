@@ -1,0 +1,8 @@
+{
+  "experiment": "phase43",
+  "requested_device": "xpu",
+  "n_fallbacks": 0,
+  "fallbacks": [],
+  "explicit_cpu_fallbacks": 0,
+  "written_at": "2026-12-08T21:34:20"
+}

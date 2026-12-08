@@ -1,0 +1,16 @@
+# exact command
+@echo off
+set "VS2022INSTALLDIR=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools"
+call "C:\Program Files (x86)\Intel\oneAPI\setvars.bat" > nul 2>&1
+"C:\Users\JimmyLin\Documents\JimmyLin_Workspace_2026\eggs_cpu_proto\results\xpu\sycl\bin\panel6_quadrature.exe"
+exit /b %ERRORLEVEL%
+
+# stdout
+device=Intel(R) Arc(TM) A750 Graphics
+backend=Intel(R) oneAPI Unified Runtime over Level-Zero
+RESULT_JSON:{"color":[[0.253986031,0.112882696,0.0423310101],[0.0918492302,0.0408218764,0.015308206],[0.071417667,0.0317411907,0.0119029451],[0.0250496212,0.011133166,0.00417493703]],"transmittance":[0.717793882,0.897945523,0.920647264,0.972167253],"mu_t":[3,3,3,3.14202762],"beta":[0.0500000007,0.0500000007,0.0500000007,0.0523963459],"amplitude":[2.64556789,0.858890235,0.65967828,0.214922309],"dtau_total":[0.331572771,0.107645929,0.0826784074,0.0282275006]}
+
+# stderr
+
+# returncode
+0

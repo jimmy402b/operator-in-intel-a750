@@ -1,0 +1,885 @@
+{
+  "experiment": "phase50",
+  "phase": 50,
+  "generated_at": "2026-12-08T21:53:04",
+  "config_path": "configs\\exp50.yaml",
+  "command": "python -m experiments.exp50_sycl_candidate --config configs/exp50.yaml",
+  "torch_version": "2.15.0+xpu",
+  "xpu_available": true,
+  "xpu_unavailable_reason": "",
+  "device_count": 1,
+  "device_name": "Intel(R) Arc(TM) A750 Graphics",
+  "device_index": 0,
+  "driver_version": "1.15.37858",
+  "total_memory_bytes": 8321540096,
+  "has_fp64": false,
+  "python_version": "3.12.13",
+  "python_executable": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\.venv\\Scripts\\python.exe",
+  "dtype": "float32",
+  "oneapi_environment": {
+    "compiler_available": true,
+    "compiler_path": "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe",
+    "compiler_version": "Intel(R) oneAPI DPC++/C++ Compiler 2025.3.3 (2025.3.3.20260319)\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\compiler\nConfiguration file: C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\compiler\\..\\icpx.cfg",
+    "selected_from": "install_root (not on PATH)",
+    "found_in_path_lookup": {
+      "icpx": null,
+      "icx": null,
+      "dpcpp": null,
+      "sycl-ls": null,
+      "setvars.bat": null
+    },
+    "oneapi_root_env": null,
+    "sycl_ls_output": "[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero, Intel(R) Arc(TM) A750 Graphics 12.55.8 [1.15.37858]\n[opencl:gpu][opencl:0] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) A750 Graphics OpenCL 3.0 NEO  [32.0.101.8826]\n[opencl:cpu][opencl:1] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.0 (Build 0) [2026.21.3.0.31_160000]\n[opencl:cpu][opencl:2] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.0 (Build 0) [2026.20.3.0.19_160000.xmain-hotfix]",
+    "setvars_bat": "C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat",
+    "vs_install_dir_for_setvars": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+    "compile_recipe": "\"C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe\" -fsycl -O2 -o \"<bin>\" \"<src>\"",
+    "run_recipe": "\"<bin>\"",
+    "setup_command": "call \"C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat\" > nul 2>&1",
+    "why_vs_install_dir": "oneAPI setvars.bat cannot locate the BuildTools editions on this machine ('Visual Studio was not found in a standard install location'); setting VS2022INSTALLDIR makes it configure the MSVC environment",
+    "interpretation": "oneAPI DPC++/C++ is installed off-PATH with a working sycl-ls (A750 visible via Level-Zero); the XPU wheel alone only provides the runtime, so PATH-only probes under-report the toolchain. Running icpx requires VS2022INSTALLDIR + setvars.bat because the MSVC environment is a BuildTools edition."
+  },
+  "gate": {
+    "decision": "run",
+    "raw_decision": "run",
+    "forced": false,
+    "metric": "panel6_fwd_bwd_share_of_training_step",
+    "formula": "share = panel6_ms(forward + backward) / full_training_step_ms",
+    "benchmark_summary_path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\benchmark\\benchmark_summary.json",
+    "benchmark_summary_present": true,
+    "threshold_min_panel6_share": 0.15,
+    "share": 0.8884228875430943,
+    "numbers_used": {
+      "panel6_ms": 286.101,
+      "panel6_rows": [
+        {
+          "name": "renderer_fwd_bwd",
+          "ms": 286.101,
+          "key_path": "cells[..].stages.renderer_fwd_bwd.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        }
+      ],
+      "panel6_source": "panel-6 forward+backward stage(s)",
+      "panel6_forward_only_ms": 164.860438,
+      "panel6_forward_only_rows": [
+        {
+          "name": "renderer_forward",
+          "ms": 164.860438,
+          "key_path": "cells[..].stages.renderer_forward.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        }
+      ],
+      "full_training_step_ms": 322.032451,
+      "full_step_rows": [
+        {
+          "name": "density_eval",
+          "ms": 26.227088,
+          "key_path": "cells[..].stages.density_eval.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        },
+        {
+          "name": "renderer_fwd_bwd",
+          "ms": 286.101,
+          "key_path": "cells[..].stages.renderer_fwd_bwd.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        },
+        {
+          "name": "optimizer_step",
+          "ms": 2.890238,
+          "key_path": "cells[..].stages.optimizer_step.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        },
+        {
+          "name": "host_to_device",
+          "ms": 6.814125,
+          "key_path": "cells[..].stages.host_to_device.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        }
+      ],
+      "full_step_denominator_kind": "derived_sum_of_measured_stages",
+      "full_step_is_measured": false,
+      "derived_full_step_rows": [
+        {
+          "name": "density_eval",
+          "ms": 26.227088,
+          "key_path": "cells[..].stages.density_eval.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        },
+        {
+          "name": "renderer_fwd_bwd",
+          "ms": 286.101,
+          "key_path": "cells[..].stages.renderer_fwd_bwd.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        },
+        {
+          "name": "optimizer_step",
+          "ms": 2.890238,
+          "key_path": "cells[..].stages.optimizer_step.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        },
+        {
+          "name": "host_to_device",
+          "ms": 6.814125,
+          "key_path": "cells[..].stages.host_to_device.mean_ms",
+          "status": "ok",
+          "source": "cell"
+        }
+      ],
+      "share": 0.8884228875430943,
+      "stage_names_seen": [
+        "density_eval",
+        "renderer_forward",
+        "renderer_fwd_bwd",
+        "optimizer_step",
+        "host_to_device",
+        "sync_overhead"
+      ],
+      "stage_status_seen": {
+        "density_eval": "ok",
+        "renderer_forward": "ok",
+        "renderer_fwd_bwd": "ok",
+        "optimizer_step": "ok",
+        "host_to_device": "ok",
+        "sync_overhead": "ok"
+      },
+      "stage_ms_seen": {
+        "density_eval": 26.227088,
+        "renderer_forward": 164.860438,
+        "renderer_fwd_bwd": 286.101,
+        "optimizer_step": 2.890238,
+        "host_to_device": 6.814125,
+        "sync_overhead": 0.003004
+      },
+      "share_source": "share = panel6_ms(forward + backward) / full_training_step_ms"
+    },
+    "rows": [
+      {
+        "name": "density_eval",
+        "ms": 26.227088,
+        "key_path": "cells[..].stages.density_eval.mean_ms",
+        "status": "ok",
+        "source": "cell"
+      },
+      {
+        "name": "renderer_forward",
+        "ms": 164.860438,
+        "key_path": "cells[..].stages.renderer_forward.mean_ms",
+        "status": "ok",
+        "source": "cell"
+      },
+      {
+        "name": "renderer_fwd_bwd",
+        "ms": 286.101,
+        "key_path": "cells[..].stages.renderer_fwd_bwd.mean_ms",
+        "status": "ok",
+        "source": "cell"
+      },
+      {
+        "name": "optimizer_step",
+        "ms": 2.890238,
+        "key_path": "cells[..].stages.optimizer_step.mean_ms",
+        "status": "ok",
+        "source": "cell"
+      },
+      {
+        "name": "host_to_device",
+        "ms": 6.814125,
+        "key_path": "cells[..].stages.host_to_device.mean_ms",
+        "status": "ok",
+        "source": "cell"
+      },
+      {
+        "name": "sync_overhead",
+        "ms": 0.003004,
+        "key_path": "cells[..].stages.sync_overhead.mean_ms",
+        "status": "ok",
+        "source": "cell"
+      }
+    ],
+    "reason": "panel6_ms=286.1010 ms (panel-6 forward+backward stage(s)); full_training_step_ms=322.0325 ms (derived, not a measured step: sum of measured stages density_eval, renderer_fwd_bwd, optimizer_step, host_to_device); share=0.8884 vs threshold 0.1500",
+    "benchmark_top_level_keys": [
+      "phase",
+      "run",
+      "environment",
+      "concurrency_note",
+      "torch_compile",
+      "config",
+      "sizes",
+      "stages",
+      "optional_dtypes",
+      "dtypes",
+      "usable_memory_ratio",
+      "memory_estimate_model",
+      "measurements",
+      "cells",
+      "attempt_rows",
+      "n_attempt_rows",
+      "n_oom_events",
+      "failures",
+      "fallbacks",
+      "concurrency",
+      "no_v100_claims"
+    ],
+    "benchmark_source": "cells",
+    "available_cells": [
+      {
+        "case": "tiny|cpu|float32",
+        "size": "tiny",
+        "backend": "cpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 1,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 5.519645
+      },
+      {
+        "case": "tiny|cpu|float64",
+        "size": "tiny",
+        "backend": "cpu",
+        "dtype": "float64",
+        "optional": false,
+        "n_rays": 1,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 5.10294
+      },
+      {
+        "case": "small|cpu|float32",
+        "size": "small",
+        "backend": "cpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 256,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 73.358975
+      },
+      {
+        "case": "small|cpu|float64",
+        "size": "small",
+        "backend": "cpu",
+        "dtype": "float64",
+        "optional": false,
+        "n_rays": 256,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 37.71425
+      },
+      {
+        "case": "medium|cpu|float32",
+        "size": "medium",
+        "backend": "cpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 1024,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 170.601462
+      },
+      {
+        "case": "medium|cpu|float64",
+        "size": "medium",
+        "backend": "cpu",
+        "dtype": "float64",
+        "optional": false,
+        "n_rays": 1024,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 241.521512
+      },
+      {
+        "case": "dtu_like|cpu|float32",
+        "size": "dtu_like",
+        "backend": "cpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 10368,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 6447.39114
+      },
+      {
+        "case": "dtu_like|cpu|float64",
+        "size": "dtu_like",
+        "backend": "cpu",
+        "dtype": "float64",
+        "optional": false,
+        "n_rays": 10368,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 13060.06182
+      },
+      {
+        "case": "tiny|xpu|float32",
+        "size": "tiny",
+        "backend": "xpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 1,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 68.765305
+      },
+      {
+        "case": "tiny|xpu|bfloat16",
+        "size": "tiny",
+        "backend": "xpu",
+        "dtype": "bfloat16",
+        "optional": true,
+        "n_rays": 1,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 37.48072
+      },
+      {
+        "case": "tiny|xpu|float16",
+        "size": "tiny",
+        "backend": "xpu",
+        "dtype": "float16",
+        "optional": true,
+        "n_rays": 1,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 53.63082
+      },
+      {
+        "case": "small|xpu|float32",
+        "size": "small",
+        "backend": "xpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 256,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 94.325375
+      },
+      {
+        "case": "small|xpu|bfloat16",
+        "size": "small",
+        "backend": "xpu",
+        "dtype": "bfloat16",
+        "optional": true,
+        "n_rays": 256,
+        "renderer_fwd_bwd_status": "failed_nonfinite",
+        "renderer_fwd_bwd_ms": 81.656883
+      },
+      {
+        "case": "small|xpu|float16",
+        "size": "small",
+        "backend": "xpu",
+        "dtype": "float16",
+        "optional": true,
+        "n_rays": 256,
+        "renderer_fwd_bwd_status": "failed_nonfinite",
+        "renderer_fwd_bwd_ms": 112.801558
+      },
+      {
+        "case": "medium|xpu|float32",
+        "size": "medium",
+        "backend": "xpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 1024,
+        "renderer_fwd_bwd_status": "ok",
+        "renderer_fwd_bwd_ms": 286.101
+      },
+      {
+        "case": "dtu_like|xpu|float32",
+        "size": "dtu_like",
+        "backend": "xpu",
+        "dtype": "float32",
+        "optional": false,
+        "n_rays": 10368,
+        "renderer_fwd_bwd_status": "skipped_insufficient_memory",
+        "renderer_fwd_bwd_ms": null
+      }
+    ],
+    "cell_selection": "largest xpu/float32 cell with a measured panel-6 forward+backward stage (renderer_fwd_bwd): 'medium|xpu|float32' (n_rays=1024)",
+    "parse_notes": [],
+    "phase44_49_artifacts": "all_present"
+  },
+  "prerequisites": {
+    "required": [
+      "results/xpu/parity/parity_report.md",
+      "results/xpu/parity/op_forward.csv",
+      "results/xpu/parity/op_backward.csv",
+      "results/xpu/smoke/xpu_training_smoke.json",
+      "results/xpu/benchmark/benchmark_summary.json"
+    ],
+    "found": [
+      "results/xpu/parity/parity_report.md",
+      "results/xpu/parity/op_forward.csv",
+      "results/xpu/parity/op_backward.csv",
+      "results/xpu/smoke/xpu_training_smoke.json",
+      "results/xpu/benchmark/benchmark_summary.json"
+    ],
+    "missing": [],
+    "met": true,
+    "require_parity_artifacts": true,
+    "gate_decision": "run"
+  },
+  "prerequisites_phase44_49": {
+    "required": [
+      "results/xpu/parity/parity_report.md",
+      "results/xpu/parity/op_forward.csv",
+      "results/xpu/parity/op_backward.csv",
+      "results/xpu/smoke/xpu_training_smoke.json",
+      "results/xpu/benchmark/benchmark_summary.json"
+    ],
+    "found": [
+      "results/xpu/parity/parity_report.md",
+      "results/xpu/parity/op_forward.csv",
+      "results/xpu/parity/op_backward.csv",
+      "results/xpu/smoke/xpu_training_smoke.json",
+      "results/xpu/benchmark/benchmark_summary.json"
+    ],
+    "missing": [],
+    "met": true,
+    "note": "the manual (section 1.2) also requires exp44-49 to have passed; this block does not change gate_decision, it gates the overall status instead"
+  },
+  "candidates": [
+    {
+      "priority": 1,
+      "operator": "panel6_quadrature",
+      "label": "panel-6 quadrature",
+      "source": "src/eggs_proto/continuous_renderer.py::_render_exact",
+      "why": "8-node Gauss-Legendre colour/depth quadrature per sigma-panel; the largest per-ray scalar loop in the exact path",
+      "needs_backward": true,
+      "checked_here": true
+    },
+    {
+      "priority": 2,
+      "operator": "density_evaluation",
+      "label": "density evaluation",
+      "source": "src/eggs_proto/continuous_renderer.py::_ray_parameters",
+      "why": "per-(ray, primitive) Gaussian local-coordinate density / optical-depth terms (einsum-heavy, reduction over primitives)",
+      "needs_backward": true,
+      "checked_here": false
+    },
+    {
+      "priority": 3,
+      "operator": "ray_wise_accumulation",
+      "label": "ray-wise accumulation",
+      "source": "src/eggs_proto/continuous_renderer.py::_render_fast / _render_exact",
+      "why": "front-to-back transmittance / colour / depth-moment accumulation along the sorted primitive list",
+      "needs_backward": true,
+      "checked_here": false
+    },
+    {
+      "priority": 4,
+      "operator": "sorting_gather",
+      "label": "sorting or gather",
+      "source": "torch.sort/argsort/topk/gather on XPU",
+      "why": "depth ordering and breakpoint sorting; only worth a custom kernel if the profiler shows sort/gather dominating",
+      "needs_backward": true,
+      "checked_here": false
+    }
+  ],
+  "kernel_check": {
+    "attempted": true,
+    "status": "passed",
+    "ran_without_profiler_gate": true,
+    "is_performance_port": false,
+    "notes": [
+      "kernel-equivalent check only: one fixed 4-ray/1-primitive input, single direction, no backward kernel",
+      "this is NOT a speedup measurement and NOT a CUDA implementation"
+    ],
+    "reference": {
+      "cpu_oracle": {
+        "dtype": "float64",
+        "device": "cpu",
+        "render_config": {
+          "k_sigma_support": 6.0,
+          "k_sigma_panel": 6.0,
+          "gl_nodes": 8,
+          "max_active": 1,
+          "cull_footprint": 1e-09,
+          "ray_chunk": 4,
+          "dtype": "float64",
+          "device": "cpu",
+          "mode": "exact",
+          "panel_scheme": "fixed_sigma",
+          "tail_correction": "none",
+          "surface_safe": false,
+          "h_safe": 2e-05,
+          "depth_mode": "emission"
+        },
+        "color": [
+          [
+            0.2539867297236639,
+            0.11288299098829505,
+            0.04233112162061063
+          ],
+          [
+            0.09184947419866556,
+            0.040821988532740244,
+            0.015308245699777593
+          ],
+          [
+            0.07141785933189021,
+            0.03174127081417344,
+            0.011902976555315038
+          ],
+          [
+            0.025049652946684084,
+            0.011133179087415146,
+            0.00417494215778068
+          ]
+        ],
+        "transmittance": [
+          0.717793900276735,
+          0.8979454783865658,
+          0.9206471709299219,
+          0.9721671735701999
+        ],
+        "n_quadrature": [
+          32.0,
+          32.0,
+          32.0,
+          32.0
+        ]
+      },
+      "xpu_float32": {
+        "dtype": "float32",
+        "device": "xpu",
+        "render_config": {
+          "k_sigma_support": 6.0,
+          "k_sigma_panel": 6.0,
+          "gl_nodes": 8,
+          "max_active": 1,
+          "cull_footprint": 1e-09,
+          "ray_chunk": 4,
+          "dtype": "float32",
+          "device": "xpu",
+          "mode": "exact",
+          "panel_scheme": "fixed_sigma",
+          "tail_correction": "none",
+          "surface_safe": false,
+          "h_safe": 2e-05,
+          "depth_mode": "emission"
+        },
+        "color": [
+          [
+            0.25398603081703186,
+            0.11288268864154816,
+            0.04233100637793541
+          ],
+          [
+            0.09184922277927399,
+            0.04082188382744789,
+            0.015308205969631672
+          ],
+          [
+            0.0714176669716835,
+            0.0317411869764328,
+            0.0119029451161623
+          ],
+          [
+            0.025049623101949692,
+            0.011133166030049324,
+            0.00417493749409914
+          ]
+        ],
+        "transmittance": [
+          0.717793881893158,
+          0.8979455232620239,
+          0.9206472635269165,
+          0.9721671938896179
+        ],
+        "n_quadrature": [
+          32.0,
+          32.0,
+          32.0,
+          32.0
+        ]
+      }
+    },
+    "source": {
+      "path": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\src\\panel6_quadrature.cpp",
+      "sha256": "7d24fcbc5f78e9710c49d22290cff38473a75ff054bd4bd5d7d56d4ab4a1376c",
+      "lines": 306
+    },
+    "environment_dump": {
+      "script": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\logs\\environment_dump.bat",
+      "returncode": 0,
+      "variables": {
+        "INCLUDE": "C:\\Program Files (x86)\\Intel\\oneAPI\\tbb\\latest\\env\\..\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\ocloc\\latest\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\mpi\\latest\\env\\\\..\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\mkl\\latest\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\ippcp\\latest\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\ipp\\latest\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\dpcpp-ct\\latest\\env\\..\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\dnnl\\latest\\env\\..\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\dev-utilities\\latest\\include;C:\\Program Files (x86)\\Intel\\oneAPI\\dal\\latest\\include\\dal;C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\include;C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\include;C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\VS\\include;C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\ucrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\um;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\shared;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\winrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\cppwinrt;C:\\Program Files (x86)\\Intel\\oneAPI\\umf\\latest\\include",
+        "LIB": "C:\\Program Files (x86)\\Intel\\oneAPI\\tbb\\latest\\env\\..\\lib\\\\;C:\\Program Files (x86)\\Intel\\oneAPI\\mpi\\latest\\env\\\\..\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\mkl\\latest\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\ippcp\\latest\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\ipp\\latest\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\dnnl\\latest\\env\\..\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\dal\\latest\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\lib\\clang\\21\\lib\\windows;C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\opt\\compiler\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\lib;C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\lib\\10.0.26100.0\\ucrt\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\\\lib\\10.0.26100.0\\\\um\\x64;C:\\Program Files (x86)\\Intel\\oneAPI\\umf\\latest\\lib;C:\\Program Files (x86)\\Intel\\oneAPI\\tcm\\latest\\lib",
+        "LIBPATH": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x86\\store\\references;C:\\Program Files (x86)\\Windows Kits\\10\\UnionMetadata\\10.0.26100.0;C:\\Program Files (x86)\\Windows Kits\\10\\References\\10.0.26100.0;C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319"
+      },
+      "stderr": ""
+    },
+    "compile": {
+      "script": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\logs\\compile.bat",
+      "script_text": "@echo off\nset \"VS2022INSTALLDIR=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\"\ncall \"C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat\" > nul 2>&1\nicpx -fsycl -O2 -o \"C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\bin\\panel6_quadrature.exe\" \"C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\src\\panel6_quadrature.cpp\"\nexit /b %ERRORLEVEL%\n",
+      "command": "cmd.exe /c \"C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\logs\\compile.bat\"",
+      "toolchain_path": "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\icpx.exe",
+      "toolchain_version": "Intel(R) oneAPI DPC++/C++ Compiler 2025.3.3 (2025.3.3.20260319)\nTarget: x86_64-pc-windows-msvc\nThread model: posix\nInstalledDir: C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\compiler\nConfiguration file: C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\2025.3\\bin\\compiler\\..\\icpx.cfg",
+      "flags": [
+        "-fsycl",
+        "-O2"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 13.108664274215698,
+      "stdout": "",
+      "stderr": "",
+      "binary": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\bin\\panel6_quadrature.exe",
+      "binary_exists": true,
+      "binary_sha256": "b74a7362afa0d2d8d41c27b85cca91969375405d1b5f56f4d3a5ac407d79f29b",
+      "binary_bytes": 97792
+    },
+    "run": {
+      "script": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\logs\\run.bat",
+      "script_text": "@echo off\nset \"VS2022INSTALLDIR=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\"\ncall \"C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat\" > nul 2>&1\n\"C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\results\\xpu\\sycl\\bin\\panel6_quadrature.exe\"\nexit /b %ERRORLEVEL%\n",
+      "returncode": 0,
+      "elapsed_seconds": 3.7736685276031494,
+      "stdout": "device=Intel(R) Arc(TM) A750 Graphics\nbackend=Intel(R) oneAPI Unified Runtime over Level-Zero\nRESULT_JSON:{\"color\":[[0.253986031,0.112882696,0.0423310101],[0.0918492302,0.0408218764,0.015308206],[0.071417667,0.0317411907,0.0119029451],[0.0250496212,0.011133166,0.00417493703]],\"transmittance\":[0.717793882,0.897945523,0.920647264,0.972167253],\"mu_t\":[3,3,3,3.14202762],\"beta\":[0.0500000007,0.0500000007,0.0500000007,0.0523963459],\"amplitude\":[2.64556789,0.858890235,0.65967828,0.214922309],\"dtau_total\":[0.331572771,0.107645929,0.0826784074,0.0282275006]}\n",
+      "stderr": ""
+    },
+    "sycl_device": "Intel(R) Arc(TM) A750 Graphics",
+    "parity": {
+      "tolerance_names": {
+        "color": "color",
+        "transmittance": "transmittance"
+      },
+      "tolerances": {
+        "color": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "cos_min": 0.999,
+          "rel_l2_max": 0.001
+        },
+        "transmittance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "cos_min": 0.999,
+          "rel_l2_max": 0.001
+        }
+      },
+      "color": {
+        "reference_values": [
+          0.25398603081703186,
+          0.11288268864154816,
+          0.04233100637793541,
+          0.09184922277927399,
+          0.04082188382744789,
+          0.015308205969631672,
+          0.0714176669716835,
+          0.0317411869764328,
+          0.0119029451161623,
+          0.025049623101949692,
+          0.011133166030049324,
+          0.00417493749409914
+        ],
+        "sycl_values": [
+          0.253986031,
+          0.112882696,
+          0.0423310101,
+          0.0918492302,
+          0.0408218764,
+          0.015308206,
+          0.071417667,
+          0.0317411907,
+          0.0119029451,
+          0.0250496212,
+          0.011133166,
+          0.00417493703
+        ],
+        "metrics": {
+          "max_abs": 7.427447892838224e-09,
+          "mean_abs": 2.69218091432435e-09,
+          "rel_l2": 4.5087639765292396e-08,
+          "cosine": 0.9999999999999991,
+          "nan_count": 0.0,
+          "inf_count": 0.0
+        },
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "cos_min": 0.999,
+          "rel_l2_max": 0.001
+        },
+        "checks": {
+          "finite_ok": true,
+          "max_abs_within": true,
+          "rel_l2_ok": true,
+          "cosine_ok": true,
+          "mode": "abs",
+          "atol_effective": 0.0001
+        },
+        "passed": true,
+        "cpu_float64_reference": [
+          0.2539867297236639,
+          0.11288299098829505,
+          0.04233112162061063,
+          0.09184947419866556,
+          0.040821988532740244,
+          0.015308245699777593,
+          0.07141785933189021,
+          0.03174127081417344,
+          0.011902976555315038,
+          0.025049652946684084,
+          0.011133179087415146,
+          0.00417494215778068
+        ],
+        "xpu_vs_cpu_float64": {
+          "max_abs": 6.989066320128856e-07,
+          "mean_abs": 1.556294804838885e-07,
+          "rel_l2": 2.7234672648734533e-06,
+          "cosine": 0.9999999999999901,
+          "nan_count": 0.0,
+          "inf_count": 0.0
+        },
+        "sycl_vs_cpu_float64": {
+          "max_abs": 6.987236638722472e-07,
+          "mean_abs": 1.5457725096111886e-07,
+          "rel_l2": 2.7080712296858096e-06,
+          "cosine": 0.9999999999999898,
+          "nan_count": 0.0,
+          "inf_count": 0.0
+        }
+      },
+      "transmittance": {
+        "reference_values": [
+          0.717793881893158,
+          0.8979455232620239,
+          0.9206472635269165,
+          0.9721671938896179
+        ],
+        "sycl_values": [
+          0.717793882,
+          0.897945523,
+          0.920647264,
+          0.972167253
+        ],
+        "metrics": {
+          "max_abs": 5.9110382033544795e-08,
+          "mean_abs": 1.498808288591391e-08,
+          "rel_l2": 3.349708260325928e-08,
+          "cosine": 0.9999999999999997,
+          "nan_count": 0.0,
+          "inf_count": 0.0
+        },
+        "tolerance": {
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "cos_min": 0.999,
+          "rel_l2_max": 0.001
+        },
+        "checks": {
+          "finite_ok": true,
+          "max_abs_within": true,
+          "rel_l2_ok": true,
+          "cosine_ok": true,
+          "mode": "abs",
+          "atol_effective": 0.0001
+        },
+        "passed": true,
+        "cpu_float64_reference": [
+          0.717793900276735,
+          0.8979454783865658,
+          0.9206471709299219,
+          0.9721671735701999
+        ],
+        "xpu_vs_cpu_float64": {
+          "max_abs": 9.259699462749182e-08,
+          "mean_abs": 4.404386194645227e-08,
+          "rel_l2": 6.03404795506925e-08,
+          "cosine": 0.999999999999999,
+          "nan_count": 0.0,
+          "inf_count": 0.0
+        },
+        "sycl_vs_cpu_float64": {
+          "max_abs": 9.307007808878609e-08,
+          "mean_abs": 5.8847511807957886e-08,
+          "rel_l2": 7.452316493745166e-08,
+          "cosine": 0.999999999999999,
+          "nan_count": 0.0,
+          "inf_count": 0.0
+        }
+      },
+      "passed": true,
+      "policy_reference_dtype": "float64",
+      "policy_xpu_dtype": "float32"
+    },
+    "sycl_output": {
+      "color": [
+        [
+          0.253986031,
+          0.112882696,
+          0.0423310101
+        ],
+        [
+          0.0918492302,
+          0.0408218764,
+          0.015308206
+        ],
+        [
+          0.071417667,
+          0.0317411907,
+          0.0119029451
+        ],
+        [
+          0.0250496212,
+          0.011133166,
+          0.00417493703
+        ]
+      ],
+      "transmittance": [
+        0.717793882,
+        0.897945523,
+        0.920647264,
+        0.972167253
+      ],
+      "mu_t": [
+        3,
+        3,
+        3,
+        3.14202762
+      ],
+      "beta": [
+        0.0500000007,
+        0.0500000007,
+        0.0500000007,
+        0.0523963459
+      ],
+      "amplitude": [
+        2.64556789,
+        0.858890235,
+        0.65967828,
+        0.214922309
+      ],
+      "dtau_total": [
+        0.331572771,
+        0.107645929,
+        0.0826784074,
+        0.0282275006
+      ]
+    },
+    "reason": "SYCL panel-6 quadrature reproduces the PyTorch XPU float32 reference within the DtypePolicy tolerances (tolerance names: color->color, transmittance->transmittance)",
+    "gate_decision_at_run": "run"
+  },
+  "status": "completed",
+  "status_components": {
+    "gate": "run",
+    "toolchain": true,
+    "kernel_check": "passed",
+    "phase44_49_artifacts_met": true
+  },
+  "status_reason": "gate run + Phase 44-49 artefacts present + toolchain present + panel-6 kernel-equivalent parity passed; a production SYCL operator still does not exist",
+  "gate_decision_meaning": {
+    "run": "the benchmark evidence clears the panel-6 share threshold; a SYCL candidate may be attempted (still requires the Phase 44-49 artefacts and the checks above)",
+    "not_triggered": "benchmark evidence exists but the panel-6 share is below the threshold",
+    "not_completed": "the evidence needed for the decision is missing or insufficient; no numbers were invented"
+  },
+  "sycl_kernel_built": true,
+  "sycl_kernel_built_meaning": "a kernel-equivalent parity check binary was compiled; no production SYCL operator for the renderer exists",
+  "production_sycl_operator": false,
+  "production_sycl_operator_note": "Phase 50 only gates a later SYCL stage and, when a compiler exists, checks one fixed-input panel-6 quadrature for parity; the renderer still runs on PyTorch XPU",
+  "status_meaning": "the Phase 50 deliverable is complete (gate recorded, toolchain probed, and where a compiler exists the panel-6 kernel-equivalent parity passed) -- it does NOT mean a SYCL renderer operator was ported",
+  "success_criteria": [
+    "oneAPI/DPC++ probe recorded in results/xpu/sycl/toolchain_report.json",
+    "gate decision recorded with the numbers it used (no invented numbers)",
+    "README.md states what a later SYCL stage would need",
+    "no SYCL result written when the gate or the compiler says no",
+    "torch version + device name present in every JSON"
+  ],
+  "elapsed_seconds": 23.056294441223145
+}

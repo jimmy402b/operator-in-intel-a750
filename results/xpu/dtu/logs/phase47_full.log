@@ -1,0 +1,16 @@
+[22:18:30] phase47: config=configs/exp47.yaml mode=PHASE47_XPU_FULL device=xpu/float32 ray_chunk=1024
+[22:18:30] phase47: xpu available=True device=Intel(R) Arc(TM) A750 Graphics driver=1.15.37858 total_memory=7.75 GiB has_fp64=False
+[22:18:30] phase47: 5 cell(s): ['scan24_views3_seed0_ContinuousThickness_100it', 'scan24_views6_seed0_ContinuousThickness_100it', 'scan24_views6_seed0_FixedSurface_100it', 'scan24_views6_seed0_FixedVolume_100it', 'scan65_views6_seed0_ContinuousThickness_100it']
+[22:18:30] phase47: skip scan24_views3_seed0_ContinuousThickness_100it (done.json status=ok)
+[22:18:30] phase47: skip scan24_views6_seed0_ContinuousThickness_100it (done.json status=ok)
+[22:18:30] phase47: skip scan24_views6_seed0_FixedSurface_100it (done.json status=ok)
+[22:18:30] phase47: skip scan24_views6_seed0_FixedVolume_100it (done.json status=ok)
+[22:18:30] phase47: skip scan65_views6_seed0_ContinuousThickness_100it (done.json status=ok)
+[22:18:30] phase47 parity: ContinuousThickness scan24 6 views, first 10 iterations, xpu f32 chunk=1024 vs cpu f32/f64 chunk=64
+[22:18:31] phase47: init cloud results/dtu/initialization/scan24_views6_seed0.npz (1127 points, plumbing_standin=False)
+[22:18:31] phase47: scan24 views6 seed0 split=6views_seed0 train=[5, 15, 29, 30, 36, 38] validation=[14, 43] test=[17, 19, 22, 28, 33, 46, 47, 48]
+[22:18:31] phase47: scan24 frame=503.5 mm prims=1000 rays=10368 (stride 1) rule='seeded uniform subsample 1127 -> 1000 (no GT, fixed seed)'
+[22:18:32] phase47: GT cloud results/dtu/cache/scan24/gt_cloud/stl024_total.ply 5169152 pts (z-buffer support 940563 pts inside ObsMask), obs mask (386, 492, 399) (0.6s) [evaluation only]
+[22:18:41] [memory] 24v6_train attempt 1 OK (ray_chunk=1024, primitive_chunk=1000, batch=1, peak=2110.7 MB [xpu_max_memory_allocated])
+[22:19:24] [memory] 24v6_train attempt 1 OK (ray_chunk=64, primitive_chunk=1000, batch=1, peak=7161.7 MB [process_peak_working_set])
+[22:20:12] [memory] 24v6_train attempt 1 OK (ray_chunk=64, primitive_chunk=1000, batch=1, peak=9460.3 MB [process_peak_working_set])

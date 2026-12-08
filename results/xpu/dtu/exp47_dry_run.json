@@ -1,0 +1,62 @@
+{
+  "experiment": "phase47",
+  "mode_tag": "PHASE47_XPU_FULL",
+  "cells": [
+    {
+      "cell_id": "scan24_views3_seed0_ContinuousThickness_100it",
+      "scan": 24,
+      "views": 3,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "3views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed0_ContinuousThickness_100it",
+      "scan": 24,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed0_FixedSurface_100it",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedSurface",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan24_views6_seed0_FixedVolume_100it",
+      "scan": 24,
+      "views": 6,
+      "method": "FixedVolume",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    },
+    {
+      "cell_id": "scan65_views6_seed0_ContinuousThickness_100it",
+      "scan": 65,
+      "views": 6,
+      "method": "ContinuousThickness",
+      "seed": 0,
+      "split": "6views_seed0",
+      "iterations": 100
+    }
+  ],
+  "iterations": 100,
+  "primitives": 1000,
+  "train_pixel_stride": 1,
+  "device": "xpu",
+  "dtype": "float32",
+  "ray_chunk": 1024,
+  "evaluation": "cpu float64 reference renderer (device-side evaluation is not used)",
+  "device_status": {
+    "xpu_available": true,
+    "reason": ""
+  }
+}

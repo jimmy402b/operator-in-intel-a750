@@ -1,0 +1,17 @@
+{
+  "experiment": "phase48_xpu_dtu_medium",
+  "mode_tag": "PHASE48_XPU_MEDIUM",
+  "note": "by-design CPU stages of the Phase 48 grid",
+  "n_fallbacks": 1,
+  "fallbacks": [
+    {
+      "when": "phase48.evaluation",
+      "requested": "xpu:float32",
+      "taken": "cpu:float64",
+      "reason": "per-cell evaluation (PSNR/SSIM/depth/Chamfer) runs on the CPU float64 reference renderer by design; the XPU only trains",
+      "ok": true
+    }
+  ],
+  "explicit_cpu_fallbacks": 1,
+  "written_at": "2026-12-08T22:57:32"
+}

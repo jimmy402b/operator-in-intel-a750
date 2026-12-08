@@ -1,0 +1,1044 @@
+{
+  "experiment": "phase43_device_audit",
+  "phase": 43,
+  "generated_at": "2026-12-08T21:34:02",
+  "config_path": "configs/exp43.yaml",
+  "requested_device": "xpu",
+  "system": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "python_version": "3.12.13",
+    "python_implementation": "CPython",
+    "python_executable": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\.venv\\Scripts\\python.exe",
+    "cpu_count_logical": 12,
+    "cpu_name": "AMD Ryzen 5 5600 6-Core Processor",
+    "total_ram_gb": 63.66,
+    "disk_free_gb": 139.45
+  },
+  "packages": {
+    "torch": "2.15.0+xpu",
+    "triton-xpu": "3.9.0",
+    "intel-sycl-rt": "2026.1.2",
+    "intel-openmp": "2026.1.2",
+    "mkl": "2026.1.0",
+    "dpcpp-cpp-rt": "2026.1.2",
+    "intel-opencl-rt": "2026.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4"
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "os_release": "11",
+    "machine": "AMD64",
+    "python_version": "3.12.13",
+    "python_executable": "C:\\Users\\JimmyLin\\Documents\\JimmyLin_Workspace_2026\\eggs_cpu_proto\\.venv\\Scripts\\python.exe",
+    "torch_version": "2.15.0+xpu",
+    "torch_xpu_attached": true,
+    "torch_cuda_attached": false,
+    "torch_compile_api": true,
+    "triton_installed": true,
+    "xpu_available": true,
+    "unavailable_reason": "",
+    "device_count": 1,
+    "device_name": "Intel(R) Arc(TM) A750 Graphics",
+    "current_device": 0,
+    "driver_version": "1.15.37858",
+    "total_memory_bytes": 8321540096,
+    "device_properties": {
+      "architecture": 13115590656,
+      "device_id": 22177,
+      "driver_version": "1.15.37858",
+      "gpu_eu_count": 448,
+      "gpu_subslice_count": 56,
+      "has_atomic64": true,
+      "has_bfloat16_conversions": false,
+      "has_fp16": true,
+      "has_fp64": false,
+      "has_subgroup_2d_block_io": false,
+      "has_subgroup_matrix_multiply_accumulate": false,
+      "has_subgroup_matrix_multiply_accumulate_tensor_float32": false,
+      "is_integrated_gpu": false,
+      "last_level_cache_size": 16777216,
+      "local_mem_size": 65536,
+      "max_compute_units": 448,
+      "max_num_sub_groups": 128,
+      "max_work_group_size": 1024,
+      "memory_bus_width": 64,
+      "memory_clock_rate": 0,
+      "name": "Intel(R) Arc(TM) A750 Graphics",
+      "platform_name": "Intel(R) oneAPI Unified Runtime over Level-Zero",
+      "sub_group_sizes": [
+        8,
+        16,
+        32
+      ],
+      "total_memory": 8321540096,
+      "type": "gpu",
+      "uuid": "8680a156-0800-0000-0800-000000000000",
+      "vendor": "Intel(R) Corporation",
+      "version": "12.55.8"
+    },
+    "collective_backends": {
+      "torch_distributed": true
+    },
+    "oneapi": {
+      "icpx": null,
+      "icx": null,
+      "dpcpp": null,
+      "sycl_ls": null,
+      "oneapi_root": null,
+      "setvars": null,
+      "icpx_version": null,
+      "sycl_ls_output": null,
+      "available": false
+    }
+  },
+  "display_adapters": [
+    {
+      "Name": "OrayIddDriver Device",
+      "DriverVersion": "17.50.19.949",
+      "DriverDate": "/Date(1749600000000)/",
+      "AdapterRAM": null,
+      "PNPDeviceID": "ROOT\\DISPLAY\\0000"
+    },
+    {
+      "Name": "Todesk Virtual Display Adapter",
+      "DriverVersion": "16.44.2.509",
+      "DriverDate": "/Date(1682294400000)/",
+      "AdapterRAM": null,
+      "PNPDeviceID": "ROOT\\DISPLAY\\0001"
+    },
+    {
+      "Name": "Intel(R) Arc(TM) A750 Graphics",
+      "DriverVersion": "32.0.101.8826",
+      "DriverDate": "/Date(1780012800000)/",
+      "AdapterRAM": 2147479552,
+      "PNPDeviceID": "PCI\\VEN_8086&DEV_56A1&SUBSYS_10218086&REV_08\\6&59F7773&0&00080019"
+    }
+  ],
+  "xpu_available": true,
+  "status": "ok",
+  "backend_availability": {
+    "cpu": {
+      "available": true
+    },
+    "xpu": {
+      "available": true,
+      "device_count": 1,
+      "current_device": 0,
+      "device_name": "Intel(R) Arc(TM) A750 Graphics"
+    },
+    "cuda": {
+      "available": false
+    },
+    "torch_version": "2.15.0+xpu",
+    "torch_xpu_attached": true
+  },
+  "device_count": 1,
+  "device_name": "Intel(R) Arc(TM) A750 Graphics",
+  "driver_version": "1.15.37858",
+  "total_memory_mb": 7936.0390625,
+  "device_properties": {
+    "architecture": 13115590656,
+    "device_id": 22177,
+    "driver_version": "1.15.37858",
+    "gpu_eu_count": 448,
+    "gpu_subslice_count": 56,
+    "has_atomic64": true,
+    "has_bfloat16_conversions": false,
+    "has_fp16": true,
+    "has_fp64": false,
+    "has_subgroup_2d_block_io": false,
+    "has_subgroup_matrix_multiply_accumulate": false,
+    "has_subgroup_matrix_multiply_accumulate_tensor_float32": false,
+    "is_integrated_gpu": false,
+    "last_level_cache_size": 16777216,
+    "local_mem_size": 65536,
+    "max_compute_units": 448,
+    "max_num_sub_groups": 128,
+    "max_work_group_size": 1024,
+    "memory_bus_width": 64,
+    "memory_clock_rate": 0,
+    "name": "Intel(R) Arc(TM) A750 Graphics",
+    "platform_name": "Intel(R) oneAPI Unified Runtime over Level-Zero",
+    "sub_group_sizes": [
+      8,
+      16,
+      32
+    ],
+    "total_memory": 8321540096,
+    "type": "gpu",
+    "uuid": "8680a156-0800-0000-0800-000000000000",
+    "vendor": "Intel(R) Corporation",
+    "version": "12.55.8"
+  },
+  "dtype_support": {
+    "float32": {
+      "dtype": "float32",
+      "supported": true,
+      "error": "",
+      "forward": true,
+      "backward": true
+    },
+    "float64": {
+      "dtype": "float64",
+      "supported": false,
+      "error": "RuntimeError: Required aspect fp64 is not supported on the device",
+      "forward": false,
+      "backward": false
+    },
+    "float16": {
+      "dtype": "float16",
+      "supported": true,
+      "error": "",
+      "forward": true,
+      "backward": true
+    },
+    "bfloat16": {
+      "dtype": "bfloat16",
+      "supported": true,
+      "error": "",
+      "forward": true,
+      "backward": true
+    }
+  },
+  "autograd": {
+    "supported": true,
+    "dtype": "float32",
+    "grad_ok": true,
+    "error": "",
+    "grad_norm_error": 0.0
+  },
+  "optimizer_adam": {
+    "supported": true,
+    "state_on_device": true,
+    "error": "",
+    "dtype": "float32",
+    "state_devices": {
+      "step": "cpu",
+      "exp_avg": "xpu:0",
+      "exp_avg_sq": "xpu:0"
+    }
+  },
+  "torch_compile": {
+    "available": true,
+    "backend": "inductor",
+    "triton_installed": true,
+    "full_probe": false,
+    "compiled": false,
+    "error": ""
+  },
+  "operator_matrix": {
+    "path": "results\\xpu\\audit\\operator_matrix.csv",
+    "dtype": "float32",
+    "n_operators": 39,
+    "n_supported": 39,
+    "n_unsupported": 0,
+    "unsupported": [],
+    "unsupported_errors": {},
+    "probe_rows": [
+      {
+        "operator": "sub",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "broadcast subtraction (ray origin - centre)"
+      },
+      {
+        "operator": "mul",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "elementwise multiply"
+      },
+      {
+        "operator": "pow",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "elementwise square"
+      },
+      {
+        "operator": "sqrt",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "sqrt (beta = 1/sqrt(q2))"
+      },
+      {
+        "operator": "rsqrt",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "reciprocal sqrt"
+      },
+      {
+        "operator": "exp",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "exp (footprint / density)"
+      },
+      {
+        "operator": "expm1",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "expm1 (alpha = -expm1(-tau))"
+      },
+      {
+        "operator": "log",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "log (logarithmic parameterisations)"
+      },
+      {
+        "operator": "erf",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "erf (analytic panel optical depth)"
+      },
+      {
+        "operator": "clamp",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "clamp min/max (stability clamps)"
+      },
+      {
+        "operator": "where",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "where (masked panel / validity terms)"
+      },
+      {
+        "operator": "maximum",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "maximum (interval clipping)"
+      },
+      {
+        "operator": "minimum",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "minimum (interval clipping)"
+      },
+      {
+        "operator": "abs",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "abs (|b_n| cos angle)"
+      },
+      {
+        "operator": "isfinite",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "isfinite (NaN/Inf accounting)"
+      },
+      {
+        "operator": "isnan",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "isnan (NaN counting)"
+      },
+      {
+        "operator": "sum",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "sum reduction over dim"
+      },
+      {
+        "operator": "cumsum",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "cumsum over panels (transmittance prefix)"
+      },
+      {
+        "operator": "cumprod",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "cumprod over sorted primitives (fast path T)"
+      },
+      {
+        "operator": "mean",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "mean"
+      },
+      {
+        "operator": "sort",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "sort along a dim (panel breakpoints)"
+      },
+      {
+        "operator": "argsort",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "argsort (depth order in fast path)"
+      },
+      {
+        "operator": "topk",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "topk (max_active primitive selection)"
+      },
+      {
+        "operator": "gather",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "gather (sort/gather compositing)"
+      },
+      {
+        "operator": "scatter",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "scatter (per-primitive weight accumulation)"
+      },
+      {
+        "operator": "index_select",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "index_select"
+      },
+      {
+        "operator": "cat",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "cat (chunk concatenation)"
+      },
+      {
+        "operator": "stack",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "stack (panel breakpoints)"
+      },
+      {
+        "operator": "repeat_interleave",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "repeat_interleave (ray/prim tiling)"
+      },
+      {
+        "operator": "matmul",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "matmul (2-D)"
+      },
+      {
+        "operator": "einsum",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "einsum (rn/rni->ri contractions)"
+      },
+      {
+        "operator": "norm",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "linalg.norm (normal renormalisation)"
+      },
+      {
+        "operator": "empty_like",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "empty_like"
+      },
+      {
+        "operator": "zeros_like",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "zeros_like"
+      },
+      {
+        "operator": "full_like",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "full_like (BIG sentinel)"
+      },
+      {
+        "operator": "ones_like",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "ones_like"
+      },
+      {
+        "operator": "detach",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "detach (no_grad paths)"
+      },
+      {
+        "operator": "to_dtype",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "dtype conversion float32<->float64"
+      },
+      {
+        "operator": "to_device",
+        "backend": "xpu",
+        "dtype": "float32",
+        "supported": true,
+        "error": "",
+        "fallback": "none",
+        "description": "host->device copy (round trip)"
+      }
+    ]
+  },
+  "dtype_policy": {
+    "reference_dtype": "float64",
+    "xpu_dtype": "float32",
+    "allow_float64_xpu": false,
+    "tolerances": {
+      "default": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.001
+      },
+      "color": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.001
+      },
+      "transmittance": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.001
+      },
+      "alpha": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.001
+      },
+      "depth": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.001
+      },
+      "normal": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.001
+      },
+      "loss": {
+        "atol": 1e-05,
+        "rtol": 0.0001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.001
+      },
+      "gradient": {
+        "atol": 0.001,
+        "rtol": 0.001,
+        "cos_min": 0.999,
+        "rel_l2_max": 0.01
+      }
+    },
+    "parity_operators": [
+      "local_coordinates",
+      "continuous_density",
+      "ray_parameters",
+      "optical_depth",
+      "panel6_quadrature",
+      "alpha",
+      "color",
+      "depth_moment",
+      "normal",
+      "loss",
+      "backward_gradients"
+    ],
+    "parity_grad_targets": [
+      "center",
+      "tangent_u",
+      "tangent_v",
+      "normal",
+      "scale_u",
+      "scale_v",
+      "thickness",
+      "integrated_density",
+      "color"
+    ]
+  },
+  "dtype_matrix": [
+    {
+      "backend": "cpu",
+      "dtype": "float64",
+      "role": "numerical oracle",
+      "is_reference": true
+    },
+    {
+      "backend": "cpu",
+      "dtype": "float32",
+      "role": "CPU float32 baseline",
+      "is_reference": false
+    },
+    {
+      "backend": "xpu",
+      "dtype": "float32",
+      "role": "A750 experiment precision",
+      "is_reference": false
+    },
+    {
+      "backend": "xpu",
+      "dtype": "float64",
+      "role": "not attempted (has_fp64=0)",
+      "allow_float64_xpu": false,
+      "is_reference": false
+    },
+    {
+      "backend": "xpu",
+      "dtype": "float16",
+      "role": "optional benchmark only",
+      "is_reference": false
+    },
+    {
+      "backend": "xpu",
+      "dtype": "bfloat16",
+      "role": "optional benchmark only",
+      "is_reference": false
+    }
+  ],
+  "float64_on_xpu": {
+    "supported": false,
+    "error": "RuntimeError: Required aspect fp64 is not supported on the device",
+    "has_fp64_property": false
+  },
+  "renderer_smoke": {
+    "scenes": [
+      "single_surface",
+      "surface_volume_overlap",
+      "thin_shell"
+    ],
+    "modes": [
+      "fast",
+      "exact"
+    ],
+    "n_rays": 64,
+    "cases": [
+      {
+        "scene": "single_surface",
+        "mode": "fast",
+        "n_rays": 64,
+        "n_primitives": 1,
+        "xpu_device": "xpu:0",
+        "xpu_vs_cpu_f64": {
+          "color": {
+            "max_abs": 1.5899274727337875e-07,
+            "mean_abs": 1.1089919022170857e-08
+          },
+          "transmittance": {
+            "max_abs": 1.4625526401079725e-07,
+            "mean_abs": 2.820016883377241e-08
+          },
+          "depth": {
+            "max_abs": 1.4123046199188138e-07,
+            "mean_abs": 4.3458063783002876e-08
+          },
+          "normal": {
+            "max_abs": 7.475983421212362e-08,
+            "mean_abs": 1.0186082349348757e-08
+          }
+        },
+        "xpu_vs_cpu_f32": {
+          "color": {
+            "max_abs": 1.341104507446289e-07,
+            "mean_abs": 7.539104747896394e-09
+          },
+          "transmittance": {
+            "max_abs": 1.7881393432617188e-07,
+            "mean_abs": 1.5832483768463135e-08
+          },
+          "depth": {
+            "max_abs": 2.384185791015625e-07,
+            "mean_abs": 2.2351741790771484e-08
+          },
+          "normal": {
+            "max_abs": 1.1920928955078125e-07,
+            "mean_abs": 6.116655034323533e-09
+          }
+        },
+        "seconds": {
+          "cpu_f64": 0.004385999985970557,
+          "cpu_f32": 0.004806999990250915,
+          "xpu_f32": 0.4794846000149846
+        }
+      },
+      {
+        "scene": "single_surface",
+        "mode": "exact",
+        "n_rays": 64,
+        "n_primitives": 1,
+        "xpu_device": "xpu:0",
+        "xpu_vs_cpu_f64": {
+          "color": {
+            "max_abs": 0.0001792777281367508,
+            "mean_abs": 1.8337006531108368e-05
+          },
+          "transmittance": {
+            "max_abs": 2.0615676044055675e-07,
+            "mean_abs": 5.207320384701536e-08
+          },
+          "depth": {
+            "max_abs": 2.011308362082076e-07,
+            "mean_abs": 6.512270547820442e-08
+          },
+          "normal": {
+            "max_abs": 7.475983421212362e-08,
+            "mean_abs": 9.044419434210534e-09
+          }
+        },
+        "xpu_vs_cpu_f32": {
+          "color": {
+            "max_abs": 0.00032320618629455566,
+            "mean_abs": 4.799832728015947e-06
+          },
+          "transmittance": {
+            "max_abs": 1.1920928955078125e-07,
+            "mean_abs": 4.0046870708465576e-08
+          },
+          "depth": {
+            "max_abs": 3.5762786865234375e-07,
+            "mean_abs": 8.009374141693115e-08
+          },
+          "normal": {
+            "max_abs": 1.1920928955078125e-07,
+            "mean_abs": 6.116655034323533e-09
+          }
+        },
+        "seconds": {
+          "cpu_f64": 0.0075706999632529914,
+          "cpu_f32": 0.006371100025717169,
+          "xpu_f32": 0.3962923999642953
+        }
+      },
+      {
+        "scene": "surface_volume_overlap",
+        "mode": "fast",
+        "n_rays": 64,
+        "n_primitives": 4,
+        "xpu_device": "xpu:0",
+        "xpu_vs_cpu_f64": {
+          "color": {
+            "max_abs": 1.658560160044953e-07,
+            "mean_abs": 2.367694890038484e-08
+          },
+          "transmittance": {
+            "max_abs": 2.0914703025010084e-07,
+            "mean_abs": 5.736069132763859e-08
+          },
+          "depth": {
+            "max_abs": 1.8537156465381344e-07,
+            "mean_abs": 7.044196095179478e-08
+          },
+          "normal": {
+            "max_abs": 1.0671935246620023e-07,
+            "mean_abs": 2.111548754556537e-08
+          }
+        },
+        "xpu_vs_cpu_f32": {
+          "color": {
+            "max_abs": 1.7881393432617188e-07,
+            "mean_abs": 1.8706487026065588e-08
+          },
+          "transmittance": {
+            "max_abs": 2.682209014892578e-07,
+            "mean_abs": 3.923196345567703e-08
+          },
+          "depth": {
+            "max_abs": 1.7881393432617188e-07,
+            "mean_abs": 5.4016709327697754e-08
+          },
+          "normal": {
+            "max_abs": 1.1920928955078125e-07,
+            "mean_abs": 1.502939994679764e-08
+          }
+        },
+        "seconds": {
+          "cpu_f64": 0.0034531999845057726,
+          "cpu_f32": 0.0029771000263281167,
+          "xpu_f32": 0.2047764000017196
+        }
+      },
+      {
+        "scene": "surface_volume_overlap",
+        "mode": "exact",
+        "n_rays": 64,
+        "n_primitives": 4,
+        "xpu_device": "xpu:0",
+        "xpu_vs_cpu_f64": {
+          "color": {
+            "max_abs": 0.00016844061391591003,
+            "mean_abs": 1.3804837312044576e-05
+          },
+          "transmittance": {
+            "max_abs": 1.8973564486213235e-07,
+            "mean_abs": 6.114885947074156e-08
+          },
+          "depth": {
+            "max_abs": 6.180992974114119e-06,
+            "mean_abs": 1.5188735470843262e-06
+          },
+          "normal": {
+            "max_abs": 2.2526102069586433e-05,
+            "mean_abs": 2.0024663736121653e-06
+          }
+        },
+        "xpu_vs_cpu_f32": {
+          "color": {
+            "max_abs": 0.0001760721206665039,
+            "mean_abs": 9.759012148909582e-06
+          },
+          "transmittance": {
+            "max_abs": 2.384185791015625e-07,
+            "mean_abs": 4.086177796125412e-08
+          },
+          "depth": {
+            "max_abs": 8.702278137207031e-06,
+            "mean_abs": 1.171603798866272e-06
+          },
+          "normal": {
+            "max_abs": 2.6856549084186554e-05,
+            "mean_abs": 1.545421544809263e-06
+          }
+        },
+        "seconds": {
+          "cpu_f64": 0.014738800004124641,
+          "cpu_f32": 0.009995399974286556,
+          "xpu_f32": 0.6131548999692313
+        }
+      },
+      {
+        "scene": "thin_shell",
+        "mode": "fast",
+        "n_rays": 64,
+        "n_primitives": 4,
+        "xpu_device": "xpu:0",
+        "xpu_vs_cpu_f64": {
+          "color": {
+            "max_abs": 1.8794818301692828e-07,
+            "mean_abs": 3.183579353547828e-08
+          },
+          "transmittance": {
+            "max_abs": 2.495721267425921e-07,
+            "mean_abs": 5.683526125600802e-08
+          },
+          "depth": {
+            "max_abs": 2.9348886410041075e-07,
+            "mean_abs": 8.340236548956548e-08
+          },
+          "normal": {
+            "max_abs": 5.100170033522922e-07,
+            "mean_abs": 5.380823039722183e-08
+          }
+        },
+        "xpu_vs_cpu_f32": {
+          "color": {
+            "max_abs": 1.1026859283447266e-06,
+            "mean_abs": 7.711605576332659e-08
+          },
+          "transmittance": {
+            "max_abs": 1.0728836059570312e-06,
+            "mean_abs": 1.1362135410308838e-07
+          },
+          "depth": {
+            "max_abs": 1.7881393432617188e-07,
+            "mean_abs": 6.51925802230835e-08
+          },
+          "normal": {
+            "max_abs": 8.344650268554688e-07,
+            "mean_abs": 9.971699910238385e-08
+          }
+        },
+        "seconds": {
+          "cpu_f64": 0.0026656999834813178,
+          "cpu_f32": 0.002187499951105565,
+          "xpu_f32": 0.03246289998060092
+        }
+      },
+      {
+        "scene": "thin_shell",
+        "mode": "exact",
+        "n_rays": 64,
+        "n_primitives": 4,
+        "xpu_device": "xpu:0",
+        "xpu_vs_cpu_f64": {
+          "color": {
+            "max_abs": 4.0844561911557165e-06,
+            "mean_abs": 4.399844029221512e-07
+          },
+          "transmittance": {
+            "max_abs": 2.492230305461973e-07,
+            "mean_abs": 5.69446676616011e-08
+          },
+          "depth": {
+            "max_abs": 4.0087035413360894e-07,
+            "mean_abs": 1.0903509882649598e-07
+          },
+          "normal": {
+            "max_abs": 3.1938530291597544e-06,
+            "mean_abs": 3.5901170000956153e-07
+          }
+        },
+        "xpu_vs_cpu_f32": {
+          "color": {
+            "max_abs": 4.1425228118896484e-06,
+            "mean_abs": 4.41430008398432e-07
+          },
+          "transmittance": {
+            "max_abs": 1.0728836059570312e-06,
+            "mean_abs": 1.2083910405635834e-07
+          },
+          "depth": {
+            "max_abs": 2.980232238769531e-07,
+            "mean_abs": 1.0244548320770264e-07
+          },
+          "normal": {
+            "max_abs": 1.7583370208740234e-06,
+            "mean_abs": 2.472564422835906e-07
+          }
+        },
+        "seconds": {
+          "cpu_f64": 0.010626800009049475,
+          "cpu_f32": 0.009450300014577806,
+          "xpu_f32": 0.3509330000379123
+        }
+      }
+    ]
+  },
+  "fallbacks": {
+    "n_fallbacks": 0,
+    "fallbacks": [],
+    "explicit_cpu_fallbacks": 0
+  },
+  "gates": {
+    "xpu_is_available": true,
+    "float32_forward_backward": true,
+    "float64_available_on_xpu": false,
+    "no_unsupported_required_operator": true,
+    "autograd_on_xpu": true,
+    "adam_on_xpu": true
+  },
+  "android_note": "",
+  "verdict": {
+    "audit_complete": true,
+    "xpu_ready_for_migration": true,
+    "blocking_items": [],
+    "notes": "float64_available_on_xpu is expected False on Alchemist (has_fp64=0); the CPU float64 oracle therefore stays authoritative and all XPU work is float32."
+  },
+  "elapsed_seconds": 17.10665774345398
+}

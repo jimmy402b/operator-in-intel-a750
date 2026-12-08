@@ -1,0 +1,9 @@
+{
+  "experiment": "phase48_xpu_dtu_medium",
+  "mode_tag": "PHASE48_XPU_MEDIUM",
+  "generated": "2026-12-08T22:55:46",
+  "rule": "one OS process per cell; a non-zero exit (OOM, XPU runtime assert, access violation, timeout) is recorded with the tail of the worker log and the cell is retried on the next run - never silently skipped",
+  "n_crashed": 0,
+  "crashed_cells": [],
+  "failed_cells": []
+}

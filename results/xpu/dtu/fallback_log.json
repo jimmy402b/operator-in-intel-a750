@@ -1,0 +1,17 @@
+{
+  "experiment": "phase47_xpu_dtu_smoke",
+  "mode_tag": "PHASE47_XPU_FULL",
+  "note": "every explicit CPU stage / by-design fallback of this phase",
+  "n_fallbacks": 1,
+  "fallbacks": [
+    {
+      "when": "phase47.evaluation",
+      "requested": "xpu:float32",
+      "taken": "cpu:float64",
+      "reason": "evaluation is CPU-only by design (the reference renderer must not be the renderer under test); no XPU number is produced by this stage",
+      "ok": true
+    }
+  ],
+  "explicit_cpu_fallbacks": 1,
+  "written_at": "2026-12-08T22:20:17"
+}

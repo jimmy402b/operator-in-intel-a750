@@ -1,0 +1,32 @@
+{
+  "purpose": "exact panel-6 training step (fwd+bwd) on the A750 at the Phase 48 6-view shape",
+  "why": "exp49's dtu_like XPU fwd+bwd row was skipped for insufficient free device memory (shared desktop held the rest); Phase 48 trains 5000 prims at the stride-2 6-view shape, so this measures that configuration directly",
+  "torch": "2.15.0+xpu",
+  "device": "Intel(R) Arc(TM) A750 Graphics",
+  "driver": "1.15.37858",
+  "shape": {
+    "n_primitives": 5000,
+    "n_rays": 2592,
+    "renderer": "fixed_node, node_count 6",
+    "max_active": 8,
+    "ray_chunk": 1024,
+    "dtype": "float32"
+  },
+  "warmup": 2,
+  "repeats": 3,
+  "seconds": [
+    0.1642287999857217,
+    0.1660723999957554,
+    0.16946519998600706
+  ],
+  "mean_seconds": 0.1665887999891614,
+  "std_seconds": 0.0021687128218737493,
+  "min_seconds": 0.1642287999857217,
+  "loss": 1.5060412883758545,
+  "grad_norm": 0.9698349833488464,
+  "peak_memory_mb": 1976.044921875,
+  "caveats": [
+    "shared host: desktop/browser GPU clients hold several GB, timings are indicative",
+    "A750 wall-clock; not a V100/CUDA estimate, not extrapolable to production scale"
+  ]
+}

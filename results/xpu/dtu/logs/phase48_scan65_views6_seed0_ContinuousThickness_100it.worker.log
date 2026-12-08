@@ -1,0 +1,9 @@
+[22:22:39] phase48 worker: scan65_views6_seed0_ContinuousThickness_100it device=xpu/float32 iterations=100 prims=5000 ray_chunk=1024
+[22:22:39] phase47: init cloud results/dtu/initialization/scan65_views6_seed0.npz (1873 points, plumbing_standin=False)
+[22:22:39] phase47: scan65 views6 seed0 split=6views_seed0 train=[5, 15, 29, 30, 36, 38] validation=[14, 43] test=[17, 19, 22, 28, 33, 46, 47, 48]
+[22:22:39] phase47: scan65 frame=481.5 mm prims=5000 rays=2592 (stride 2) rule='cloud too small (1873 < target 5000): cycle + seeded jitter (sigma = 0.35 * median nn spacing) -> 5000'
+[22:22:40] phase47: GT cloud results/dtu/cache/scan65/gt_cloud/stl065_total.ply 3412248 pts (z-buffer support 937936 pts inside ObsMask), obs mask (371, 447, 286) (0.4s) [evaluation only]
+[22:22:40] phase47: scan65_views6_seed0_ContinuousThickness_100it prims=5000 rays=2592 iters=100 device=xpu/float32 chunk=1024
+[22:23:09] [memory] 65v6_train attempt 1 OK (ray_chunk=1024, primitive_chunk=5000, batch=1, peak=2150.9 MB [xpu_max_memory_allocated])
+[22:23:30] phase47: chamfer(unmasked) mean=21.175 mm median=11.009 mm F@5=0.196 [2.6s]
+[22:23:30] phase47: scan65_views6_seed0_ContinuousThickness_100it done: train=26.9s (0.269 s/it) loss 0.2512->0.0674 psnr test masked=12.16 unmasked=12.80 chamfer=21.18mm peak=2150.9MB diverged=False nan=0 pts=24926
